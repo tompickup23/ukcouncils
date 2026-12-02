@@ -52,7 +52,7 @@ import {
 } from "../../lib/council-tax";
 import { councilPages, councilPath, regionPath } from "../../lib/paths";
 import { bandLinks } from "../../lib/council-links";
-import { sisterLinks, type Council } from "../../lib/registry";
+import { sisterBlock, type Council } from "../../lib/registry";
 import { INCREASES_PATH } from "../../lib/site";
 import { councilCardPath } from "../../lib/og";
 import { councilTaxSource } from "../../lib/sources";
@@ -111,7 +111,7 @@ const historySource = {
   ...councilTaxSource(CURRENT_YEAR, current.source.bandTable),
   table: `${current.source.bandTable.replace("_", " ")} each year, linked in the table`,
 };
-const links = sisterLinks(council);
+const links = sisterBlock(council, name);
 const path = councilPath(council);
 const question = `How much is council tax in ${name} in ${year}?`;
 const bands = bandLinks(council, tax.region);
@@ -313,7 +313,7 @@ const description = `Band D in ${name} is ${pounds(bandD)} a year in ${year}`
       <h2 id="more-heading">More on {name}</h2>
       <ul class="sister-links">
         {links.map((link) => (
-          <li><a href={link.url}>{name} on {link.name}</a></li>
+          <li><a href={link.url}>{link.text}</a></li>
         ))}
       </ul>
     </section>

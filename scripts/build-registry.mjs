@@ -23,7 +23,20 @@
  * with `git show`, never from a working tree that may be on another branch;
  * this script therefore runs on the machine holding those clones, and its
  * output is committed.
+ *
+ *   node scripts/build-registry.mjs --snapshots
+ *
+ * refreshes only the sister links this site renders, without rebuilding the
+ * spine, and writes them to data/registry/sister-pages.json. It saves the sitemap of each rendered sister (UK Elections, UK
+ * Demographics, AI DOGE) under data/links/sitemaps/, one GET per sitemap file,
+ * each recorded with its URL, access time and sha256. It then keeps a rendered
+ * link only when it is in that saved sitemap, and records the UK Demographics
+ * population pyramid and population change pages of a council only when both
+ * the place page and that page are in the saved UK Demographics sitemap. The
+ * slug is the one already proven by the identity test; nothing is guessed.
+ * Asylum Stats and UK Food Hygiene are not read in this mode: neither renders.
  */
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -65,6 +78,15 @@ const SISTERS = {
     sitemaps: ["/sitemap-index.xml"],
     route: (slug) => `/councils/${slug}/`,
   },
+};
+
+/** The sister sites whose council links render on this site, so need a saved sitemap. */
+const RENDERED = ["ukelections", "ukdemographics", "aidoge"];
+
+/** UK Demographics pages under a council's place page, keyed as in councils.json. */
+const UKD_PAGES = {
+  populationPyramid: "population-pyramid/",
+  populationChange: "population-change/",
 };
 
 async function text(url) {
@@ -150,6 +172,113 @@ function sisterMappings() {
   return { candidates, used };
 }
 
+/**
+ * One GET per sitemap file, following an index one level down. Every file is
+ * recorded with its URL, access time and sha256 of the body as served.
+ */
+async function snapshotSitemap(site) {
+  const config = SISTERS[site];
+  const files = [];
+  const urls = new Set();
+  const queue = config.sitemaps.map((p) => `${config.origin}${p}`);
+  while (queue.length) {
+    const url = queue.shift();
+    const accessed = new Date().toISOString();
+    const body = await text(url);
+    files.push({ url, accessed, sha256: createHash("sha256").update(body).digest("hex"), bytes: Buffer.byteLength(body) });
+    const locs = [...body.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
+    if (/<sitemapindex\b/.test(body)) queue.push(...locs.filter((loc) => loc.startsWith(`${config.origin}/`)));
+    else for (const loc of locs) urls.add(loc);
+  }
+  if (urls.size < 100) throw new Error(`${site}: sitemap lists only ${urls.size} URLs`);
+  return { site, name: config.name, files, total: urls.size, urls };
+}
+
+/** The council routes of a site that this registry can name, so the saved file stays small. */
+function councilRoutes(site, urls) {
+  const pattern = {
+    ukelections: /^https:\/\/ukelections\.co\.uk\/seats\/[^/]+\/$/,
+    ukdemographics: /^https:\/\/ukdemographics\.co\.uk\/places\/[^/]+\/(population-pyramid\/|population-change\/)?$/,
+    aidoge: /^https:\/\/aidoge\.co\.uk\/councils\/[^/]+\/$/,
+  }[site];
+  return [...urls].filter((url) => pattern.test(url)).sort();
+}
+
+const PAGES_OUT = join(ROOT, "data", "registry", "sister-pages.json");
+
+/**
+ * Writes data/registry/sister-pages.json and leaves councils.json byte for byte
+ * as it is: the audit manifest pins that file by sha256
+ * (data/audit/manifest.json), so the links checked against the saved sitemaps
+ * live beside it. A council page renders a sister link only when it is here.
+ */
+async function refreshSnapshots() {
+  if (!existsSync(OUT)) throw new Error(`${OUT} is missing; run the full build first`);
+  const registry = JSON.parse(readFileSync(OUT, "utf-8"));
+  const dir = join(ROOT, "data", "links", "sitemaps");
+  mkdirSync(dir, { recursive: true });
+
+  const saved = {};
+  for (const site of RENDERED) {
+    const snap = await snapshotSitemap(site);
+    const kept = councilRoutes(site, snap.urls);
+    const file = `data/links/sitemaps/${site}.json`;
+    const record = {
+      site,
+      name: snap.name,
+      files: snap.files,
+      locations: snap.total,
+      kept: "Council routes only: the locations this registry can link.",
+      urls: kept,
+    };
+    writeFileSync(join(ROOT, file), `${JSON.stringify(record, null, 2)}\n`);
+    saved[site] = { file, urls: new Set(kept), record };
+  }
+
+  const dropped = [];
+  const unmatched = [];
+  const councils = {};
+  for (const council of Object.values(registry.councils).sort((a, b) => a.gss.localeCompare(b.gss))) {
+    const links = {};
+    for (const site of RENDERED) {
+      const url = council.sisters[site];
+      if (url && !saved[site].urls.has(url)) dropped.push(`${council.gss} ${site} ${url}`);
+      links[site] = url && saved[site].urls.has(url) ? url : null;
+    }
+    const place = links.ukdemographics;
+    const pages = {};
+    for (const [key, suffix] of Object.entries(UKD_PAGES)) {
+      const url = place ? `${place}${suffix}` : null;
+      pages[key] = url && saved.ukdemographics.urls.has(url) ? url : null;
+    }
+    if (place && Object.values(pages).some((v) => v === null)) unmatched.push(`${council.gss} ${council.slug}`);
+    councils[council.gss] = { slug: council.slug, links, ukdemographicsPages: pages };
+  }
+
+  const all = Object.values(councils);
+  const data = {
+    checked: saved.ukdemographics.record.files[0].accessed.slice(0, 10),
+    registry: "data/registry/councils.json",
+    rule:
+      "A sister council page renders only when the registry names it and its URL is in the saved sitemap below. A UK Demographics population pyramid or population change page renders only when the place page does and its own URL is in the saved UK Demographics sitemap.",
+    snapshots: Object.fromEntries(
+      RENDERED.map((site) => [site, {
+        file: saved[site].file,
+        accessed: saved[site].record.files[0].accessed.slice(0, 10),
+        files: saved[site].record.files.map(({ url, sha256 }) => ({ url, sha256 })),
+      }]),
+    ),
+    counts: Object.fromEntries(RENDERED.map((site) => [site, all.filter((c) => c.links[site]).length])),
+    pageCounts: Object.fromEntries(Object.keys(UKD_PAGES).map((k) => [k, all.filter((c) => c.ukdemographicsPages[k]).length])),
+    councils,
+  };
+  writeFileSync(PAGES_OUT, `${JSON.stringify(data, null, 2)}\n`);
+  console.log(`snapshots: ${RENDERED.map((s) => `${s} ${saved[s].urls.size}`).join(", ")}`);
+  console.log(`links kept: ${JSON.stringify(data.counts)}; UK Demographics pages ${JSON.stringify(data.pageCounts)}`);
+  if (dropped.length) console.log(`dropped, not in the saved sitemap:\n  ${dropped.join("\n  ")}`);
+  if (unmatched.length) console.log(`UK Demographics place page without both deeper pages:\n  ${unmatched.join("\n  ")}`);
+}
+
 async function main() {
   const registry = JSON.parse(await text(REGISTRY_URL));
   const places = Object.values(registry.places ?? registry);
@@ -228,9 +357,10 @@ async function main() {
   mkdirSync(join(ROOT, "data", "registry"), { recursive: true });
   writeFileSync(OUT, `${JSON.stringify(data, null, 2)}\n`);
   console.log(`registry: ${Object.keys(councils).length} councils; sister pages ${JSON.stringify(counts)}; mappings ${used.length}`);
+  await refreshSnapshots();
 }
 
-main().catch((error) => {
+(process.argv.includes("--snapshots") ? refreshSnapshots() : main()).catch((error) => {
   console.error(`registry: ${error instanceof Error ? error.message : error}`);
   process.exit(1);
 });

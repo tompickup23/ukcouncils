@@ -30,6 +30,48 @@ export interface Council {
   sisters: Record<SisterSite, string | null>;
 }
 
+/** UK Demographics pages under a place page, with the plain label each link carries. */
+export const UKD_PAGES = {
+  populationPyramid: (name: string) => `${name} population by age and sex, on UK Demographics`,
+  populationChange: (name: string) => `${name} population change from births, deaths and migration, on UK Demographics`,
+} as const;
+export type UkdPage = keyof typeof UKD_PAGES;
+
+/** The sister sites whose council pages render here, each checked against a saved sitemap. */
+export const RENDERED_SISTERS = ["ukelections", "ukdemographics", "aidoge"] as const;
+export type RenderedSister = (typeof RENDERED_SISTERS)[number];
+
+/**
+ * data/registry/sister-pages.json, written by `npm run data:registry:snapshots`:
+ * the rendered sister links that are in each site's saved sitemap, and the UK
+ * Demographics pages under the place page. It sits beside councils.json because
+ * the audit manifest pins that file by sha256.
+ */
+export interface SisterPages {
+  checked: string;
+  registry: string;
+  rule: string;
+  snapshots: Record<RenderedSister, { file: string; accessed: string; files: { url: string; sha256: string }[] }>;
+  counts: Record<RenderedSister, number>;
+  pageCounts: Record<UkdPage, number>;
+  councils: Record<string, {
+    slug: string;
+    links: Record<RenderedSister, string | null>;
+    ukdemographicsPages: Record<UkdPage, string | null>;
+  }>;
+}
+
+let cachedPages: SisterPages | null = null;
+
+export function loadSisterPages(root = process.cwd()): SisterPages {
+  if (cachedPages && root === process.cwd()) return cachedPages;
+  const path = join(root, "data", "registry", "sister-pages.json");
+  if (!existsSync(path)) throw new Error(`${path} is missing. Run npm run data:registry:snapshots.`);
+  const data = JSON.parse(readFileSync(path, "utf-8")) as SisterPages;
+  if (root === process.cwd()) cachedPages = data;
+  return data;
+}
+
 export interface Registry {
   generated: string;
   source: {
@@ -81,7 +123,34 @@ export function sisterLinks(council: Council): SisterLink[] {
     // No Asylum Stats link from UK Councils for now (Tom, 8 November 2026).
     if (site === "asylumstats") continue;
     const url = council.sisters[site];
-    if (typeof url === "string") links.push({ site, name: SISTER_SITES[site], url });
+    // Rendered only when the saved sitemap of that site lists the address.
+    const checked = loadSisterPages().councils[council.gss]?.links[site as RenderedSister];
+    if (typeof url === "string" && checked === url) links.push({ site, name: SISTER_SITES[site], url });
   }
   return links;
+}
+
+/** One line of the "More on" list on a council page: where it goes and what it says. */
+export interface SisterBlockLink {
+  site: SisterSite;
+  url: string;
+  text: string;
+}
+
+/**
+ * The "More on" list: each sister council page, and after the UK Demographics
+ * place page its population pyramid and population change pages where the
+ * saved sitemap lists them.
+ */
+export function sisterBlock(council: Council, name: string): SisterBlockLink[] {
+  const block: SisterBlockLink[] = [];
+  for (const link of sisterLinks(council)) {
+    block.push({ site: link.site, url: link.url, text: `${name} on ${link.name}` });
+    if (link.site !== "ukdemographics") continue;
+    for (const page of Object.keys(UKD_PAGES) as UkdPage[]) {
+      const url = loadSisterPages().councils[council.gss]?.ukdemographicsPages[page];
+      if (typeof url === "string") block.push({ site: link.site, url, text: UKD_PAGES[page](name) });
+    }
+  }
+  return block;
 }
