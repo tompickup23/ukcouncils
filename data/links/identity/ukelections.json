@@ -1,0 +1,1406 @@
+{
+  "read": "2026-12-03",
+  "source": {
+    "repository": "tompickup23/ukelections",
+    "commit": "bce932c0e89db7f5a67a478be0e7ce5015da4bc6",
+    "files": [
+      {
+        "path": "data/identity/council-slug-to-lad24.json",
+        "sha256": "9e223e19337a09321b5ee6ac9d5ef0646a11b4ebc4476dfa3078ec2441587735"
+      },
+      {
+        "path": "data/identity/wards-may-2026.json",
+        "sha256": "cc1b1343a60a25903b029d48a1b93a6b4adacc12122e435d05cfe2b8c9640f59"
+      },
+      {
+        "path": "data/identity/wards-2027.json",
+        "sha256": "d1fd913b0fc3dd7b7fd75c5dbf51d57fdeef9ec0594a9a245359af105f905e0b"
+      },
+      {
+        "path": "data/geography/wd26-bgc.geojson",
+        "sha256": "8b3caf49af1bc381c2f2131f32e0f1d512133f888359f7eff60f03a337f7531d"
+      }
+    ]
+  },
+  "method": "code and matchType are UK Elections' own record for the slug (council-slug-to-lad24.json, made by matching names). wardLads counts the ONS ward codes UK Elections lists for the slug (wards-may-2026.json and wards-2027.json, local tier), placed by LAD26CD in ONS Wards (May 2026) Boundaries UK BGC as UK Elections commits it (wd26-bgc.geojson). unplacedWards counts listed codes ONS does not place, such as placeholders for wards drawn after May 2026. The rule is scripts/lib/uke-identity.mjs.",
+  "pages": {
+    "adur": {
+      "code": "E07000223",
+      "name": "Adur",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000223": 14
+      },
+      "unplacedWards": 0
+    },
+    "barking-and-dagenham": {
+      "code": "E09000002",
+      "name": "Barking and Dagenham",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000002": 19
+      },
+      "unplacedWards": 0
+    },
+    "barnet": {
+      "code": "E09000003",
+      "name": "Barnet",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000003": 24
+      },
+      "unplacedWards": 0
+    },
+    "barnsley": {
+      "code": "E08000038",
+      "name": "Barnsley",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000038": 21
+      },
+      "unplacedWards": 21
+    },
+    "basildon": {
+      "code": "E07000066",
+      "name": "Basildon",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000066": 14
+      },
+      "unplacedWards": 0
+    },
+    "basingstoke-and-deane": {
+      "code": "E07000084",
+      "name": "Basingstoke and Deane",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000084": 18
+      },
+      "unplacedWards": 0
+    },
+    "bexley": {
+      "code": "E09000004",
+      "name": "Bexley",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000004": 17
+      },
+      "unplacedWards": 0
+    },
+    "birmingham": {
+      "code": "E08000025",
+      "name": "Birmingham",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000025": 69
+      },
+      "unplacedWards": 0
+    },
+    "blackburn-with-darwen": {
+      "code": "E06000008",
+      "name": "Blackburn with Darwen",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000008": 17
+      },
+      "unplacedWards": 0
+    },
+    "bolton": {
+      "code": "E08000001",
+      "name": "Bolton",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000001": 20
+      },
+      "unplacedWards": 0
+    },
+    "bradford": {
+      "code": "E08000032",
+      "name": "Bradford",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000032": 30
+      },
+      "unplacedWards": 30
+    },
+    "brent": {
+      "code": "E09000005",
+      "name": "Brent",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000005": 22
+      },
+      "unplacedWards": 0
+    },
+    "brentwood": {
+      "code": "E07000068",
+      "name": "Brentwood",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000068": 13
+      },
+      "unplacedWards": 0
+    },
+    "bromley": {
+      "code": "E09000006",
+      "name": "Bromley",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000006": 22
+      },
+      "unplacedWards": 0
+    },
+    "broxbourne": {
+      "code": "E07000095",
+      "name": "Broxbourne",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000095": 10
+      },
+      "unplacedWards": 0
+    },
+    "burnley": {
+      "code": "E07000117",
+      "name": "Burnley",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000117": 15
+      },
+      "unplacedWards": 0
+    },
+    "bury": {
+      "code": "E08000002",
+      "name": "Bury",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000002": 17
+      },
+      "unplacedWards": 0
+    },
+    "calderdale": {
+      "code": "E08000033",
+      "name": "Calderdale",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000033": 18
+      },
+      "unplacedWards": 18
+    },
+    "cambridge": {
+      "code": "E07000008",
+      "name": "Cambridge",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000008": 14
+      },
+      "unplacedWards": 0
+    },
+    "camden": {
+      "code": "E09000007",
+      "name": "Camden",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000007": 20
+      },
+      "unplacedWards": 0
+    },
+    "cannock-chase": {
+      "code": "E07000192",
+      "name": "Cannock Chase",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000192": 12
+      },
+      "unplacedWards": 0
+    },
+    "chelmsford": {
+      "code": "E07000070",
+      "name": "Chelmsford",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000070": 24
+      },
+      "unplacedWards": 0
+    },
+    "cheltenham": {
+      "code": "E07000078",
+      "name": "Cheltenham",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000078": 20
+      },
+      "unplacedWards": 0
+    },
+    "cherwell": {
+      "code": "E07000177",
+      "name": "Cherwell",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000177": 16
+      },
+      "unplacedWards": 0
+    },
+    "chesterfield": {
+      "code": "E07000034",
+      "name": "Chesterfield",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000034": 16
+      },
+      "unplacedWards": 0
+    },
+    "chorley": {
+      "code": "E07000118",
+      "name": "Chorley",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000118": 14
+      },
+      "unplacedWards": 0
+    },
+    "city-of-lincoln": {
+      "code": "E07000138",
+      "name": "Lincoln",
+      "matchType": "fuzzy",
+      "wardLads": {
+        "E07000138": 11
+      },
+      "unplacedWards": 0
+    },
+    "colchester": {
+      "code": "E07000071",
+      "name": "Colchester",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000071": 17
+      },
+      "unplacedWards": 0
+    },
+    "coventry": {
+      "code": "E08000026",
+      "name": "Coventry",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000026": 18
+      },
+      "unplacedWards": 18
+    },
+    "crawley": {
+      "code": "E07000226",
+      "name": "Crawley",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000226": 13
+      },
+      "unplacedWards": 0
+    },
+    "croydon": {
+      "code": "E09000008",
+      "name": "Croydon",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000008": 28
+      },
+      "unplacedWards": 0
+    },
+    "dudley": {
+      "code": "E08000027",
+      "name": "Dudley",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000027": 24
+      },
+      "unplacedWards": 0
+    },
+    "ealing": {
+      "code": "E09000009",
+      "name": "Ealing",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000009": 24
+      },
+      "unplacedWards": 0
+    },
+    "east-hertfordshire": {
+      "code": "E07000242",
+      "name": "East Hertfordshire",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000242": 26
+      },
+      "unplacedWards": 0
+    },
+    "east-surrey": {
+      "code": null,
+      "name": null,
+      "matchType": "unmatched",
+      "wardLads": {},
+      "unplacedWards": 36
+    },
+    "east-sussex": {
+      "code": null,
+      "name": null,
+      "matchType": "unmatched",
+      "wardLads": {},
+      "unplacedWards": 50
+    },
+    "eastleigh": {
+      "code": "E07000086",
+      "name": "Eastleigh",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000086": 14
+      },
+      "unplacedWards": 0
+    },
+    "enfield": {
+      "code": "E09000010",
+      "name": "Enfield",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000010": 25
+      },
+      "unplacedWards": 0
+    },
+    "epping-forest": {
+      "code": "E07000072",
+      "name": "Epping Forest",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000072": 18
+      },
+      "unplacedWards": 0
+    },
+    "essex": {
+      "code": null,
+      "name": null,
+      "matchType": "unmatched",
+      "wardLads": {},
+      "unplacedWards": 78
+    },
+    "exeter": {
+      "code": "E07000041",
+      "name": "Exeter",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000041": 13
+      },
+      "unplacedWards": 0
+    },
+    "fareham": {
+      "code": "E07000087",
+      "name": "Fareham",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000087": 16
+      },
+      "unplacedWards": 0
+    },
+    "gateshead": {
+      "code": "E08000037",
+      "name": "Gateshead",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000037": 22
+      },
+      "unplacedWards": 22
+    },
+    "gloucestershire": {
+      "code": null,
+      "name": null,
+      "matchType": "unmatched",
+      "wardLads": {},
+      "unplacedWards": 1
+    },
+    "gosport": {
+      "code": "E07000088",
+      "name": "Gosport",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000088": 14
+      },
+      "unplacedWards": 0
+    },
+    "great-yarmouth": {
+      "code": "E07000145",
+      "name": "Great Yarmouth",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000145": 17
+      },
+      "unplacedWards": 0
+    },
+    "greenwich": {
+      "code": "E09000011",
+      "name": "Greenwich",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000011": 23
+      },
+      "unplacedWards": 0
+    },
+    "guildford": {
+      "code": "E07000209",
+      "name": "Guildford",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000209": 1
+      },
+      "unplacedWards": 0
+    },
+    "hackney": {
+      "code": "E09000012",
+      "name": "Hackney",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000012": 21
+      },
+      "unplacedWards": 0
+    },
+    "halton": {
+      "code": "E06000006",
+      "name": "Halton",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000006": 18
+      },
+      "unplacedWards": 0
+    },
+    "hammersmith-and-fulham": {
+      "code": "E09000013",
+      "name": "Hammersmith and Fulham",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000013": 21
+      },
+      "unplacedWards": 0
+    },
+    "hampshire": {
+      "code": null,
+      "name": null,
+      "matchType": "unmatched",
+      "wardLads": {},
+      "unplacedWards": 76
+    },
+    "haringey": {
+      "code": "E09000014",
+      "name": "Haringey",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000014": 21
+      },
+      "unplacedWards": 0
+    },
+    "harlow": {
+      "code": "E07000073",
+      "name": "Harlow",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000073": 11
+      },
+      "unplacedWards": 0
+    },
+    "harrow": {
+      "code": "E09000015",
+      "name": "Harrow",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000015": 22
+      },
+      "unplacedWards": 0
+    },
+    "hart": {
+      "code": "E07000089",
+      "name": "Hart",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000089": 11
+      },
+      "unplacedWards": 0
+    },
+    "hartlepool": {
+      "code": "E06000001",
+      "name": "Hartlepool",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000001": 12
+      },
+      "unplacedWards": 0
+    },
+    "hastings": {
+      "code": "E07000062",
+      "name": "Hastings",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000062": 16
+      },
+      "unplacedWards": 0
+    },
+    "havant": {
+      "code": "E07000090",
+      "name": "Havant",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000090": 12
+      },
+      "unplacedWards": 0
+    },
+    "havering": {
+      "code": "E09000016",
+      "name": "Havering",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000016": 20
+      },
+      "unplacedWards": 0
+    },
+    "hertfordshire": {
+      "code": null,
+      "name": null,
+      "matchType": "unmatched",
+      "wardLads": {},
+      "unplacedWards": 1
+    },
+    "hertsmere": {
+      "code": "E07000098",
+      "name": "Hertsmere",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000098": 16
+      },
+      "unplacedWards": 0
+    },
+    "hillingdon": {
+      "code": "E09000017",
+      "name": "Hillingdon",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000017": 21
+      },
+      "unplacedWards": 0
+    },
+    "horsham": {
+      "code": "E07000227",
+      "name": "Horsham",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000227": 22
+      },
+      "unplacedWards": 0
+    },
+    "hounslow": {
+      "code": "E09000018",
+      "name": "Hounslow",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000018": 22
+      },
+      "unplacedWards": 0
+    },
+    "huntingdonshire": {
+      "code": "E07000011",
+      "name": "Huntingdonshire",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000011": 26
+      },
+      "unplacedWards": 0
+    },
+    "hyndburn": {
+      "code": "E07000120",
+      "name": "Hyndburn",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000120": 16
+      },
+      "unplacedWards": 0
+    },
+    "ipswich": {
+      "code": "E07000202",
+      "name": "Ipswich",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000202": 16
+      },
+      "unplacedWards": 0
+    },
+    "isle-of-wight": {
+      "code": "E06000046",
+      "name": "Isle of Wight",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000046": 39
+      },
+      "unplacedWards": 0
+    },
+    "islington": {
+      "code": "E09000019",
+      "name": "Islington",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000019": 17
+      },
+      "unplacedWards": 0
+    },
+    "kensington-and-chelsea": {
+      "code": "E09000020",
+      "name": "Kensington and Chelsea",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000020": 18
+      },
+      "unplacedWards": 0
+    },
+    "kingston-upon-hull": {
+      "code": "E06000010",
+      "name": "Kingston upon Hull, City of",
+      "matchType": "fuzzy",
+      "wardLads": {
+        "E06000010": 21
+      },
+      "unplacedWards": 0
+    },
+    "kingston-upon-thames": {
+      "code": "E09000021",
+      "name": "Kingston upon Thames",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000021": 19
+      },
+      "unplacedWards": 0
+    },
+    "kirklees": {
+      "code": "E08000034",
+      "name": "Kirklees",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000034": 23
+      },
+      "unplacedWards": 23
+    },
+    "knowsley": {
+      "code": "E08000011",
+      "name": "Knowsley",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000011": 15
+      },
+      "unplacedWards": 0
+    },
+    "lambeth": {
+      "code": "E09000022",
+      "name": "Lambeth",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000022": 25
+      },
+      "unplacedWards": 0
+    },
+    "leeds": {
+      "code": "E08000035",
+      "name": "Leeds",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000035": 33
+      },
+      "unplacedWards": 0
+    },
+    "lewes": {
+      "code": "E07000063",
+      "name": "Lewes",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000063": 21
+      },
+      "unplacedWards": 0
+    },
+    "lewisham": {
+      "code": "E09000023",
+      "name": "Lewisham",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000023": 19
+      },
+      "unplacedWards": 0
+    },
+    "manchester": {
+      "code": "E08000003",
+      "name": "Manchester",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000003": 32
+      },
+      "unplacedWards": 0
+    },
+    "merton": {
+      "code": "E09000024",
+      "name": "Merton",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000024": 20
+      },
+      "unplacedWards": 0
+    },
+    "mid-sussex": {
+      "code": "E07000228",
+      "name": "Mid Sussex",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000228": 27
+      },
+      "unplacedWards": 0
+    },
+    "milton-keynes": {
+      "code": "E06000042",
+      "name": "Milton Keynes",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000042": 19
+      },
+      "unplacedWards": 21
+    },
+    "newcastle-under-lyme": {
+      "code": "E07000195",
+      "name": "Newcastle-under-Lyme",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000195": 21
+      },
+      "unplacedWards": 0
+    },
+    "newcastle-upon-tyne": {
+      "code": "E08000021",
+      "name": "Newcastle upon Tyne",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000021": 26
+      },
+      "unplacedWards": 26
+    },
+    "newham": {
+      "code": "E09000025",
+      "name": "Newham",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000025": 24
+      },
+      "unplacedWards": 0
+    },
+    "newport": {
+      "code": "W06000022",
+      "name": "Newport",
+      "matchType": "exact",
+      "wardLads": {
+        "W06000022": 1
+      },
+      "unplacedWards": 0
+    },
+    "norfolk": {
+      "code": null,
+      "name": null,
+      "matchType": "unmatched",
+      "wardLads": {},
+      "unplacedWards": 84
+    },
+    "north-east-lincolnshire": {
+      "code": "E06000012",
+      "name": "North East Lincolnshire",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000012": 15
+      },
+      "unplacedWards": 0
+    },
+    "north-tyneside": {
+      "code": "E08000022",
+      "name": "North Tyneside",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000022": 20
+      },
+      "unplacedWards": 0
+    },
+    "norwich": {
+      "code": "E07000148",
+      "name": "Norwich",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000148": 13
+      },
+      "unplacedWards": 0
+    },
+    "nuneaton-and-bedworth": {
+      "code": "E07000219",
+      "name": "Nuneaton and Bedworth",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000219": 19
+      },
+      "unplacedWards": 0
+    },
+    "oldham": {
+      "code": "E08000004",
+      "name": "Oldham",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000004": 20
+      },
+      "unplacedWards": 0
+    },
+    "oxford": {
+      "code": "E07000178",
+      "name": "Oxford",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000178": 24
+      },
+      "unplacedWards": 0
+    },
+    "pendle": {
+      "code": "E07000122",
+      "name": "Pendle",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000122": 12
+      },
+      "unplacedWards": 0
+    },
+    "peterborough": {
+      "code": "E06000031",
+      "name": "Peterborough",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000031": 22
+      },
+      "unplacedWards": 0
+    },
+    "plymouth": {
+      "code": "E06000026",
+      "name": "Plymouth",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000026": 20
+      },
+      "unplacedWards": 0
+    },
+    "portsmouth": {
+      "code": "E06000044",
+      "name": "Portsmouth",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000044": 14
+      },
+      "unplacedWards": 0
+    },
+    "powys": {
+      "code": "W06000023",
+      "name": "Powys",
+      "matchType": "exact",
+      "wardLads": {
+        "W06000023": 1
+      },
+      "unplacedWards": 0
+    },
+    "preston": {
+      "code": "E07000123",
+      "name": "Preston",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000123": 16
+      },
+      "unplacedWards": 0
+    },
+    "reading": {
+      "code": "E06000038",
+      "name": "Reading",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000038": 16
+      },
+      "unplacedWards": 0
+    },
+    "redbridge": {
+      "code": "E09000026",
+      "name": "Redbridge",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000026": 22
+      },
+      "unplacedWards": 0
+    },
+    "redditch": {
+      "code": "E07000236",
+      "name": "Redditch",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000236": 9
+      },
+      "unplacedWards": 0
+    },
+    "reigate-and-banstead": {
+      "code": "E07000211",
+      "name": "Reigate and Banstead",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000211": 1
+      },
+      "unplacedWards": 0
+    },
+    "richmond-upon-thames": {
+      "code": "E09000027",
+      "name": "Richmond upon Thames",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000027": 18
+      },
+      "unplacedWards": 0
+    },
+    "rochdale": {
+      "code": "E08000005",
+      "name": "Rochdale",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000005": 20
+      },
+      "unplacedWards": 0
+    },
+    "rochford": {
+      "code": "E07000075",
+      "name": "Rochford",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000075": 13
+      },
+      "unplacedWards": 0
+    },
+    "rother": {
+      "code": "E07000064",
+      "name": "Rother",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000064": 21
+      },
+      "unplacedWards": 0
+    },
+    "rugby": {
+      "code": "E07000220",
+      "name": "Rugby",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000220": 16
+      },
+      "unplacedWards": 0
+    },
+    "rushmoor": {
+      "code": "E07000092",
+      "name": "Rushmoor",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000092": 13
+      },
+      "unplacedWards": 0
+    },
+    "salford": {
+      "code": "E08000006",
+      "name": "Salford",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000006": 20
+      },
+      "unplacedWards": 0
+    },
+    "sandwell": {
+      "code": "E08000028",
+      "name": "Sandwell",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000028": 24
+      },
+      "unplacedWards": 24
+    },
+    "sefton": {
+      "code": "E08000014",
+      "name": "Sefton",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000014": 22
+      },
+      "unplacedWards": 22
+    },
+    "sheffield": {
+      "code": "E08000039",
+      "name": "Sheffield",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000039": 28
+      },
+      "unplacedWards": 0
+    },
+    "solihull": {
+      "code": "E08000029",
+      "name": "Solihull",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000029": 17
+      },
+      "unplacedWards": 17
+    },
+    "somerset": {
+      "code": "E06000066",
+      "name": "Somerset",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000066": 1
+      },
+      "unplacedWards": 0
+    },
+    "south-cambridgeshire": {
+      "code": "E07000012",
+      "name": "South Cambridgeshire",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000012": 26
+      },
+      "unplacedWards": 0
+    },
+    "south-tyneside": {
+      "code": "E08000023",
+      "name": "South Tyneside",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000023": 18
+      },
+      "unplacedWards": 18
+    },
+    "southampton": {
+      "code": "E06000045",
+      "name": "Southampton",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000045": 17
+      },
+      "unplacedWards": 0
+    },
+    "southend-on-sea": {
+      "code": "E06000033",
+      "name": "Southend-on-Sea",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000033": 17
+      },
+      "unplacedWards": 0
+    },
+    "southwark": {
+      "code": "E09000028",
+      "name": "Southwark",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000028": 23
+      },
+      "unplacedWards": 0
+    },
+    "st-albans": {
+      "code": "E07000240",
+      "name": "St Albans",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000240": 20
+      },
+      "unplacedWards": 0
+    },
+    "st-helens": {
+      "code": "E08000013",
+      "name": "St Helens",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000013": 18
+      },
+      "unplacedWards": 0
+    },
+    "stevenage": {
+      "code": "E07000243",
+      "name": "Stevenage",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000243": 13
+      },
+      "unplacedWards": 0
+    },
+    "stockport": {
+      "code": "E08000007",
+      "name": "Stockport",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000007": 21
+      },
+      "unplacedWards": 0
+    },
+    "stratford-on-avon": {
+      "code": "E07000221",
+      "name": "Stratford-on-Avon",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000221": 39
+      },
+      "unplacedWards": 0
+    },
+    "suffolk": {
+      "code": null,
+      "name": null,
+      "matchType": "unmatched",
+      "wardLads": {},
+      "unplacedWards": 69
+    },
+    "sunderland": {
+      "code": "E08000024",
+      "name": "Sunderland",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000024": 25
+      },
+      "unplacedWards": 25
+    },
+    "surrey": {
+      "code": "E07000214",
+      "name": "Surrey Heath",
+      "matchType": "fuzzy",
+      "wardLads": {},
+      "unplacedWards": 1
+    },
+    "sutton": {
+      "code": "E09000029",
+      "name": "Sutton",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000029": 20
+      },
+      "unplacedWards": 0
+    },
+    "swindon": {
+      "code": "E06000030",
+      "name": "Swindon",
+      "matchType": "exact",
+      "wardLads": {},
+      "unplacedWards": 25
+    },
+    "tameside": {
+      "code": "E08000008",
+      "name": "Tameside",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000008": 19
+      },
+      "unplacedWards": 0
+    },
+    "tamworth": {
+      "code": "E07000199",
+      "name": "Tamworth",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000199": 10
+      },
+      "unplacedWards": 0
+    },
+    "three-rivers": {
+      "code": "E07000102",
+      "name": "Three Rivers",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000102": 13
+      },
+      "unplacedWards": 0
+    },
+    "thurrock": {
+      "code": "E06000034",
+      "name": "Thurrock",
+      "matchType": "exact",
+      "wardLads": {},
+      "unplacedWards": 20
+    },
+    "tower-hamlets": {
+      "code": "E09000030",
+      "name": "Tower Hamlets",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000030": 20
+      },
+      "unplacedWards": 0
+    },
+    "trafford": {
+      "code": "E08000009",
+      "name": "Trafford",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000009": 21
+      },
+      "unplacedWards": 0
+    },
+    "tunbridge-wells": {
+      "code": "E07000116",
+      "name": "Tunbridge Wells",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000116": 14
+      },
+      "unplacedWards": 0
+    },
+    "wakefield": {
+      "code": "E08000036",
+      "name": "Wakefield",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000036": 21
+      },
+      "unplacedWards": 21
+    },
+    "walsall": {
+      "code": "E08000030",
+      "name": "Walsall",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000030": 20
+      },
+      "unplacedWards": 20
+    },
+    "waltham-forest": {
+      "code": "E09000031",
+      "name": "Waltham Forest",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000031": 22
+      },
+      "unplacedWards": 0
+    },
+    "wandsworth": {
+      "code": "E09000032",
+      "name": "Wandsworth",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000032": 22
+      },
+      "unplacedWards": 0
+    },
+    "watford": {
+      "code": "E07000103",
+      "name": "Watford",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000103": 12
+      },
+      "unplacedWards": 0
+    },
+    "welwyn-hatfield": {
+      "code": "E07000241",
+      "name": "Welwyn Hatfield",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000241": 16
+      },
+      "unplacedWards": 0
+    },
+    "west-lancashire": {
+      "code": "E07000127",
+      "name": "West Lancashire",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000127": 15
+      },
+      "unplacedWards": 0
+    },
+    "west-northamptonshire": {
+      "code": "E06000062",
+      "name": "West Northamptonshire",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000062": 1
+      },
+      "unplacedWards": 0
+    },
+    "west-oxfordshire": {
+      "code": "E07000181",
+      "name": "West Oxfordshire",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000181": 27
+      },
+      "unplacedWards": 0
+    },
+    "west-suffolk": {
+      "code": "E07000245",
+      "name": "West Suffolk",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000245": 43
+      },
+      "unplacedWards": 0
+    },
+    "west-surrey": {
+      "code": null,
+      "name": null,
+      "matchType": "unmatched",
+      "wardLads": {},
+      "unplacedWards": 45
+    },
+    "west-sussex": {
+      "code": null,
+      "name": null,
+      "matchType": "unmatched",
+      "wardLads": {},
+      "unplacedWards": 70
+    },
+    "westminster": {
+      "code": "E09000033",
+      "name": "Westminster",
+      "matchType": "exact",
+      "wardLads": {
+        "E09000033": 18
+      },
+      "unplacedWards": 0
+    },
+    "wigan": {
+      "code": "E08000010",
+      "name": "Wigan",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000010": 25
+      },
+      "unplacedWards": 0
+    },
+    "winchester": {
+      "code": "E07000094",
+      "name": "Winchester",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000094": 16
+      },
+      "unplacedWards": 0
+    },
+    "wokingham": {
+      "code": "E06000041",
+      "name": "Wokingham",
+      "matchType": "exact",
+      "wardLads": {
+        "E06000041": 18
+      },
+      "unplacedWards": 0
+    },
+    "wolverhampton": {
+      "code": "E08000031",
+      "name": "Wolverhampton",
+      "matchType": "exact",
+      "wardLads": {
+        "E08000031": 20
+      },
+      "unplacedWards": 0
+    },
+    "worthing": {
+      "code": "E07000229",
+      "name": "Worthing",
+      "matchType": "exact",
+      "wardLads": {
+        "E07000229": 13
+      },
+      "unplacedWards": 0
+    }
+  }
+}

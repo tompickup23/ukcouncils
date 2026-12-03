@@ -18,6 +18,7 @@
     "data:council-tax": "node scripts/fetch-council-tax.mjs",
     "data:spending": "node scripts/fetch-spending-summaries.mjs",
     "data:registry": "node scripts/build-registry.mjs",
+    "data:registry:snapshots": "node scripts/build-registry.mjs --snapshots",
     "indexnow": "node scripts/indexnow.mjs",
     "data:efs-check": "node scripts/check-efs-source.mjs",
     "diff:numbers": "node scripts/diff-numbers.mjs",

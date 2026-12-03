@@ -1,0 +1,4422 @@
+{
+  "checked": "2026-12-02",
+  "registry": "data/registry/councils.json",
+  "rule": "A sister council page renders only when the registry names it and its URL is in the saved sitemap below. A UK Demographics population pyramid or population change page renders only when the place page does and its own URL is in the saved UK Demographics sitemap.",
+  "identity": {
+    "ukelections": {
+      "file": "data/links/identity/ukelections.json",
+      "rule": "A UK Elections page renders only when UK Elections' own record for it names the council's GSS code (or, for Barnsley and Sheffield only, the ONS predecessor code), every ward code it lists that ONS places lies in that council, and a record UK Elections marks as a name match other than exact is confirmed by at least one such ward code.",
+      "held": [
+        {
+          "gss": "E07000214",
+          "slug": "surrey-heath",
+          "url": "https://ukelections.co.uk/seats/surrey/",
+          "reason": "UK Elections matched this page by name only (fuzzy) and no ward code confirms it"
+        }
+      ]
+    }
+  },
+  "snapshots": {
+    "ukelections": {
+      "file": "data/links/sitemaps/ukelections.json",
+      "accessed": "2026-12-02",
+      "files": [
+        {
+          "url": "https://ukelections.co.uk/sitemap.xml",
+          "sha256": "7f2d861e7b679f923f72d09a90d63b26847d63c0df617dcfb33f41b5d55c74ec"
+        },
+        {
+          "url": "https://ukelections.co.uk/sitemap-core.xml",
+          "sha256": "524f19789f0cf27503d67694b3f921f81173b0d38da59d29e107105d34598004"
+        },
+        {
+          "url": "https://ukelections.co.uk/sitemap-councils.xml",
+          "sha256": "4c5659f8c1ac861828e06154eb9cdddcac28d0dd75ae36f72306273ce4501dc1"
+        },
+        {
+          "url": "https://ukelections.co.uk/sitemap-constituencies.xml",
+          "sha256": "8ac305c2c7afe274ac544de91628acbc8c4b0f7ae5de083d4004b7501abc9ec3"
+        },
+        {
+          "url": "https://ukelections.co.uk/sitemap-by-elections.xml",
+          "sha256": "84c15dd8430dc1114f7eb9d1a2786a03f636936c5975f480e6700f65fbc31c78"
+        }
+      ]
+    },
+    "ukdemographics": {
+      "file": "data/links/sitemaps/ukdemographics.json",
+      "accessed": "2026-12-02",
+      "files": [
+        {
+          "url": "https://ukdemographics.co.uk/sitemap.xml",
+          "sha256": "72fcf523dd492759871756eb1994117be41645d0e3e8bfb63a222c83fc7ba232"
+        }
+      ]
+    },
+    "aidoge": {
+      "file": "data/links/sitemaps/aidoge.json",
+      "accessed": "2026-12-02",
+      "files": [
+        {
+          "url": "https://aidoge.co.uk/sitemap.xml",
+          "sha256": "11c9ac593cc5ef7613c37261d581c2ec8452d5c101f57f3cdff2efc497c52f4b"
+        },
+        {
+          "url": "https://aidoge.co.uk/sitemap-bodies.xml",
+          "sha256": "9e0287d3b12da7748b2e59a7fbaceee7aee21f39c943b4e92366f445a8771acd"
+        },
+        {
+          "url": "https://aidoge.co.uk/sitemap-hubs.xml",
+          "sha256": "172a32266e852b49b664dddb2bc8f7eb68d345fe517076f39dafd0ac7332d4a0"
+        },
+        {
+          "url": "https://aidoge.co.uk/sitemap-suppliers.xml",
+          "sha256": "bec9517c0bba1766437161e13f87609f9e933d40030768258a737a7dbdafce7b"
+        }
+      ]
+    }
+  },
+  "counts": {
+    "ukelections": 145,
+    "ukdemographics": 318,
+    "aidoge": 234
+  },
+  "pageCounts": {
+    "populationPyramid": 318,
+    "populationChange": 318
+  },
+  "councils": {
+    "E06000001": {
+      "slug": "hartlepool",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/hartlepool/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/hartlepool/",
+        "aidoge": "https://aidoge.co.uk/councils/hartlepool/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/hartlepool/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/hartlepool/population-change/"
+      }
+    },
+    "E06000002": {
+      "slug": "middlesbrough",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/middlesbrough/",
+        "aidoge": "https://aidoge.co.uk/councils/middlesbrough/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/middlesbrough/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/middlesbrough/population-change/"
+      }
+    },
+    "E06000003": {
+      "slug": "redcar-and-cleveland",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/redcar-and-cleveland/",
+        "aidoge": "https://aidoge.co.uk/councils/redcar_and_cleveland/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/redcar-and-cleveland/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/redcar-and-cleveland/population-change/"
+      }
+    },
+    "E06000004": {
+      "slug": "stockton-on-tees",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/stockton-on-tees/",
+        "aidoge": "https://aidoge.co.uk/councils/stockton_on_tees/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/stockton-on-tees/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/stockton-on-tees/population-change/"
+      }
+    },
+    "E06000005": {
+      "slug": "darlington",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/darlington/",
+        "aidoge": "https://aidoge.co.uk/councils/darlington/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/darlington/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/darlington/population-change/"
+      }
+    },
+    "E06000006": {
+      "slug": "halton",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/halton/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/halton/",
+        "aidoge": "https://aidoge.co.uk/councils/halton/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/halton/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/halton/population-change/"
+      }
+    },
+    "E06000007": {
+      "slug": "warrington",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/warrington/",
+        "aidoge": "https://aidoge.co.uk/councils/warrington/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/warrington/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/warrington/population-change/"
+      }
+    },
+    "E06000008": {
+      "slug": "blackburn-with-darwen",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/blackburn-with-darwen/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/blackburn-with-darwen/",
+        "aidoge": "https://aidoge.co.uk/councils/blackburn/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/blackburn-with-darwen/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/blackburn-with-darwen/population-change/"
+      }
+    },
+    "E06000009": {
+      "slug": "blackpool",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/blackpool/",
+        "aidoge": "https://aidoge.co.uk/councils/blackpool/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/blackpool/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/blackpool/population-change/"
+      }
+    },
+    "E06000010": {
+      "slug": "kingston-upon-hull-city-of",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/kingston-upon-hull/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/kingston-upon-hull-city-of/",
+        "aidoge": "https://aidoge.co.uk/councils/kingston_upon_hull/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/kingston-upon-hull-city-of/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/kingston-upon-hull-city-of/population-change/"
+      }
+    },
+    "E06000011": {
+      "slug": "east-riding-of-yorkshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/east-riding-of-yorkshire/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/east-riding-of-yorkshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/east-riding-of-yorkshire/population-change/"
+      }
+    },
+    "E06000012": {
+      "slug": "north-east-lincolnshire",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/north-east-lincolnshire/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-east-lincolnshire/",
+        "aidoge": "https://aidoge.co.uk/councils/north_east_lincolnshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-east-lincolnshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-east-lincolnshire/population-change/"
+      }
+    },
+    "E06000013": {
+      "slug": "north-lincolnshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-lincolnshire/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-lincolnshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-lincolnshire/population-change/"
+      }
+    },
+    "E06000014": {
+      "slug": "york",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/york/",
+        "aidoge": "https://aidoge.co.uk/councils/york/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/york/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/york/population-change/"
+      }
+    },
+    "E06000015": {
+      "slug": "derby",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/derby/",
+        "aidoge": "https://aidoge.co.uk/councils/derby_city/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/derby/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/derby/population-change/"
+      }
+    },
+    "E06000016": {
+      "slug": "leicester",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/leicester/",
+        "aidoge": "https://aidoge.co.uk/councils/leicester_city/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/leicester/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/leicester/population-change/"
+      }
+    },
+    "E06000017": {
+      "slug": "rutland",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/rutland/",
+        "aidoge": "https://aidoge.co.uk/councils/rutland/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/rutland/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/rutland/population-change/"
+      }
+    },
+    "E06000018": {
+      "slug": "nottingham",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/nottingham/",
+        "aidoge": "https://aidoge.co.uk/councils/nottingham_city/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/nottingham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/nottingham/population-change/"
+      }
+    },
+    "E06000019": {
+      "slug": "herefordshire-county-of",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/herefordshire-county-of/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/herefordshire-county-of/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/herefordshire-county-of/population-change/"
+      }
+    },
+    "E06000020": {
+      "slug": "telford-and-wrekin",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/telford-and-wrekin/",
+        "aidoge": "https://aidoge.co.uk/councils/telford_and_the_wrekin/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/telford-and-wrekin/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/telford-and-wrekin/population-change/"
+      }
+    },
+    "E06000021": {
+      "slug": "stoke-on-trent",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/stoke-on-trent/",
+        "aidoge": "https://aidoge.co.uk/councils/stoke_on_trent/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/stoke-on-trent/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/stoke-on-trent/population-change/"
+      }
+    },
+    "E06000022": {
+      "slug": "bath-and-north-east-somerset",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/bath-and-north-east-somerset/",
+        "aidoge": "https://aidoge.co.uk/councils/bath_and_north_east_somerset/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bath-and-north-east-somerset/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bath-and-north-east-somerset/population-change/"
+      }
+    },
+    "E06000023": {
+      "slug": "bristol-city-of",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/bristol-city-of/",
+        "aidoge": "https://aidoge.co.uk/councils/bristol/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bristol-city-of/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bristol-city-of/population-change/"
+      }
+    },
+    "E06000024": {
+      "slug": "north-somerset",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-somerset/",
+        "aidoge": "https://aidoge.co.uk/councils/north_somerset/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-somerset/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-somerset/population-change/"
+      }
+    },
+    "E06000025": {
+      "slug": "south-gloucestershire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-gloucestershire/",
+        "aidoge": "https://aidoge.co.uk/councils/south_gloucestershire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-gloucestershire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-gloucestershire/population-change/"
+      }
+    },
+    "E06000026": {
+      "slug": "plymouth",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/plymouth/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/plymouth/",
+        "aidoge": "https://aidoge.co.uk/councils/plymouth/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/plymouth/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/plymouth/population-change/"
+      }
+    },
+    "E06000027": {
+      "slug": "torbay",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/torbay/",
+        "aidoge": "https://aidoge.co.uk/councils/torbay/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/torbay/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/torbay/population-change/"
+      }
+    },
+    "E06000030": {
+      "slug": "swindon",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/swindon/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/swindon/",
+        "aidoge": "https://aidoge.co.uk/councils/swindon/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/swindon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/swindon/population-change/"
+      }
+    },
+    "E06000031": {
+      "slug": "peterborough",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/peterborough/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/peterborough/",
+        "aidoge": "https://aidoge.co.uk/councils/peterborough/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/peterborough/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/peterborough/population-change/"
+      }
+    },
+    "E06000032": {
+      "slug": "luton",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/luton/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/luton/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/luton/population-change/"
+      }
+    },
+    "E06000033": {
+      "slug": "southend-on-sea",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/southend-on-sea/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/southend-on-sea/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/southend-on-sea/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/southend-on-sea/population-change/"
+      }
+    },
+    "E06000034": {
+      "slug": "thurrock",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/thurrock/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/thurrock/",
+        "aidoge": "https://aidoge.co.uk/councils/thurrock/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/thurrock/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/thurrock/population-change/"
+      }
+    },
+    "E06000035": {
+      "slug": "medway",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/medway/",
+        "aidoge": "https://aidoge.co.uk/councils/medway_towns/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/medway/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/medway/population-change/"
+      }
+    },
+    "E06000036": {
+      "slug": "bracknell-forest",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/bracknell-forest/",
+        "aidoge": "https://aidoge.co.uk/councils/bracknell_forest/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bracknell-forest/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bracknell-forest/population-change/"
+      }
+    },
+    "E06000037": {
+      "slug": "west-berkshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/west-berkshire/",
+        "aidoge": "https://aidoge.co.uk/councils/west_berkshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/west-berkshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/west-berkshire/population-change/"
+      }
+    },
+    "E06000038": {
+      "slug": "reading",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/reading/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/reading/",
+        "aidoge": "https://aidoge.co.uk/councils/reading/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/reading/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/reading/population-change/"
+      }
+    },
+    "E06000039": {
+      "slug": "slough",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/slough/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/slough/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/slough/population-change/"
+      }
+    },
+    "E06000040": {
+      "slug": "windsor-and-maidenhead",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/windsor-and-maidenhead/",
+        "aidoge": "https://aidoge.co.uk/councils/windsor_and_maidenhead/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/windsor-and-maidenhead/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/windsor-and-maidenhead/population-change/"
+      }
+    },
+    "E06000041": {
+      "slug": "wokingham",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/wokingham/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/wokingham/",
+        "aidoge": "https://aidoge.co.uk/councils/wokingham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wokingham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wokingham/population-change/"
+      }
+    },
+    "E06000042": {
+      "slug": "milton-keynes",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/milton-keynes/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/milton-keynes/",
+        "aidoge": "https://aidoge.co.uk/councils/milton_keynes/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/milton-keynes/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/milton-keynes/population-change/"
+      }
+    },
+    "E06000043": {
+      "slug": "brighton-and-hove",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/brighton-and-hove/",
+        "aidoge": "https://aidoge.co.uk/councils/brighton_and_hove/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/brighton-and-hove/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/brighton-and-hove/population-change/"
+      }
+    },
+    "E06000044": {
+      "slug": "portsmouth",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/portsmouth/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/portsmouth/",
+        "aidoge": "https://aidoge.co.uk/councils/portsmouth/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/portsmouth/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/portsmouth/population-change/"
+      }
+    },
+    "E06000045": {
+      "slug": "southampton",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/southampton/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/southampton/",
+        "aidoge": "https://aidoge.co.uk/councils/southampton/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/southampton/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/southampton/population-change/"
+      }
+    },
+    "E06000046": {
+      "slug": "isle-of-wight",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/isle-of-wight/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/isle-of-wight/",
+        "aidoge": "https://aidoge.co.uk/councils/isle_of_wight/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/isle-of-wight/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/isle-of-wight/population-change/"
+      }
+    },
+    "E06000047": {
+      "slug": "county-durham",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/county-durham/",
+        "aidoge": "https://aidoge.co.uk/councils/durham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/county-durham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/county-durham/population-change/"
+      }
+    },
+    "E06000049": {
+      "slug": "cheshire-east",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/cheshire-east/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/cheshire-east/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/cheshire-east/population-change/"
+      }
+    },
+    "E06000050": {
+      "slug": "cheshire-west-and-chester",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/cheshire-west-and-chester/",
+        "aidoge": "https://aidoge.co.uk/councils/cheshire_west_and_chester/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/cheshire-west-and-chester/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/cheshire-west-and-chester/population-change/"
+      }
+    },
+    "E06000051": {
+      "slug": "shropshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/shropshire/",
+        "aidoge": "https://aidoge.co.uk/councils/shropshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/shropshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/shropshire/population-change/"
+      }
+    },
+    "E06000052": {
+      "slug": "cornwall",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/cornwall/",
+        "aidoge": "https://aidoge.co.uk/councils/cornwall/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/cornwall/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/cornwall/population-change/"
+      }
+    },
+    "E06000053": {
+      "slug": "isles-of-scilly",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/isles-of-scilly/",
+        "aidoge": "https://aidoge.co.uk/councils/isles_of_scilly/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/isles-of-scilly/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/isles-of-scilly/population-change/"
+      }
+    },
+    "E06000054": {
+      "slug": "wiltshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/wiltshire/",
+        "aidoge": "https://aidoge.co.uk/councils/wiltshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wiltshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wiltshire/population-change/"
+      }
+    },
+    "E06000055": {
+      "slug": "bedford",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/bedford/",
+        "aidoge": "https://aidoge.co.uk/councils/bedford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bedford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bedford/population-change/"
+      }
+    },
+    "E06000056": {
+      "slug": "central-bedfordshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/central-bedfordshire/",
+        "aidoge": "https://aidoge.co.uk/councils/central_bedfordshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/central-bedfordshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/central-bedfordshire/population-change/"
+      }
+    },
+    "E06000057": {
+      "slug": "northumberland",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/northumberland/",
+        "aidoge": "https://aidoge.co.uk/councils/northumberland/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/northumberland/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/northumberland/population-change/"
+      }
+    },
+    "E06000058": {
+      "slug": "bournemouth-christchurch-and-poole",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/bournemouth-christchurch-and-poole/",
+        "aidoge": "https://aidoge.co.uk/councils/bournemouth_christchurch_and_poole/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bournemouth-christchurch-and-poole/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bournemouth-christchurch-and-poole/population-change/"
+      }
+    },
+    "E06000059": {
+      "slug": "dorset",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/dorset/",
+        "aidoge": "https://aidoge.co.uk/councils/dorset/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/dorset/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/dorset/population-change/"
+      }
+    },
+    "E06000060": {
+      "slug": "buckinghamshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/buckinghamshire/",
+        "aidoge": "https://aidoge.co.uk/councils/buckinghamshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/buckinghamshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/buckinghamshire/population-change/"
+      }
+    },
+    "E06000061": {
+      "slug": "north-northamptonshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-northamptonshire/",
+        "aidoge": "https://aidoge.co.uk/councils/north_northants/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-northamptonshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-northamptonshire/population-change/"
+      }
+    },
+    "E06000062": {
+      "slug": "west-northamptonshire",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/west-northamptonshire/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/west-northamptonshire/",
+        "aidoge": "https://aidoge.co.uk/councils/west_northants/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/west-northamptonshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/west-northamptonshire/population-change/"
+      }
+    },
+    "E06000063": {
+      "slug": "cumberland",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/cumberland/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/cumberland/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/cumberland/population-change/"
+      }
+    },
+    "E06000064": {
+      "slug": "westmorland-and-furness",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/westmorland-and-furness/",
+        "aidoge": "https://aidoge.co.uk/councils/westmorland_and_furness/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/westmorland-and-furness/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/westmorland-and-furness/population-change/"
+      }
+    },
+    "E06000065": {
+      "slug": "north-yorkshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-yorkshire/",
+        "aidoge": "https://aidoge.co.uk/councils/north_yorkshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-yorkshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-yorkshire/population-change/"
+      }
+    },
+    "E06000066": {
+      "slug": "somerset",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/somerset/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/somerset/",
+        "aidoge": "https://aidoge.co.uk/councils/somerset/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/somerset/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/somerset/population-change/"
+      }
+    },
+    "E07000008": {
+      "slug": "cambridge",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/cambridge/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/cambridge/",
+        "aidoge": "https://aidoge.co.uk/councils/cambridge/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/cambridge/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/cambridge/population-change/"
+      }
+    },
+    "E07000009": {
+      "slug": "east-cambridgeshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/east-cambridgeshire/",
+        "aidoge": "https://aidoge.co.uk/councils/east_cambridgeshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/east-cambridgeshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/east-cambridgeshire/population-change/"
+      }
+    },
+    "E07000010": {
+      "slug": "fenland",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/fenland/",
+        "aidoge": "https://aidoge.co.uk/councils/fenland/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/fenland/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/fenland/population-change/"
+      }
+    },
+    "E07000011": {
+      "slug": "huntingdonshire",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/huntingdonshire/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/huntingdonshire/",
+        "aidoge": "https://aidoge.co.uk/councils/huntingdonshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/huntingdonshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/huntingdonshire/population-change/"
+      }
+    },
+    "E07000012": {
+      "slug": "south-cambridgeshire",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/south-cambridgeshire/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-cambridgeshire/",
+        "aidoge": "https://aidoge.co.uk/councils/south_cambridgeshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-cambridgeshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-cambridgeshire/population-change/"
+      }
+    },
+    "E07000032": {
+      "slug": "amber-valley",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/amber-valley/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/amber-valley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/amber-valley/population-change/"
+      }
+    },
+    "E07000033": {
+      "slug": "bolsover",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/bolsover/",
+        "aidoge": "https://aidoge.co.uk/councils/bolsover/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bolsover/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bolsover/population-change/"
+      }
+    },
+    "E07000034": {
+      "slug": "chesterfield",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/chesterfield/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/chesterfield/",
+        "aidoge": "https://aidoge.co.uk/councils/chesterfield/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/chesterfield/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/chesterfield/population-change/"
+      }
+    },
+    "E07000035": {
+      "slug": "derbyshire-dales",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/derbyshire-dales/",
+        "aidoge": "https://aidoge.co.uk/councils/derbyshire_dales/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/derbyshire-dales/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/derbyshire-dales/population-change/"
+      }
+    },
+    "E07000036": {
+      "slug": "erewash",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/erewash/",
+        "aidoge": "https://aidoge.co.uk/councils/erewash/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/erewash/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/erewash/population-change/"
+      }
+    },
+    "E07000037": {
+      "slug": "high-peak",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/high-peak/",
+        "aidoge": "https://aidoge.co.uk/councils/high_peak/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/high-peak/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/high-peak/population-change/"
+      }
+    },
+    "E07000038": {
+      "slug": "north-east-derbyshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-east-derbyshire/",
+        "aidoge": "https://aidoge.co.uk/councils/north_east_derbyshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-east-derbyshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-east-derbyshire/population-change/"
+      }
+    },
+    "E07000039": {
+      "slug": "south-derbyshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-derbyshire/",
+        "aidoge": "https://aidoge.co.uk/councils/south_derbyshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-derbyshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-derbyshire/population-change/"
+      }
+    },
+    "E07000040": {
+      "slug": "east-devon",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/east-devon/",
+        "aidoge": "https://aidoge.co.uk/councils/east_devon/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/east-devon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/east-devon/population-change/"
+      }
+    },
+    "E07000041": {
+      "slug": "exeter",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/exeter/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/exeter/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/exeter/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/exeter/population-change/"
+      }
+    },
+    "E07000042": {
+      "slug": "mid-devon",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/mid-devon/",
+        "aidoge": "https://aidoge.co.uk/councils/mid_devon/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/mid-devon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/mid-devon/population-change/"
+      }
+    },
+    "E07000043": {
+      "slug": "north-devon",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-devon/",
+        "aidoge": "https://aidoge.co.uk/councils/north_devon/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-devon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-devon/population-change/"
+      }
+    },
+    "E07000044": {
+      "slug": "south-hams",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-hams/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-hams/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-hams/population-change/"
+      }
+    },
+    "E07000045": {
+      "slug": "teignbridge",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/teignbridge/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/teignbridge/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/teignbridge/population-change/"
+      }
+    },
+    "E07000046": {
+      "slug": "torridge",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/torridge/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/torridge/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/torridge/population-change/"
+      }
+    },
+    "E07000047": {
+      "slug": "west-devon",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/west-devon/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/west-devon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/west-devon/population-change/"
+      }
+    },
+    "E07000061": {
+      "slug": "eastbourne",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/eastbourne/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/eastbourne/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/eastbourne/population-change/"
+      }
+    },
+    "E07000062": {
+      "slug": "hastings",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/hastings/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/hastings/",
+        "aidoge": "https://aidoge.co.uk/councils/hastings/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/hastings/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/hastings/population-change/"
+      }
+    },
+    "E07000063": {
+      "slug": "lewes",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/lewes/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/lewes/",
+        "aidoge": "https://aidoge.co.uk/councils/lewes/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/lewes/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/lewes/population-change/"
+      }
+    },
+    "E07000064": {
+      "slug": "rother",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/rother/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/rother/",
+        "aidoge": "https://aidoge.co.uk/councils/rother/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/rother/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/rother/population-change/"
+      }
+    },
+    "E07000065": {
+      "slug": "wealden",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/wealden/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wealden/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wealden/population-change/"
+      }
+    },
+    "E07000066": {
+      "slug": "basildon",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/basildon/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/basildon/",
+        "aidoge": "https://aidoge.co.uk/councils/basildon/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/basildon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/basildon/population-change/"
+      }
+    },
+    "E07000067": {
+      "slug": "braintree",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/braintree/",
+        "aidoge": "https://aidoge.co.uk/councils/braintree/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/braintree/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/braintree/population-change/"
+      }
+    },
+    "E07000068": {
+      "slug": "brentwood",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/brentwood/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/brentwood/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/brentwood/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/brentwood/population-change/"
+      }
+    },
+    "E07000069": {
+      "slug": "castle-point",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/castle-point/",
+        "aidoge": "https://aidoge.co.uk/councils/castle_point/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/castle-point/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/castle-point/population-change/"
+      }
+    },
+    "E07000070": {
+      "slug": "chelmsford",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/chelmsford/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/chelmsford/",
+        "aidoge": "https://aidoge.co.uk/councils/chelmsford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/chelmsford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/chelmsford/population-change/"
+      }
+    },
+    "E07000071": {
+      "slug": "colchester",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/colchester/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/colchester/",
+        "aidoge": "https://aidoge.co.uk/councils/colchester/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/colchester/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/colchester/population-change/"
+      }
+    },
+    "E07000072": {
+      "slug": "epping-forest",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/epping-forest/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/epping-forest/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/epping-forest/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/epping-forest/population-change/"
+      }
+    },
+    "E07000073": {
+      "slug": "harlow",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/harlow/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/harlow/",
+        "aidoge": "https://aidoge.co.uk/councils/harlow/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/harlow/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/harlow/population-change/"
+      }
+    },
+    "E07000074": {
+      "slug": "maldon",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/maldon/",
+        "aidoge": "https://aidoge.co.uk/councils/maldon/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/maldon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/maldon/population-change/"
+      }
+    },
+    "E07000075": {
+      "slug": "rochford",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/rochford/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/rochford/",
+        "aidoge": "https://aidoge.co.uk/councils/rochford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/rochford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/rochford/population-change/"
+      }
+    },
+    "E07000076": {
+      "slug": "tendring",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/tendring/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/tendring/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/tendring/population-change/"
+      }
+    },
+    "E07000077": {
+      "slug": "uttlesford",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/uttlesford/",
+        "aidoge": "https://aidoge.co.uk/councils/uttlesford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/uttlesford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/uttlesford/population-change/"
+      }
+    },
+    "E07000078": {
+      "slug": "cheltenham",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/cheltenham/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/cheltenham/",
+        "aidoge": "https://aidoge.co.uk/councils/cheltenham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/cheltenham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/cheltenham/population-change/"
+      }
+    },
+    "E07000079": {
+      "slug": "cotswold",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/cotswold/",
+        "aidoge": "https://aidoge.co.uk/councils/cotswold/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/cotswold/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/cotswold/population-change/"
+      }
+    },
+    "E07000080": {
+      "slug": "forest-of-dean",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/forest-of-dean/",
+        "aidoge": "https://aidoge.co.uk/councils/forest_of_dean/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/forest-of-dean/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/forest-of-dean/population-change/"
+      }
+    },
+    "E07000081": {
+      "slug": "gloucester",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/gloucester/",
+        "aidoge": "https://aidoge.co.uk/councils/gloucester/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/gloucester/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/gloucester/population-change/"
+      }
+    },
+    "E07000082": {
+      "slug": "stroud",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/stroud/",
+        "aidoge": "https://aidoge.co.uk/councils/stroud/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/stroud/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/stroud/population-change/"
+      }
+    },
+    "E07000083": {
+      "slug": "tewkesbury",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/tewkesbury/",
+        "aidoge": "https://aidoge.co.uk/councils/tewkesbury/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/tewkesbury/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/tewkesbury/population-change/"
+      }
+    },
+    "E07000084": {
+      "slug": "basingstoke-and-deane",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/basingstoke-and-deane/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/basingstoke-and-deane/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/basingstoke-and-deane/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/basingstoke-and-deane/population-change/"
+      }
+    },
+    "E07000085": {
+      "slug": "east-hampshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/east-hampshire/",
+        "aidoge": "https://aidoge.co.uk/councils/east_hampshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/east-hampshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/east-hampshire/population-change/"
+      }
+    },
+    "E07000086": {
+      "slug": "eastleigh",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/eastleigh/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/eastleigh/",
+        "aidoge": "https://aidoge.co.uk/councils/eastleigh/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/eastleigh/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/eastleigh/population-change/"
+      }
+    },
+    "E07000087": {
+      "slug": "fareham",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/fareham/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/fareham/",
+        "aidoge": "https://aidoge.co.uk/councils/fareham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/fareham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/fareham/population-change/"
+      }
+    },
+    "E07000088": {
+      "slug": "gosport",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/gosport/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/gosport/",
+        "aidoge": "https://aidoge.co.uk/councils/gosport/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/gosport/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/gosport/population-change/"
+      }
+    },
+    "E07000089": {
+      "slug": "hart",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/hart/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/hart/",
+        "aidoge": "https://aidoge.co.uk/councils/hart/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/hart/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/hart/population-change/"
+      }
+    },
+    "E07000090": {
+      "slug": "havant",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/havant/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/havant/",
+        "aidoge": "https://aidoge.co.uk/councils/havant/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/havant/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/havant/population-change/"
+      }
+    },
+    "E07000091": {
+      "slug": "new-forest",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/new-forest/",
+        "aidoge": "https://aidoge.co.uk/councils/new_forest/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/new-forest/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/new-forest/population-change/"
+      }
+    },
+    "E07000092": {
+      "slug": "rushmoor",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/rushmoor/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/rushmoor/",
+        "aidoge": "https://aidoge.co.uk/councils/rushmoor/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/rushmoor/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/rushmoor/population-change/"
+      }
+    },
+    "E07000093": {
+      "slug": "test-valley",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/test-valley/",
+        "aidoge": "https://aidoge.co.uk/councils/test_valley/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/test-valley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/test-valley/population-change/"
+      }
+    },
+    "E07000094": {
+      "slug": "winchester",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/winchester/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/winchester/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/winchester/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/winchester/population-change/"
+      }
+    },
+    "E07000095": {
+      "slug": "broxbourne",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/broxbourne/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/broxbourne/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/broxbourne/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/broxbourne/population-change/"
+      }
+    },
+    "E07000096": {
+      "slug": "dacorum",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/dacorum/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/dacorum/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/dacorum/population-change/"
+      }
+    },
+    "E07000098": {
+      "slug": "hertsmere",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/hertsmere/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/hertsmere/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/hertsmere/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/hertsmere/population-change/"
+      }
+    },
+    "E07000099": {
+      "slug": "north-hertfordshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-hertfordshire/",
+        "aidoge": "https://aidoge.co.uk/councils/north_hertfordshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-hertfordshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-hertfordshire/population-change/"
+      }
+    },
+    "E07000102": {
+      "slug": "three-rivers",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/three-rivers/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/three-rivers/",
+        "aidoge": "https://aidoge.co.uk/councils/three_rivers/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/three-rivers/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/three-rivers/population-change/"
+      }
+    },
+    "E07000103": {
+      "slug": "watford",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/watford/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/watford/",
+        "aidoge": "https://aidoge.co.uk/councils/watford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/watford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/watford/population-change/"
+      }
+    },
+    "E07000105": {
+      "slug": "ashford",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/ashford/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/ashford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/ashford/population-change/"
+      }
+    },
+    "E07000106": {
+      "slug": "canterbury",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/canterbury/",
+        "aidoge": "https://aidoge.co.uk/councils/canterbury/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/canterbury/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/canterbury/population-change/"
+      }
+    },
+    "E07000107": {
+      "slug": "dartford",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/dartford/",
+        "aidoge": "https://aidoge.co.uk/councils/dartford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/dartford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/dartford/population-change/"
+      }
+    },
+    "E07000108": {
+      "slug": "dover",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/dover/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/dover/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/dover/population-change/"
+      }
+    },
+    "E07000109": {
+      "slug": "gravesham",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/gravesham/",
+        "aidoge": "https://aidoge.co.uk/councils/gravesham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/gravesham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/gravesham/population-change/"
+      }
+    },
+    "E07000110": {
+      "slug": "maidstone",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/maidstone/",
+        "aidoge": "https://aidoge.co.uk/councils/maidstone/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/maidstone/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/maidstone/population-change/"
+      }
+    },
+    "E07000111": {
+      "slug": "sevenoaks",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/sevenoaks/",
+        "aidoge": "https://aidoge.co.uk/councils/sevenoaks/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/sevenoaks/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/sevenoaks/population-change/"
+      }
+    },
+    "E07000112": {
+      "slug": "shepway",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/folkestone-and-hythe/",
+        "aidoge": "https://aidoge.co.uk/councils/folkestone_and_hythe/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/folkestone-and-hythe/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/folkestone-and-hythe/population-change/"
+      }
+    },
+    "E07000113": {
+      "slug": "swale",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/swale/",
+        "aidoge": "https://aidoge.co.uk/councils/swale/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/swale/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/swale/population-change/"
+      }
+    },
+    "E07000114": {
+      "slug": "thanet",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/thanet/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/thanet/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/thanet/population-change/"
+      }
+    },
+    "E07000115": {
+      "slug": "tonbridge-and-malling",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/tonbridge-and-malling/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/tonbridge-and-malling/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/tonbridge-and-malling/population-change/"
+      }
+    },
+    "E07000116": {
+      "slug": "tunbridge-wells",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/tunbridge-wells/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/tunbridge-wells/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/tunbridge-wells/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/tunbridge-wells/population-change/"
+      }
+    },
+    "E07000117": {
+      "slug": "burnley",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/burnley/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/burnley/",
+        "aidoge": "https://aidoge.co.uk/councils/burnley/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/burnley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/burnley/population-change/"
+      }
+    },
+    "E07000118": {
+      "slug": "chorley",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/chorley/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/chorley/",
+        "aidoge": "https://aidoge.co.uk/councils/chorley/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/chorley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/chorley/population-change/"
+      }
+    },
+    "E07000119": {
+      "slug": "fylde",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/fylde/",
+        "aidoge": "https://aidoge.co.uk/councils/fylde/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/fylde/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/fylde/population-change/"
+      }
+    },
+    "E07000120": {
+      "slug": "hyndburn",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/hyndburn/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/hyndburn/",
+        "aidoge": "https://aidoge.co.uk/councils/hyndburn/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/hyndburn/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/hyndburn/population-change/"
+      }
+    },
+    "E07000121": {
+      "slug": "lancaster",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/lancaster/",
+        "aidoge": "https://aidoge.co.uk/councils/lancaster/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/lancaster/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/lancaster/population-change/"
+      }
+    },
+    "E07000122": {
+      "slug": "pendle",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/pendle/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/pendle/",
+        "aidoge": "https://aidoge.co.uk/councils/pendle/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/pendle/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/pendle/population-change/"
+      }
+    },
+    "E07000123": {
+      "slug": "preston",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/preston/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/preston/",
+        "aidoge": "https://aidoge.co.uk/councils/preston/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/preston/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/preston/population-change/"
+      }
+    },
+    "E07000124": {
+      "slug": "ribble-valley",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/ribble-valley/",
+        "aidoge": "https://aidoge.co.uk/councils/ribble_valley/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/ribble-valley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/ribble-valley/population-change/"
+      }
+    },
+    "E07000125": {
+      "slug": "rossendale",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/rossendale/",
+        "aidoge": "https://aidoge.co.uk/councils/rossendale/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/rossendale/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/rossendale/population-change/"
+      }
+    },
+    "E07000126": {
+      "slug": "south-ribble",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-ribble/",
+        "aidoge": "https://aidoge.co.uk/councils/south_ribble/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-ribble/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-ribble/population-change/"
+      }
+    },
+    "E07000127": {
+      "slug": "west-lancashire",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/west-lancashire/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/west-lancashire/",
+        "aidoge": "https://aidoge.co.uk/councils/west_lancashire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/west-lancashire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/west-lancashire/population-change/"
+      }
+    },
+    "E07000128": {
+      "slug": "wyre",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/wyre/",
+        "aidoge": "https://aidoge.co.uk/councils/wyre/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wyre/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wyre/population-change/"
+      }
+    },
+    "E07000129": {
+      "slug": "blaby",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/blaby/",
+        "aidoge": "https://aidoge.co.uk/councils/blaby/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/blaby/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/blaby/population-change/"
+      }
+    },
+    "E07000130": {
+      "slug": "charnwood",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/charnwood/",
+        "aidoge": "https://aidoge.co.uk/councils/charnwood/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/charnwood/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/charnwood/population-change/"
+      }
+    },
+    "E07000131": {
+      "slug": "harborough",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/harborough/",
+        "aidoge": "https://aidoge.co.uk/councils/harborough/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/harborough/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/harborough/population-change/"
+      }
+    },
+    "E07000132": {
+      "slug": "hinckley-and-bosworth",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/hinckley-and-bosworth/",
+        "aidoge": "https://aidoge.co.uk/councils/hinckley_and_bosworth/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/hinckley-and-bosworth/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/hinckley-and-bosworth/population-change/"
+      }
+    },
+    "E07000133": {
+      "slug": "melton",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/melton/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/melton/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/melton/population-change/"
+      }
+    },
+    "E07000134": {
+      "slug": "north-west-leicestershire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-west-leicestershire/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-west-leicestershire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-west-leicestershire/population-change/"
+      }
+    },
+    "E07000135": {
+      "slug": "oadby-and-wigston",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/oadby-and-wigston/",
+        "aidoge": "https://aidoge.co.uk/councils/oadby_and_wigston/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/oadby-and-wigston/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/oadby-and-wigston/population-change/"
+      }
+    },
+    "E07000136": {
+      "slug": "boston",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/boston/",
+        "aidoge": "https://aidoge.co.uk/councils/boston/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/boston/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/boston/population-change/"
+      }
+    },
+    "E07000137": {
+      "slug": "east-lindsey",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/east-lindsey/",
+        "aidoge": "https://aidoge.co.uk/councils/east_lindsey/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/east-lindsey/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/east-lindsey/population-change/"
+      }
+    },
+    "E07000138": {
+      "slug": "lincoln",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/city-of-lincoln/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/lincoln/",
+        "aidoge": "https://aidoge.co.uk/councils/lincoln/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/lincoln/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/lincoln/population-change/"
+      }
+    },
+    "E07000139": {
+      "slug": "north-kesteven",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-kesteven/",
+        "aidoge": "https://aidoge.co.uk/councils/north_kesteven/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-kesteven/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-kesteven/population-change/"
+      }
+    },
+    "E07000140": {
+      "slug": "south-holland",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-holland/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-holland/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-holland/population-change/"
+      }
+    },
+    "E07000141": {
+      "slug": "south-kesteven",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-kesteven/",
+        "aidoge": "https://aidoge.co.uk/councils/south_kesteven/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-kesteven/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-kesteven/population-change/"
+      }
+    },
+    "E07000142": {
+      "slug": "west-lindsey",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/west-lindsey/",
+        "aidoge": "https://aidoge.co.uk/councils/west_lindsey/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/west-lindsey/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/west-lindsey/population-change/"
+      }
+    },
+    "E07000143": {
+      "slug": "breckland",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/breckland/",
+        "aidoge": "https://aidoge.co.uk/councils/breckland/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/breckland/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/breckland/population-change/"
+      }
+    },
+    "E07000144": {
+      "slug": "broadland",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/broadland/",
+        "aidoge": "https://aidoge.co.uk/councils/broadland/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/broadland/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/broadland/population-change/"
+      }
+    },
+    "E07000145": {
+      "slug": "great-yarmouth",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/great-yarmouth/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/great-yarmouth/",
+        "aidoge": "https://aidoge.co.uk/councils/great_yarmouth/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/great-yarmouth/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/great-yarmouth/population-change/"
+      }
+    },
+    "E07000146": {
+      "slug": "king-s-lynn-and-west-norfolk",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/king-s-lynn-and-west-norfolk/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/king-s-lynn-and-west-norfolk/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/king-s-lynn-and-west-norfolk/population-change/"
+      }
+    },
+    "E07000147": {
+      "slug": "north-norfolk",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-norfolk/",
+        "aidoge": "https://aidoge.co.uk/councils/north_norfolk/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-norfolk/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-norfolk/population-change/"
+      }
+    },
+    "E07000148": {
+      "slug": "norwich",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/norwich/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/norwich/",
+        "aidoge": "https://aidoge.co.uk/councils/norwich/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/norwich/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/norwich/population-change/"
+      }
+    },
+    "E07000149": {
+      "slug": "south-norfolk",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-norfolk/",
+        "aidoge": "https://aidoge.co.uk/councils/south_norfolk/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-norfolk/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-norfolk/population-change/"
+      }
+    },
+    "E07000170": {
+      "slug": "ashfield",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/ashfield/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/ashfield/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/ashfield/population-change/"
+      }
+    },
+    "E07000171": {
+      "slug": "bassetlaw",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/bassetlaw/",
+        "aidoge": "https://aidoge.co.uk/councils/bassetlaw/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bassetlaw/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bassetlaw/population-change/"
+      }
+    },
+    "E07000172": {
+      "slug": "broxtowe",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/broxtowe/",
+        "aidoge": "https://aidoge.co.uk/councils/broxtowe/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/broxtowe/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/broxtowe/population-change/"
+      }
+    },
+    "E07000173": {
+      "slug": "gedling",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/gedling/",
+        "aidoge": "https://aidoge.co.uk/councils/gedling/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/gedling/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/gedling/population-change/"
+      }
+    },
+    "E07000174": {
+      "slug": "mansfield",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/mansfield/",
+        "aidoge": "https://aidoge.co.uk/councils/mansfield/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/mansfield/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/mansfield/population-change/"
+      }
+    },
+    "E07000175": {
+      "slug": "newark-and-sherwood",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/newark-and-sherwood/",
+        "aidoge": "https://aidoge.co.uk/councils/newark_and_sherwood/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/newark-and-sherwood/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/newark-and-sherwood/population-change/"
+      }
+    },
+    "E07000176": {
+      "slug": "rushcliffe",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/rushcliffe/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/rushcliffe/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/rushcliffe/population-change/"
+      }
+    },
+    "E07000177": {
+      "slug": "cherwell",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/cherwell/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/cherwell/",
+        "aidoge": "https://aidoge.co.uk/councils/cherwell/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/cherwell/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/cherwell/population-change/"
+      }
+    },
+    "E07000178": {
+      "slug": "oxford",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/oxford/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/oxford/",
+        "aidoge": "https://aidoge.co.uk/councils/oxford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/oxford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/oxford/population-change/"
+      }
+    },
+    "E07000179": {
+      "slug": "south-oxfordshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-oxfordshire/",
+        "aidoge": "https://aidoge.co.uk/councils/south_oxfordshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-oxfordshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-oxfordshire/population-change/"
+      }
+    },
+    "E07000180": {
+      "slug": "vale-of-white-horse",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/vale-of-white-horse/",
+        "aidoge": "https://aidoge.co.uk/councils/vale_of_white_horse/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/vale-of-white-horse/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/vale-of-white-horse/population-change/"
+      }
+    },
+    "E07000181": {
+      "slug": "west-oxfordshire",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/west-oxfordshire/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/west-oxfordshire/",
+        "aidoge": "https://aidoge.co.uk/councils/west_oxfordshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/west-oxfordshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/west-oxfordshire/population-change/"
+      }
+    },
+    "E07000192": {
+      "slug": "cannock-chase",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/cannock-chase/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/cannock-chase/",
+        "aidoge": "https://aidoge.co.uk/councils/cannock_chase/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/cannock-chase/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/cannock-chase/population-change/"
+      }
+    },
+    "E07000193": {
+      "slug": "east-staffordshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/east-staffordshire/",
+        "aidoge": "https://aidoge.co.uk/councils/east_staffordshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/east-staffordshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/east-staffordshire/population-change/"
+      }
+    },
+    "E07000194": {
+      "slug": "lichfield",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/lichfield/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/lichfield/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/lichfield/population-change/"
+      }
+    },
+    "E07000195": {
+      "slug": "newcastle-under-lyme",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/newcastle-under-lyme/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/newcastle-under-lyme/",
+        "aidoge": "https://aidoge.co.uk/councils/newcastle_under_lyme/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/newcastle-under-lyme/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/newcastle-under-lyme/population-change/"
+      }
+    },
+    "E07000196": {
+      "slug": "south-staffordshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-staffordshire/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-staffordshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-staffordshire/population-change/"
+      }
+    },
+    "E07000197": {
+      "slug": "stafford",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/stafford/",
+        "aidoge": "https://aidoge.co.uk/councils/stafford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/stafford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/stafford/population-change/"
+      }
+    },
+    "E07000198": {
+      "slug": "staffordshire-moorlands",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/staffordshire-moorlands/",
+        "aidoge": "https://aidoge.co.uk/councils/staffordshire_moorlands/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/staffordshire-moorlands/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/staffordshire-moorlands/population-change/"
+      }
+    },
+    "E07000199": {
+      "slug": "tamworth",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/tamworth/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/tamworth/",
+        "aidoge": "https://aidoge.co.uk/councils/tamworth/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/tamworth/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/tamworth/population-change/"
+      }
+    },
+    "E07000200": {
+      "slug": "babergh",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/babergh/",
+        "aidoge": "https://aidoge.co.uk/councils/babergh/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/babergh/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/babergh/population-change/"
+      }
+    },
+    "E07000202": {
+      "slug": "ipswich",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/ipswich/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/ipswich/",
+        "aidoge": "https://aidoge.co.uk/councils/ipswich/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/ipswich/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/ipswich/population-change/"
+      }
+    },
+    "E07000203": {
+      "slug": "mid-suffolk",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/mid-suffolk/",
+        "aidoge": "https://aidoge.co.uk/councils/mid_suffolk/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/mid-suffolk/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/mid-suffolk/population-change/"
+      }
+    },
+    "E07000207": {
+      "slug": "elmbridge",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/elmbridge/",
+        "aidoge": "https://aidoge.co.uk/councils/elmbridge/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/elmbridge/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/elmbridge/population-change/"
+      }
+    },
+    "E07000208": {
+      "slug": "epsom-and-ewell",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/epsom-and-ewell/",
+        "aidoge": "https://aidoge.co.uk/councils/epsom_and_ewell/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/epsom-and-ewell/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/epsom-and-ewell/population-change/"
+      }
+    },
+    "E07000209": {
+      "slug": "guildford",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/guildford/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/guildford/",
+        "aidoge": "https://aidoge.co.uk/councils/guildford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/guildford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/guildford/population-change/"
+      }
+    },
+    "E07000210": {
+      "slug": "mole-valley",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/mole-valley/",
+        "aidoge": "https://aidoge.co.uk/councils/mole_valley/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/mole-valley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/mole-valley/population-change/"
+      }
+    },
+    "E07000211": {
+      "slug": "reigate-and-banstead",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/reigate-and-banstead/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/reigate-and-banstead/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/reigate-and-banstead/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/reigate-and-banstead/population-change/"
+      }
+    },
+    "E07000212": {
+      "slug": "runnymede",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/runnymede/",
+        "aidoge": "https://aidoge.co.uk/councils/runnymede/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/runnymede/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/runnymede/population-change/"
+      }
+    },
+    "E07000213": {
+      "slug": "spelthorne",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/spelthorne/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/spelthorne/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/spelthorne/population-change/"
+      }
+    },
+    "E07000214": {
+      "slug": "surrey-heath",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/surrey-heath/",
+        "aidoge": "https://aidoge.co.uk/councils/surrey_heath/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/surrey-heath/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/surrey-heath/population-change/"
+      }
+    },
+    "E07000215": {
+      "slug": "tandridge",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/tandridge/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/tandridge/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/tandridge/population-change/"
+      }
+    },
+    "E07000216": {
+      "slug": "waverley",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/waverley/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/waverley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/waverley/population-change/"
+      }
+    },
+    "E07000217": {
+      "slug": "woking",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/woking/",
+        "aidoge": "https://aidoge.co.uk/councils/woking/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/woking/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/woking/population-change/"
+      }
+    },
+    "E07000218": {
+      "slug": "north-warwickshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-warwickshire/",
+        "aidoge": "https://aidoge.co.uk/councils/north_warwickshire/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-warwickshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-warwickshire/population-change/"
+      }
+    },
+    "E07000219": {
+      "slug": "nuneaton-and-bedworth",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/nuneaton-and-bedworth/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/nuneaton-and-bedworth/",
+        "aidoge": "https://aidoge.co.uk/councils/nuneaton_and_bedworth/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/nuneaton-and-bedworth/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/nuneaton-and-bedworth/population-change/"
+      }
+    },
+    "E07000220": {
+      "slug": "rugby",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/rugby/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/rugby/",
+        "aidoge": "https://aidoge.co.uk/councils/rugby/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/rugby/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/rugby/population-change/"
+      }
+    },
+    "E07000221": {
+      "slug": "stratford-on-avon",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/stratford-on-avon/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/stratford-on-avon/",
+        "aidoge": "https://aidoge.co.uk/councils/stratford_on_avon/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/stratford-on-avon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/stratford-on-avon/population-change/"
+      }
+    },
+    "E07000222": {
+      "slug": "warwick",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/warwick/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/warwick/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/warwick/population-change/"
+      }
+    },
+    "E07000223": {
+      "slug": "adur",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/adur/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/adur/",
+        "aidoge": "https://aidoge.co.uk/councils/adur/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/adur/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/adur/population-change/"
+      }
+    },
+    "E07000224": {
+      "slug": "arun",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/arun/",
+        "aidoge": "https://aidoge.co.uk/councils/arun/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/arun/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/arun/population-change/"
+      }
+    },
+    "E07000225": {
+      "slug": "chichester",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/chichester/",
+        "aidoge": "https://aidoge.co.uk/councils/chichester/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/chichester/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/chichester/population-change/"
+      }
+    },
+    "E07000226": {
+      "slug": "crawley",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/crawley/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/crawley/",
+        "aidoge": "https://aidoge.co.uk/councils/crawley/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/crawley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/crawley/population-change/"
+      }
+    },
+    "E07000227": {
+      "slug": "horsham",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/horsham/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/horsham/",
+        "aidoge": "https://aidoge.co.uk/councils/horsham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/horsham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/horsham/population-change/"
+      }
+    },
+    "E07000228": {
+      "slug": "mid-sussex",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/mid-sussex/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/mid-sussex/",
+        "aidoge": "https://aidoge.co.uk/councils/mid_sussex/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/mid-sussex/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/mid-sussex/population-change/"
+      }
+    },
+    "E07000229": {
+      "slug": "worthing",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/worthing/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/worthing/",
+        "aidoge": "https://aidoge.co.uk/councils/worthing/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/worthing/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/worthing/population-change/"
+      }
+    },
+    "E07000234": {
+      "slug": "bromsgrove",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/bromsgrove/",
+        "aidoge": "https://aidoge.co.uk/councils/bromsgrove/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bromsgrove/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bromsgrove/population-change/"
+      }
+    },
+    "E07000235": {
+      "slug": "malvern-hills",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/malvern-hills/",
+        "aidoge": "https://aidoge.co.uk/councils/malvern_hills/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/malvern-hills/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/malvern-hills/population-change/"
+      }
+    },
+    "E07000236": {
+      "slug": "redditch",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/redditch/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/redditch/",
+        "aidoge": "https://aidoge.co.uk/councils/redditch/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/redditch/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/redditch/population-change/"
+      }
+    },
+    "E07000237": {
+      "slug": "worcester",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/worcester/",
+        "aidoge": "https://aidoge.co.uk/councils/worcester/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/worcester/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/worcester/population-change/"
+      }
+    },
+    "E07000238": {
+      "slug": "wychavon",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/wychavon/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wychavon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wychavon/population-change/"
+      }
+    },
+    "E07000239": {
+      "slug": "wyre-forest",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/wyre-forest/",
+        "aidoge": "https://aidoge.co.uk/councils/wyre_forest/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wyre-forest/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wyre-forest/population-change/"
+      }
+    },
+    "E07000240": {
+      "slug": "st-albans",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/st-albans/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/st-albans/",
+        "aidoge": "https://aidoge.co.uk/councils/st_albans/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/st-albans/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/st-albans/population-change/"
+      }
+    },
+    "E07000241": {
+      "slug": "welwyn-hatfield",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/welwyn-hatfield/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/welwyn-hatfield/",
+        "aidoge": "https://aidoge.co.uk/councils/welwyn_hatfield/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/welwyn-hatfield/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/welwyn-hatfield/population-change/"
+      }
+    },
+    "E07000242": {
+      "slug": "east-hertfordshire",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/east-hertfordshire/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/east-hertfordshire/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/east-hertfordshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/east-hertfordshire/population-change/"
+      }
+    },
+    "E07000243": {
+      "slug": "stevenage",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/stevenage/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/stevenage/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/stevenage/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/stevenage/population-change/"
+      }
+    },
+    "E07000244": {
+      "slug": "east-suffolk",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/east-suffolk/",
+        "aidoge": "https://aidoge.co.uk/councils/east_suffolk/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/east-suffolk/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/east-suffolk/population-change/"
+      }
+    },
+    "E07000245": {
+      "slug": "west-suffolk",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/west-suffolk/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/west-suffolk/",
+        "aidoge": "https://aidoge.co.uk/councils/west_suffolk/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/west-suffolk/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/west-suffolk/population-change/"
+      }
+    },
+    "E08000001": {
+      "slug": "bolton",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/bolton/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/bolton/",
+        "aidoge": "https://aidoge.co.uk/councils/bolton/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bolton/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bolton/population-change/"
+      }
+    },
+    "E08000002": {
+      "slug": "bury",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/bury/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/bury/",
+        "aidoge": "https://aidoge.co.uk/councils/bury/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bury/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bury/population-change/"
+      }
+    },
+    "E08000003": {
+      "slug": "manchester",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/manchester/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/manchester/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/manchester/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/manchester/population-change/"
+      }
+    },
+    "E08000004": {
+      "slug": "oldham",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/oldham/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/oldham/",
+        "aidoge": "https://aidoge.co.uk/councils/oldham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/oldham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/oldham/population-change/"
+      }
+    },
+    "E08000005": {
+      "slug": "rochdale",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/rochdale/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/rochdale/",
+        "aidoge": "https://aidoge.co.uk/councils/rochdale/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/rochdale/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/rochdale/population-change/"
+      }
+    },
+    "E08000006": {
+      "slug": "salford",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/salford/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/salford/",
+        "aidoge": "https://aidoge.co.uk/councils/salford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/salford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/salford/population-change/"
+      }
+    },
+    "E08000007": {
+      "slug": "stockport",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/stockport/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/stockport/",
+        "aidoge": "https://aidoge.co.uk/councils/stockport/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/stockport/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/stockport/population-change/"
+      }
+    },
+    "E08000008": {
+      "slug": "tameside",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/tameside/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/tameside/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/tameside/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/tameside/population-change/"
+      }
+    },
+    "E08000009": {
+      "slug": "trafford",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/trafford/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/trafford/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/trafford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/trafford/population-change/"
+      }
+    },
+    "E08000010": {
+      "slug": "wigan",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/wigan/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/wigan/",
+        "aidoge": "https://aidoge.co.uk/councils/wigan/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wigan/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wigan/population-change/"
+      }
+    },
+    "E08000011": {
+      "slug": "knowsley",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/knowsley/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/knowsley/",
+        "aidoge": "https://aidoge.co.uk/councils/knowsley/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/knowsley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/knowsley/population-change/"
+      }
+    },
+    "E08000012": {
+      "slug": "liverpool",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/liverpool/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/liverpool/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/liverpool/population-change/"
+      }
+    },
+    "E08000013": {
+      "slug": "st-helens",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/st-helens/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/st-helens/",
+        "aidoge": "https://aidoge.co.uk/councils/st_helens/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/st-helens/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/st-helens/population-change/"
+      }
+    },
+    "E08000014": {
+      "slug": "sefton",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/sefton/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/sefton/",
+        "aidoge": "https://aidoge.co.uk/councils/sefton/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/sefton/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/sefton/population-change/"
+      }
+    },
+    "E08000015": {
+      "slug": "wirral",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/wirral/",
+        "aidoge": "https://aidoge.co.uk/councils/wirral/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wirral/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wirral/population-change/"
+      }
+    },
+    "E08000017": {
+      "slug": "doncaster",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/doncaster/",
+        "aidoge": "https://aidoge.co.uk/councils/doncaster/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/doncaster/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/doncaster/population-change/"
+      }
+    },
+    "E08000018": {
+      "slug": "rotherham",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/rotherham/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/rotherham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/rotherham/population-change/"
+      }
+    },
+    "E08000021": {
+      "slug": "newcastle-upon-tyne",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/newcastle-upon-tyne/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/newcastle-upon-tyne/",
+        "aidoge": "https://aidoge.co.uk/councils/newcastle_upon_tyne/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/newcastle-upon-tyne/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/newcastle-upon-tyne/population-change/"
+      }
+    },
+    "E08000022": {
+      "slug": "north-tyneside",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/north-tyneside/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/north-tyneside/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/north-tyneside/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/north-tyneside/population-change/"
+      }
+    },
+    "E08000023": {
+      "slug": "south-tyneside",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/south-tyneside/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/south-tyneside/",
+        "aidoge": "https://aidoge.co.uk/councils/south_tyneside/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/south-tyneside/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/south-tyneside/population-change/"
+      }
+    },
+    "E08000024": {
+      "slug": "sunderland",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/sunderland/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/sunderland/",
+        "aidoge": "https://aidoge.co.uk/councils/sunderland/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/sunderland/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/sunderland/population-change/"
+      }
+    },
+    "E08000025": {
+      "slug": "birmingham",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/birmingham/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/birmingham/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/birmingham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/birmingham/population-change/"
+      }
+    },
+    "E08000026": {
+      "slug": "coventry",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/coventry/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/coventry/",
+        "aidoge": "https://aidoge.co.uk/councils/coventry/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/coventry/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/coventry/population-change/"
+      }
+    },
+    "E08000027": {
+      "slug": "dudley",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/dudley/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/dudley/",
+        "aidoge": "https://aidoge.co.uk/councils/dudley/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/dudley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/dudley/population-change/"
+      }
+    },
+    "E08000028": {
+      "slug": "sandwell",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/sandwell/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/sandwell/",
+        "aidoge": "https://aidoge.co.uk/councils/sandwell/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/sandwell/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/sandwell/population-change/"
+      }
+    },
+    "E08000029": {
+      "slug": "solihull",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/solihull/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/solihull/",
+        "aidoge": "https://aidoge.co.uk/councils/solihull/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/solihull/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/solihull/population-change/"
+      }
+    },
+    "E08000030": {
+      "slug": "walsall",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/walsall/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/walsall/",
+        "aidoge": "https://aidoge.co.uk/councils/walsall/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/walsall/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/walsall/population-change/"
+      }
+    },
+    "E08000031": {
+      "slug": "wolverhampton",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/wolverhampton/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/wolverhampton/",
+        "aidoge": "https://aidoge.co.uk/councils/wolverhampton/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wolverhampton/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wolverhampton/population-change/"
+      }
+    },
+    "E08000032": {
+      "slug": "bradford",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/bradford/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/bradford/",
+        "aidoge": "https://aidoge.co.uk/councils/bradford/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bradford/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bradford/population-change/"
+      }
+    },
+    "E08000033": {
+      "slug": "calderdale",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/calderdale/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/calderdale/",
+        "aidoge": "https://aidoge.co.uk/councils/calderdale/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/calderdale/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/calderdale/population-change/"
+      }
+    },
+    "E08000034": {
+      "slug": "kirklees",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/kirklees/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/kirklees/",
+        "aidoge": "https://aidoge.co.uk/councils/kirklees/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/kirklees/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/kirklees/population-change/"
+      }
+    },
+    "E08000035": {
+      "slug": "leeds",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/leeds/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/leeds/",
+        "aidoge": "https://aidoge.co.uk/councils/leeds/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/leeds/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/leeds/population-change/"
+      }
+    },
+    "E08000036": {
+      "slug": "wakefield",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/wakefield/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/wakefield/",
+        "aidoge": "https://aidoge.co.uk/councils/wakefield/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wakefield/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wakefield/population-change/"
+      }
+    },
+    "E08000037": {
+      "slug": "gateshead",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/gateshead/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/gateshead/",
+        "aidoge": "https://aidoge.co.uk/councils/gateshead/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/gateshead/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/gateshead/population-change/"
+      }
+    },
+    "E08000038": {
+      "slug": "barnsley",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/barnsley/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/barnsley/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/barnsley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/barnsley/population-change/"
+      }
+    },
+    "E08000039": {
+      "slug": "sheffield",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/sheffield/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/sheffield/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/sheffield/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/sheffield/population-change/"
+      }
+    },
+    "E09000001": {
+      "slug": "city-of-london",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/city-of-london/",
+        "aidoge": "https://aidoge.co.uk/councils/city_of_london/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/city-of-london/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/city-of-london/population-change/"
+      }
+    },
+    "E09000002": {
+      "slug": "barking-and-dagenham",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/barking-and-dagenham/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/barking-and-dagenham/",
+        "aidoge": "https://aidoge.co.uk/councils/barking_and_dagenham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/barking-and-dagenham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/barking-and-dagenham/population-change/"
+      }
+    },
+    "E09000003": {
+      "slug": "barnet",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/barnet/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/barnet/",
+        "aidoge": "https://aidoge.co.uk/councils/barnet/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/barnet/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/barnet/population-change/"
+      }
+    },
+    "E09000004": {
+      "slug": "bexley",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/bexley/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/bexley/",
+        "aidoge": "https://aidoge.co.uk/councils/bexley/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bexley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bexley/population-change/"
+      }
+    },
+    "E09000005": {
+      "slug": "brent",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/brent/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/brent/",
+        "aidoge": "https://aidoge.co.uk/councils/brent/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/brent/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/brent/population-change/"
+      }
+    },
+    "E09000006": {
+      "slug": "bromley",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/bromley/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/bromley/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bromley/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bromley/population-change/"
+      }
+    },
+    "E09000007": {
+      "slug": "camden",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/camden/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/camden/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/camden/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/camden/population-change/"
+      }
+    },
+    "E09000008": {
+      "slug": "croydon",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/croydon/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/croydon/",
+        "aidoge": "https://aidoge.co.uk/councils/croydon/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/croydon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/croydon/population-change/"
+      }
+    },
+    "E09000009": {
+      "slug": "ealing",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/ealing/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/ealing/",
+        "aidoge": "https://aidoge.co.uk/councils/ealing/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/ealing/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/ealing/population-change/"
+      }
+    },
+    "E09000010": {
+      "slug": "enfield",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/enfield/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/enfield/",
+        "aidoge": "https://aidoge.co.uk/councils/enfield/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/enfield/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/enfield/population-change/"
+      }
+    },
+    "E09000011": {
+      "slug": "greenwich",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/greenwich/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/greenwich/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/greenwich/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/greenwich/population-change/"
+      }
+    },
+    "E09000012": {
+      "slug": "hackney",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/hackney/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/hackney/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/hackney/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/hackney/population-change/"
+      }
+    },
+    "E09000013": {
+      "slug": "hammersmith-and-fulham",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/hammersmith-and-fulham/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/hammersmith-and-fulham/",
+        "aidoge": "https://aidoge.co.uk/councils/hammersmith_and_fulham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/hammersmith-and-fulham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/hammersmith-and-fulham/population-change/"
+      }
+    },
+    "E09000014": {
+      "slug": "haringey",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/haringey/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/haringey/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/haringey/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/haringey/population-change/"
+      }
+    },
+    "E09000015": {
+      "slug": "harrow",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/harrow/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/harrow/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/harrow/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/harrow/population-change/"
+      }
+    },
+    "E09000016": {
+      "slug": "havering",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/havering/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/havering/",
+        "aidoge": "https://aidoge.co.uk/councils/havering/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/havering/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/havering/population-change/"
+      }
+    },
+    "E09000017": {
+      "slug": "hillingdon",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/hillingdon/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/hillingdon/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/hillingdon/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/hillingdon/population-change/"
+      }
+    },
+    "E09000018": {
+      "slug": "hounslow",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/hounslow/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/hounslow/",
+        "aidoge": "https://aidoge.co.uk/councils/hounslow/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/hounslow/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/hounslow/population-change/"
+      }
+    },
+    "E09000019": {
+      "slug": "islington",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/islington/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/islington/",
+        "aidoge": "https://aidoge.co.uk/councils/islington/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/islington/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/islington/population-change/"
+      }
+    },
+    "E09000020": {
+      "slug": "kensington-and-chelsea",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/kensington-and-chelsea/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/kensington-and-chelsea/",
+        "aidoge": "https://aidoge.co.uk/councils/kensington_and_chelsea/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/kensington-and-chelsea/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/kensington-and-chelsea/population-change/"
+      }
+    },
+    "E09000021": {
+      "slug": "kingston-upon-thames",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/kingston-upon-thames/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/kingston-upon-thames/",
+        "aidoge": "https://aidoge.co.uk/councils/kingston_upon_thames/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/kingston-upon-thames/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/kingston-upon-thames/population-change/"
+      }
+    },
+    "E09000022": {
+      "slug": "lambeth",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/lambeth/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/lambeth/",
+        "aidoge": "https://aidoge.co.uk/councils/lambeth/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/lambeth/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/lambeth/population-change/"
+      }
+    },
+    "E09000023": {
+      "slug": "lewisham",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/lewisham/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/lewisham/",
+        "aidoge": "https://aidoge.co.uk/councils/lewisham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/lewisham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/lewisham/population-change/"
+      }
+    },
+    "E09000024": {
+      "slug": "merton",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/merton/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/merton/",
+        "aidoge": "https://aidoge.co.uk/councils/merton/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/merton/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/merton/population-change/"
+      }
+    },
+    "E09000025": {
+      "slug": "newham",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/newham/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/newham/",
+        "aidoge": "https://aidoge.co.uk/councils/newham/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/newham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/newham/population-change/"
+      }
+    },
+    "E09000026": {
+      "slug": "redbridge",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/redbridge/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/redbridge/",
+        "aidoge": "https://aidoge.co.uk/councils/redbridge/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/redbridge/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/redbridge/population-change/"
+      }
+    },
+    "E09000027": {
+      "slug": "richmond-upon-thames",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/richmond-upon-thames/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/richmond-upon-thames/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/richmond-upon-thames/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/richmond-upon-thames/population-change/"
+      }
+    },
+    "E09000028": {
+      "slug": "southwark",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/southwark/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/southwark/",
+        "aidoge": "https://aidoge.co.uk/councils/southwark/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/southwark/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/southwark/population-change/"
+      }
+    },
+    "E09000029": {
+      "slug": "sutton",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/sutton/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/sutton/",
+        "aidoge": "https://aidoge.co.uk/councils/sutton/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/sutton/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/sutton/population-change/"
+      }
+    },
+    "E09000030": {
+      "slug": "tower-hamlets",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/tower-hamlets/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/tower-hamlets/",
+        "aidoge": "https://aidoge.co.uk/councils/tower_hamlets/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/tower-hamlets/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/tower-hamlets/population-change/"
+      }
+    },
+    "E09000031": {
+      "slug": "waltham-forest",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/waltham-forest/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/waltham-forest/",
+        "aidoge": "https://aidoge.co.uk/councils/waltham_forest/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/waltham-forest/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/waltham-forest/population-change/"
+      }
+    },
+    "E09000032": {
+      "slug": "wandsworth",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/wandsworth/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/wandsworth/",
+        "aidoge": "https://aidoge.co.uk/councils/wandsworth/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wandsworth/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wandsworth/population-change/"
+      }
+    },
+    "E09000033": {
+      "slug": "westminster",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/westminster/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/westminster/",
+        "aidoge": "https://aidoge.co.uk/councils/westminster/"
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/westminster/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/westminster/population-change/"
+      }
+    },
+    "N09000001": {
+      "slug": "antrim-and-newtownabbey",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "N09000002": {
+      "slug": "armagh-city-banbridge-and-craigavon",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "N09000003": {
+      "slug": "belfast",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "N09000004": {
+      "slug": "causeway-coast-and-glens",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "N09000005": {
+      "slug": "derry-city-and-strabane",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "N09000006": {
+      "slug": "fermanagh-and-omagh",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "N09000007": {
+      "slug": "lisburn-and-castlereagh",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "N09000008": {
+      "slug": "mid-and-east-antrim",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "N09000009": {
+      "slug": "mid-ulster",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "N09000010": {
+      "slug": "newry-mourne-and-down",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "N09000011": {
+      "slug": "ards-and-north-down",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000005": {
+      "slug": "clackmannanshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000006": {
+      "slug": "dumfries-and-galloway",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000008": {
+      "slug": "east-ayrshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000010": {
+      "slug": "east-lothian",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000011": {
+      "slug": "east-renfrewshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000013": {
+      "slug": "na-h-eileanan-siar",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000014": {
+      "slug": "falkirk",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000017": {
+      "slug": "highland",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000018": {
+      "slug": "inverclyde",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000019": {
+      "slug": "midlothian",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000020": {
+      "slug": "moray",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000021": {
+      "slug": "north-ayrshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000023": {
+      "slug": "orkney-islands",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000026": {
+      "slug": "scottish-borders",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000027": {
+      "slug": "shetland-islands",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000028": {
+      "slug": "south-ayrshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000029": {
+      "slug": "south-lanarkshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000030": {
+      "slug": "stirling",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000033": {
+      "slug": "aberdeen-city",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000034": {
+      "slug": "aberdeenshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000035": {
+      "slug": "argyll-and-bute",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000036": {
+      "slug": "city-of-edinburgh",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000038": {
+      "slug": "renfrewshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000039": {
+      "slug": "west-dunbartonshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000040": {
+      "slug": "west-lothian",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000041": {
+      "slug": "angus",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000042": {
+      "slug": "dundee-city",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000045": {
+      "slug": "east-dunbartonshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000047": {
+      "slug": "fife",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000048": {
+      "slug": "perth-and-kinross",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000049": {
+      "slug": "glasgow-city",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "S12000050": {
+      "slug": "north-lanarkshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": null,
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": null,
+        "populationChange": null
+      }
+    },
+    "W06000001": {
+      "slug": "isle-of-anglesey",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/isle-of-anglesey/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/isle-of-anglesey/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/isle-of-anglesey/population-change/"
+      }
+    },
+    "W06000002": {
+      "slug": "gwynedd",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/gwynedd/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/gwynedd/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/gwynedd/population-change/"
+      }
+    },
+    "W06000003": {
+      "slug": "conwy",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/conwy/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/conwy/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/conwy/population-change/"
+      }
+    },
+    "W06000004": {
+      "slug": "denbighshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/denbighshire/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/denbighshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/denbighshire/population-change/"
+      }
+    },
+    "W06000005": {
+      "slug": "flintshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/flintshire/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/flintshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/flintshire/population-change/"
+      }
+    },
+    "W06000006": {
+      "slug": "wrexham",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/wrexham/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/wrexham/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/wrexham/population-change/"
+      }
+    },
+    "W06000008": {
+      "slug": "ceredigion",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/ceredigion/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/ceredigion/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/ceredigion/population-change/"
+      }
+    },
+    "W06000009": {
+      "slug": "pembrokeshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/pembrokeshire/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/pembrokeshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/pembrokeshire/population-change/"
+      }
+    },
+    "W06000010": {
+      "slug": "carmarthenshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/carmarthenshire/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/carmarthenshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/carmarthenshire/population-change/"
+      }
+    },
+    "W06000011": {
+      "slug": "swansea",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/swansea/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/swansea/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/swansea/population-change/"
+      }
+    },
+    "W06000012": {
+      "slug": "neath-port-talbot",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/neath-port-talbot/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/neath-port-talbot/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/neath-port-talbot/population-change/"
+      }
+    },
+    "W06000013": {
+      "slug": "bridgend",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/bridgend/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/bridgend/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/bridgend/population-change/"
+      }
+    },
+    "W06000014": {
+      "slug": "vale-of-glamorgan",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/vale-of-glamorgan/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/vale-of-glamorgan/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/vale-of-glamorgan/population-change/"
+      }
+    },
+    "W06000015": {
+      "slug": "cardiff",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/cardiff/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/cardiff/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/cardiff/population-change/"
+      }
+    },
+    "W06000016": {
+      "slug": "rhondda-cynon-taf",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/rhondda-cynon-taf/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/rhondda-cynon-taf/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/rhondda-cynon-taf/population-change/"
+      }
+    },
+    "W06000018": {
+      "slug": "caerphilly",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/caerphilly/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/caerphilly/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/caerphilly/population-change/"
+      }
+    },
+    "W06000019": {
+      "slug": "blaenau-gwent",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/blaenau-gwent/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/blaenau-gwent/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/blaenau-gwent/population-change/"
+      }
+    },
+    "W06000020": {
+      "slug": "torfaen",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/torfaen/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/torfaen/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/torfaen/population-change/"
+      }
+    },
+    "W06000021": {
+      "slug": "monmouthshire",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/monmouthshire/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/monmouthshire/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/monmouthshire/population-change/"
+      }
+    },
+    "W06000022": {
+      "slug": "newport",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/newport/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/newport/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/newport/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/newport/population-change/"
+      }
+    },
+    "W06000023": {
+      "slug": "powys",
+      "links": {
+        "ukelections": "https://ukelections.co.uk/seats/powys/",
+        "ukdemographics": "https://ukdemographics.co.uk/places/powys/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/powys/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/powys/population-change/"
+      }
+    },
+    "W06000024": {
+      "slug": "merthyr-tydfil",
+      "links": {
+        "ukelections": null,
+        "ukdemographics": "https://ukdemographics.co.uk/places/merthyr-tydfil/",
+        "aidoge": null
+      },
+      "ukdemographicsPages": {
+        "populationPyramid": "https://ukdemographics.co.uk/places/merthyr-tydfil/population-pyramid/",
+        "populationChange": "https://ukdemographics.co.uk/places/merthyr-tydfil/population-change/"
+      }
+    }
+  }
+}
