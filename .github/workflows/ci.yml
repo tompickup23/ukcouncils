@@ -195,7 +195,7 @@ jobs:
 
       - name: Update the number review comment
         if: always() && github.event.pull_request.head.repo.full_name == github.repository
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('node:fs');
@@ -296,7 +296,7 @@ jobs:
 
       - name: Update the design review comment
         if: always() && github.event.pull_request.head.repo.full_name == github.repository
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           DESIGN_SUMMARY: ${{ runner.temp }}/design-check/summary.md
         with:
