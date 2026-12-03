@@ -35,14 +35,32 @@
  * the place page and that page are in the saved UK Demographics sitemap. The
  * slug is the one already proven by the identity test; nothing is guessed.
  * Asylum Stats and UK Food Hygiene are not read in this mode: neither renders.
+ *
+ *   node scripts/build-registry.mjs --snapshots --offline
+ *
+ * does the same from the sitemaps already saved under data/links/sitemaps/,
+ * with no request to any website, and reads the sister repositories' origin/main
+ * as last fetched.
+ *
+ * UK Elections: both modes also keep a UK Elections page only when it belongs to
+ * the council by GSS code (scripts/lib/uke-identity.mjs). UK Elections' slug to
+ * LAD24 map was made by matching names, and one fuzzy row tied the Surrey County
+ * Council page to Surrey Heath; a page now has to carry the council's code in
+ * UK Elections' own record and have every ward code it lists in that council
+ * (ONS Wards, May 2026). The evidence for every page is written to
+ * data/links/identity/ukelections.json with the commit and sha256 of each file
+ * it was read from.
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildEvidence, ukeMatch, ukeSlug } from "./lib/uke-identity.mjs";
 
 const ROOT = process.cwd();
+const OFFLINE = process.argv.includes("--offline");
 const OUT = join(ROOT, "data", "registry", "councils.json");
 const REGISTRY_URL = "https://ukplaces.co.uk/data/registry/places.json";
 
@@ -113,15 +131,64 @@ async function sitemapUrls(origin, paths) {
 function fromOriginMain(repo, path) {
   const dir = join(homedir(), repo);
   if (!existsSync(join(dir, ".git"))) return null;
-  try {
-    execFileSync("git", ["-C", dir, "fetch", "--quiet", "origin", "main"], { stdio: "ignore" });
-  } catch {
-    // Offline: origin/main as last fetched is still a committed state.
+  if (!OFFLINE) {
+    try {
+      execFileSync("git", ["-C", dir, "fetch", "--quiet", "origin", "main"], { stdio: "ignore" });
+    } catch {
+      // Offline: origin/main as last fetched is still a committed state.
+    }
   }
   return execFileSync("git", ["-C", dir, "show", `origin/main:${path}`], {
     encoding: "utf-8",
     maxBuffer: 64 * 1024 * 1024,
   });
+}
+
+const UKE_IDENTITY_OUT = join(ROOT, "data", "links", "identity", "ukelections.json");
+const UKE_FILES = {
+  identity: "data/identity/council-slug-to-lad24.json",
+  wardsMay2026: "data/identity/wards-may-2026.json",
+  wards2027: "data/identity/wards-2027.json",
+  wardBoundaries: "data/geography/wd26-bgc.geojson",
+};
+
+/**
+ * The GSS evidence for every UK Elections council page, read from UK Elections'
+ * origin/main and written to data/links/identity/ukelections.json. Without the
+ * clone, the saved file is used as it stands.
+ */
+function ukelectionsIdentity() {
+  const bodies = {};
+  for (const [key, path] of Object.entries(UKE_FILES)) bodies[key] = fromOriginMain("ukelections", path);
+  if (Object.values(bodies).some((body) => body === null)) {
+    if (!existsSync(UKE_IDENTITY_OUT)) throw new Error("no UK Elections clone and no saved data/links/identity/ukelections.json");
+    console.log("UK Elections identity: no clone here, using the saved data/links/identity/ukelections.json");
+    return JSON.parse(readFileSync(UKE_IDENTITY_OUT, "utf-8")).pages;
+  }
+  const commit = execFileSync("git", ["-C", join(homedir(), "ukelections"), "rev-parse", "origin/main"], { encoding: "utf-8" }).trim();
+  const wardToLad = {};
+  for (const feature of JSON.parse(bodies.wardBoundaries).features) {
+    wardToLad[feature.properties.WD26CD] = feature.properties.LAD26CD;
+  }
+  const wards = [...JSON.parse(bodies.wardsMay2026).wards, ...JSON.parse(bodies.wards2027).wards];
+  const pages = buildEvidence(JSON.parse(bodies.identity), wards, wardToLad);
+  const record = {
+    read: new Date().toISOString().slice(0, 10),
+    source: {
+      repository: "tompickup23/ukelections",
+      commit,
+      files: Object.entries(UKE_FILES).map(([key, path]) => ({
+        path,
+        sha256: createHash("sha256").update(bodies[key]).digest("hex"),
+      })),
+    },
+    method:
+      "code and matchType are UK Elections' own record for the slug (council-slug-to-lad24.json, made by matching names). wardLads counts the ONS ward codes UK Elections lists for the slug (wards-may-2026.json and wards-2027.json, local tier), placed by LAD26CD in ONS Wards (May 2026) Boundaries UK BGC as UK Elections commits it (wd26-bgc.geojson). unplacedWards counts listed codes ONS does not place, such as placeholders for wards drawn after May 2026. The rule is scripts/lib/uke-identity.mjs.",
+    pages,
+  };
+  mkdirSync(join(ROOT, "data", "links", "identity"), { recursive: true });
+  writeFileSync(UKE_IDENTITY_OUT, `${JSON.stringify(record, null, 2)}\n`);
+  return pages;
 }
 
 function parseCsv(body) {
@@ -220,6 +287,12 @@ async function refreshSnapshots() {
 
   const saved = {};
   for (const site of RENDERED) {
+    if (OFFLINE) {
+      const file = `data/links/sitemaps/${site}.json`;
+      const record = JSON.parse(readFileSync(join(ROOT, file), "utf-8"));
+      saved[site] = { file, urls: new Set(record.urls), record };
+      continue;
+    }
     const snap = await snapshotSitemap(site);
     const kept = councilRoutes(site, snap.urls);
     const file = `data/links/sitemaps/${site}.json`;
@@ -235,7 +308,9 @@ async function refreshSnapshots() {
     saved[site] = { file, urls: new Set(kept), record };
   }
 
+  const ukePages = ukelectionsIdentity();
   const dropped = [];
+  const held = [];
   const unmatched = [];
   const councils = {};
   for (const council of Object.values(registry.councils).sort((a, b) => a.gss.localeCompare(b.gss))) {
@@ -244,6 +319,13 @@ async function refreshSnapshots() {
       const url = council.sisters[site];
       if (url && !saved[site].urls.has(url)) dropped.push(`${council.gss} ${site} ${url}`);
       links[site] = url && saved[site].urls.has(url) ? url : null;
+      if (site === "ukelections" && links[site]) {
+        const verdict = ukeMatch(council.gss, ukePages[ukeSlug(links[site])]);
+        if (!verdict.ok) {
+          held.push({ gss: council.gss, slug: council.slug, url: links[site], reason: verdict.reason });
+          links[site] = null;
+        }
+      }
     }
     const place = links.ukdemographics;
     const pages = {};
@@ -261,6 +343,14 @@ async function refreshSnapshots() {
     registry: "data/registry/councils.json",
     rule:
       "A sister council page renders only when the registry names it and its URL is in the saved sitemap below. A UK Demographics population pyramid or population change page renders only when the place page does and its own URL is in the saved UK Demographics sitemap.",
+    identity: {
+      ukelections: {
+        file: "data/links/identity/ukelections.json",
+        rule:
+          "A UK Elections page renders only when UK Elections' own record for it names the council's GSS code (or, for Barnsley and Sheffield only, the ONS predecessor code), every ward code it lists that ONS places lies in that council, and a record UK Elections marks as a name match other than exact is confirmed by at least one such ward code.",
+        held,
+      },
+    },
     snapshots: Object.fromEntries(
       RENDERED.map((site) => [site, {
         file: saved[site].file,
@@ -275,6 +365,7 @@ async function refreshSnapshots() {
   writeFileSync(PAGES_OUT, `${JSON.stringify(data, null, 2)}\n`);
   console.log(`snapshots: ${RENDERED.map((s) => `${s} ${saved[s].urls.size}`).join(", ")}`);
   console.log(`links kept: ${JSON.stringify(data.counts)}; UK Demographics pages ${JSON.stringify(data.pageCounts)}`);
+  if (held.length) console.log(`UK Elections pages held, not this council's by GSS code:\n  ${held.map((h) => `${h.gss} ${h.url}: ${h.reason}`).join("\n  ")}`);
   if (dropped.length) console.log(`dropped, not in the saved sitemap:\n  ${dropped.join("\n  ")}`);
   if (unmatched.length) console.log(`UK Demographics place page without both deeper pages:\n  ${unmatched.join("\n  ")}`);
 }
@@ -291,6 +382,7 @@ async function main() {
   }
 
   const { candidates, used } = sisterMappings();
+  const ukePages = ukelectionsIdentity();
   const conflicts = [];
   const councils = {};
   for (const place of places.sort((a, b) => a.gss.localeCompare(b.gss))) {
@@ -302,6 +394,7 @@ async function main() {
       const found = new Map();
       for (const option of options) {
         const url = `${config.origin}${config.route(option.slug)}`;
+        if (site === "ukelections" && !ukeMatch(place.gss, ukePages[option.slug]).ok) continue;
         if (live[site].has(url)) found.set(url, option.from);
       }
       if (found.size > 1) conflicts.push(`${place.gss} ${site}: ${[...found.keys()].join(" and ")}`);
@@ -360,7 +453,10 @@ async function main() {
   await refreshSnapshots();
 }
 
-(process.argv.includes("--snapshots") ? refreshSnapshots() : main()).catch((error) => {
-  console.error(`registry: ${error instanceof Error ? error.message : error}`);
-  process.exit(1);
-});
+// Run only as a command, so that importing this file fetches nothing.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  (process.argv.includes("--snapshots") ? refreshSnapshots() : main()).catch((error) => {
+    console.error(`registry: ${error instanceof Error ? error.message : error}`);
+    process.exit(1);
+  });
+}

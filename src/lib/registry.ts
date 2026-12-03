@@ -51,6 +51,10 @@ export interface SisterPages {
   checked: string;
   registry: string;
   rule: string;
+  /** UK Elections pages are also checked by GSS code (scripts/lib/uke-identity.mjs); held lists those that failed. */
+  identity: {
+    ukelections: { file: string; rule: string; held: { gss: string; slug: string; url: string; reason: string }[] };
+  };
   snapshots: Record<RenderedSister, { file: string; accessed: string; files: { url: string; sha256: string }[] }>;
   counts: Record<RenderedSister, number>;
   pageCounts: Record<UkdPage, number>;
