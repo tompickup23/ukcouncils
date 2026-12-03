@@ -2,6 +2,20 @@
   "checked": "2026-12-02",
   "registry": "data/registry/councils.json",
   "rule": "A sister council page renders only when the registry names it and its URL is in the saved sitemap below. A UK Demographics population pyramid or population change page renders only when the place page does and its own URL is in the saved UK Demographics sitemap.",
+  "identity": {
+    "ukelections": {
+      "file": "data/links/identity/ukelections.json",
+      "rule": "A UK Elections page renders only when UK Elections' own record for it names the council's GSS code (or, for Barnsley and Sheffield only, the ONS predecessor code), every ward code it lists that ONS places lies in that council, and a record UK Elections marks as a name match other than exact is confirmed by at least one such ward code.",
+      "held": [
+        {
+          "gss": "E07000214",
+          "slug": "surrey-heath",
+          "url": "https://ukelections.co.uk/seats/surrey/",
+          "reason": "UK Elections matched this page by name only (fuzzy) and no ward code confirms it"
+        }
+      ]
+    }
+  },
   "snapshots": {
     "ukelections": {
       "file": "data/links/sitemaps/ukelections.json",
@@ -63,7 +77,7 @@
     }
   },
   "counts": {
-    "ukelections": 146,
+    "ukelections": 145,
     "ukdemographics": 318,
     "aidoge": 234
   },
@@ -2463,7 +2477,7 @@
     "E07000214": {
       "slug": "surrey-heath",
       "links": {
-        "ukelections": "https://ukelections.co.uk/seats/surrey/",
+        "ukelections": null,
         "ukdemographics": "https://ukdemographics.co.uk/places/surrey-heath/",
         "aidoge": "https://aidoge.co.uk/councils/surrey_heath/"
       },
