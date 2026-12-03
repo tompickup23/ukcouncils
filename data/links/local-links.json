@@ -2,10 +2,26 @@
   "source": {
     "name": "GOV.UK Local Links Manager",
     "url": "https://local-links-manager.publishing.service.gov.uk/data/links_to_services_provided_by_local_authorities.csv",
-    "exportDate": "2026-11-11",
-    "licence": "Open Government Licence v3.0"
+    "lastModified": "Wed, 02 Dec 2026 03:00:05 GMT",
+    "retrievedOn": "2026-12-03",
+    "retrievedAt": "2026-12-03T02:08:22.348Z",
+    "sha256": "a0af1605d9af64823a709ee48c334780b44fedd1ea60838ec6f220dbe5a8f000",
+    "licence": "Open Government Licence v3.0",
+    "columns": [
+      "Authority Name",
+      "GSS",
+      "Description",
+      "LGSL",
+      "LGIL",
+      "URL",
+      "Title",
+      "Supported by GOV.UK"
+    ],
+    "rowNumbering": "CSV record number, with the header as row 1",
+    "totalRows": 45438,
+    "exportDate": "2026-12-02"
   },
-  "checkedOn": "2026-11-11",
+  "checkedOn": "2026-12-03",
   "services": [
     {
       "id": "councilTax",
@@ -36,8 +52,8 @@
   "via": {
     "publisher": "UK Places",
     "file": "src/data/local-links.json",
-    "commit": "2bea52dbe74c7a689a500b3b73ff63dcefb900b6",
-    "sha256": "085eb3b0511aca0f3fad79a9aa3f0decd5a7b5529240229ceed7731b3fb0b617"
+    "commit": "861f7100ddfdb38c9cc94fc40cf8050e8f760663",
+    "sha256": "2f5fe752864582404eb68d017c01912165aa109df891284753ab2b64b3fd4152"
   },
   "councils": {
     "E06000001": {
@@ -48,9 +64,16 @@
       "councilTax": "https://www.redcar-cleveland.gov.uk/paycounciltax",
       "bins": "https://www.redcar-cleveland.gov.uk/resident/bins-waste-and-recycling/Pages/bins-waste-and-recycling.aspx"
     },
+    "E06000004": {
+      "councilTax": "https://www.stockton.gov.uk/how-to-pay-your-Council-Tax-bill",
+      "bins": "https://www.stockton.gov.uk/bins-rubbish-and-recycling"
+    },
     "E06000005": {
       "councilTax": "https://www.darlington.gov.uk/council-tax/",
       "bins": "https://www.darlington.gov.uk/bins-waste-and-recycling/collection-day-lookup/"
+    },
+    "E06000006": {
+      "councilTax": "https://www.halton.gov.uk/council-tax-and-benefits"
     },
     "E06000007": {
       "councilTax": "https://www.warrington.gov.uk/directdebit",
@@ -164,6 +187,9 @@
       "councilTax": "https://www.bracknell-forest.gov.uk/council-tax/pay-your-council-tax",
       "bins": "https://www.bracknell-forest.gov.uk/bins-and-recycling/find-your-collection-day"
     },
+    "E06000037": {
+      "councilTax": "https://www.westberks.gov.uk/pay-council-tax"
+    },
     "E06000038": {
       "councilTax": "https://www.reading.gov.uk/council-tax/pay-your-council-tax/",
       "bins": "https://www.reading.gov.uk/bin-calendar/"
@@ -196,7 +222,8 @@
       "bins": "https://www.southampton.gov.uk/bins-recycling/bins/"
     },
     "E06000046": {
-      "councilTax": "https://www.iow.gov.uk/ctinfo"
+      "councilTax": "https://www.iow.gov.uk/ctinfo",
+      "bins": "https://www.iow.gov.uk/recyclingandwaste"
     },
     "E06000047": {
       "councilTax": "https://www.durham.gov.uk/article/3447/Pay-your-Council-Tax",
@@ -223,7 +250,6 @@
       "bins": "http://www.scilly.gov.uk/waste"
     },
     "E06000054": {
-      "councilTax": "https://www.wiltshire.gov.uk/article/7067/Paying-your-council-tax",
       "bins": "https://ilambassadorformsprod.azurewebsites.net/wastecollectiondays/index"
     },
     "E06000055": {
@@ -265,9 +291,6 @@
     "E07000009": {
       "councilTax": "https://eastcambs.gov.uk/council-tax-benefits-and-business-rates/council-tax/pay-your-council-tax/"
     },
-    "E07000010": {
-      "councilTax": "https://www.fenland.gov.uk/counciltax"
-    },
     "E07000011": {
       "councilTax": "https://www.huntingdonshire.gov.uk/contact-us/make-a-payment/",
       "bins": "http://applications.huntingdonshire.gov.uk/applications/RefuseCalendarMVC"
@@ -298,10 +321,6 @@
     "E07000037": {
       "councilTax": "https://www.highpeak.gov.uk/payments",
       "bins": "http://www.highpeak.gov.uk/hp/bins"
-    },
-    "E07000038": {
-      "councilTax": "https://www.ne-derbyshire.gov.uk/council-tax/how-to-pay",
-      "bins": "https://www.ne-derbyshire.gov.uk/bins-and-recycling/bin-collection-dates"
     },
     "E07000039": {
       "councilTax": "https://www.southderbyshire.gov.uk/our-services/council-tax/ways-to-pay",
@@ -337,15 +356,8 @@
     "E07000047": {
       "councilTax": "https://www.westdevon.gov.uk/council-tax/"
     },
-    "E07000061": {
-      "councilTax": "https://www.lewes-eastbourne.gov.uk/pay-your-council-tax"
-    },
     "E07000062": {
       "councilTax": "https://www.hastings.gov.uk/council-tax/pay/"
-    },
-    "E07000063": {
-      "councilTax": "https://www.lewes-eastbourne.gov.uk/pay-your-council-tax",
-      "bins": "https://www.lewes-eastbourne.gov.uk/article/1163/Household-waste-collection-service"
     },
     "E07000064": {
       "councilTax": "https://www.rother.gov.uk/council-tax/pay-business-rates/",
@@ -441,7 +453,6 @@
       "bins": "http://www.havant.gov.uk/rubbish-and-recycling"
     },
     "E07000091": {
-      "councilTax": "https://www.newforest.gov.uk/paycounciltax",
       "bins": "https://www.newforest.gov.uk/rubbish"
     },
     "E07000092": {
@@ -581,11 +592,8 @@
       "councilTax": "https://www.oadby-wigston.gov.uk/pages/how_to_pay_council_tax",
       "bins": "https://www.oadby-wigston.gov.uk/pages/household_waste_collection"
     },
-    "E07000136": {
-      "councilTax": "https://www.boston.gov.uk/PayYourCouncilTax"
-    },
     "E07000137": {
-      "bins": "https://www.e-lindsey.gov.uk/mywastecollections"
+      "councilTax": "https://www.e-lindsey.gov.uk/payyourcounciltax"
     },
     "E07000138": {
       "councilTax": "https://www.lincoln.gov.uk/online/pay-council-tax-online",
@@ -594,6 +602,9 @@
     "E07000139": {
       "councilTax": "https://www.n-kesteven.gov.uk/council-tax/pay-your-council-tax",
       "bins": "https://www.n-kesteven.gov.uk/residents/waste-recycling-and-environment/find-information-about-the-waste-service/find-your-bin-collection-days/"
+    },
+    "E07000140": {
+      "councilTax": "https://www.sholland.gov.uk/article/5423/Ways-to-pay-us"
     },
     "E07000141": {
       "councilTax": "https://www.southkesteven.gov.uk/council-tax-benefits/pay-my-council-tax",
@@ -610,6 +621,7 @@
       "councilTax": "https://www.southnorfolkandbroadland.gov.uk/council-tax/pay-council-tax"
     },
     "E07000145": {
+      "councilTax": "https://www.great-yarmouth.gov.uk/article/2561/How-do-I-pay-my-Council-Tax",
       "bins": "http://www.great-yarmouth.gov.uk/rubbish-and-recycling"
     },
     "E07000146": {
@@ -715,10 +727,6 @@
     "E07000208": {
       "councilTax": "https://www.epsom-ewell.gov.uk/residents/council-tax/paying-you-council-tax",
       "bins": "https://www.epsom-ewell.gov.uk/residents/recycling-and-waste"
-    },
-    "E07000209": {
-      "councilTax": "https://www.guildford.gov.uk/article/25772/Pay-your-council-tax-by-direct-debit",
-      "bins": "https://www.guildford.gov.uk/recycling"
     },
     "E07000210": {
       "councilTax": "https://www.molevalley.gov.uk/council-tax/paying-your-council-tax/"
@@ -889,8 +897,8 @@
     "E08000021": {
       "councilTax": "https://new.newcastle.gov.uk/council-tax/ways-pay-your-council-tax-bill"
     },
-    "E08000023": {
-      "bins": "https://www.southtyneside.gov.uk/article/935/Bins-and-recycling"
+    "E08000024": {
+      "bins": "http://www.sunderland.gov.uk/bindays"
     },
     "E08000025": {
       "councilTax": "https://www.birmingham.gov.uk/info/20005/council_tax/223/pay_your_council_tax",
@@ -937,15 +945,13 @@
       "councilTax": "https://www.wakefield.gov.uk/council-tax/how-to-pay-your-council-tax",
       "bins": "http://www.wakefield.gov.uk/site/where-i-live"
     },
-    "E08000037": {
-      "councilTax": "https://www.gateshead.gov.uk/article/2760/Pay-your-Council-Tax"
-    },
     "E08000038": {
       "councilTax": "https://www.barnsley.gov.uk/services/council-tax/how-to-pay-your-council-tax/",
       "bins": "https://www.barnsley.gov.uk/pid524"
     },
     "E08000039": {
-      "councilTax": "https://www.sheffield.gov.uk/council-tax/pay-council-tax"
+      "councilTax": "https://www.sheffield.gov.uk/council-tax/pay-council-tax",
+      "bins": "https://www.veolia.co.uk/sheffield/collections/collection-day-finder"
     },
     "E09000001": {
       "councilTax": "https://www.cityoflondon.gov.uk/services/council-tax/view-and-pay-council-tax-online"
