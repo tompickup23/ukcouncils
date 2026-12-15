@@ -2,13 +2,17 @@
 /**
  * The footer. It names no person and takes no position: the imprint is the
  * site's own name and what it does.
+ *
+ * The footer is the site's desk band (U1, the kit's UK Councils record skin):
+ * data-ground="desk" points the kit's names at the desk values inside it, so the
+ * theme control and any rule or link take the band's colours, not the paper's.
  */
 import { SITE_NAME, FOOTER_SISTERS, FOOTER_LINKS } from "../lib/site";
 import ThemeSelect from "./ThemeSelect.astro";
 
 const year = new Date().getUTCFullYear();
 ---
-<footer class="site-footer">
+<footer class="site-footer" data-ground="desk">
   <div class="shell">
     <section aria-labelledby="footer-sisters">
       <h2 id="footer-sisters" class="footer-eyebrow">Sister sites</h2>
@@ -33,6 +37,7 @@ const year = new Date().getUTCFullYear();
   .site-footer {
     margin-top: 3rem;
     background: var(--ground);
+    border-top: 1px solid var(--ground-edge);
     color: var(--ground-muted);
     padding: 2rem 0 2.5rem;
     font-size: 0.92rem;

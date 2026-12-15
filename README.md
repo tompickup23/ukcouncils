@@ -133,8 +133,9 @@ section 3.
 blue palette, lazy full-site search, state-preserving sharing, sourced maps,
 CSV downloads and print layouts. `npm run build` now generates Pagefind after
 Astro. Boundary snapshots refresh explicitly with `node scripts/fetch-boundaries.mjs`.
-See `scripts/brand-colours.json` and `python3 scripts/apply-brand.py` for the
-site's blue accent configuration and shared-template regeneration.
+The token and skin blocks in `src/styles/global.css` come from the vendored
+Estate Kit (`src/vendor/estate-kit`): `python3 scripts/apply-brand.py` splices
+them, and `scripts/brand-colours.json` must equal the kit's `sites.ukcouncils`.
 
 ### Spending, from AI DOGE
 
