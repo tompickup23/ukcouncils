@@ -251,7 +251,7 @@ jobs:
       - name: Verify the pinned design checker
         run: echo 'a304667cf7b5de3244bcb9d13bdb5c673a973053862520699ee1fdfcbb61d683  .github/design-check/design_check.py' | sha256sum --check
 
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: '3.12'
           enable-cache: true
