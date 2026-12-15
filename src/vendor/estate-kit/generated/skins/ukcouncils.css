@@ -1,0 +1,127 @@
+/* estate-skin:start
+   Generated from tokens/tokens.json by scripts/build-tokens.mjs. Do not hand edit: run npm run tokens.
+   Skin: ukcouncils, register record. Splice below the estate-tokens block. Proposed, not confirmed: paper.light, overrides.light.series-neutral-soft, desk.light, desk.dark, ramp.sequential. */
+
+:root, [data-theme="light"] {
+  --paper: #f7f8f6;
+  --paper-warm: #eef0ee;
+  --paper-line: #d8dde0;
+  --bg: var(--paper);
+  --bg-subtle: var(--paper-warm);
+  --border: var(--paper-line);
+  --series-neutral-soft: #838b93;
+  --ground: #142634;
+  --ground-ink: #f4f6f7;
+  --ground-muted: #bcc2c6;
+  --ground-rule: #384753;
+  --ground-edge: #38556c;
+  --ground-positive: #6fcf9a;
+  --ground-warning: #f0b03e;
+  --ground-critical: #f2857a;
+  --ground-positive-ink: #bfe6d2;
+  --ground-positive-bg: #2a4f4c;
+  --ground-warning-ink: #f2daad;
+  --ground-warning-bg: #494736;
+  --ground-critical-ink: #f3c9c5;
+  --ground-critical-bg: #493d45;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display-italic: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display-italic-style: normal;
+  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --display-1: clamp(1.3rem, 1.16rem + 0.62vw, 1.6rem);
+  --display-2: clamp(1.65rem, 1.36rem + 1.28vw, 2.3rem);
+  --display-hero: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --section: 4.5rem;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-fast: 160ms;
+  --motion-base: 200ms;
+  --ramp-1: #10293e;
+  --ramp-2: #003559;
+  --ramp-3: #014470;
+  --ramp-4: #025489;
+  --ramp-5: #0168a8;
+  --ramp-6: #027fcb;
+  --ramp-7: #269df3;
+}
+
+:root[data-theme="dark"], [data-theme="dark"] {
+  --paper: #0f1317;
+  --paper-warm: #171c21;
+  --paper-line: #2a3138;
+  --bg: var(--paper);
+  --bg-subtle: var(--paper-warm);
+  --border: var(--paper-line);
+  --ground: #283945;
+  --ground-ink: #f4f6f7;
+  --ground-muted: #c1c7cb;
+  --ground-rule: #495761;
+  --ground-edge: #48657b;
+  --ground-positive: #6fcf9a;
+  --ground-warning: #f0b03e;
+  --ground-critical: #f2857a;
+  --ground-positive-ink: #bfe6d2;
+  --ground-positive-bg: #395d59;
+  --ground-warning-ink: #f2daad;
+  --ground-warning-bg: #585643;
+  --ground-critical-ink: #f3c9c5;
+  --ground-critical-bg: #584b52;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1317;
+    --paper-warm: #171c21;
+    --paper-line: #2a3138;
+    --bg: var(--paper);
+    --bg-subtle: var(--paper-warm);
+    --border: var(--paper-line);
+    --ground: #283945;
+    --ground-ink: #f4f6f7;
+    --ground-muted: #c1c7cb;
+    --ground-rule: #495761;
+    --ground-edge: #48657b;
+    --ground-positive: #6fcf9a;
+    --ground-warning: #f0b03e;
+    --ground-critical: #f2857a;
+    --ground-positive-ink: #bfe6d2;
+    --ground-positive-bg: #395d59;
+    --ground-warning-ink: #f2daad;
+    --ground-warning-bg: #585643;
+    --ground-critical-ink: #f3c9c5;
+    --ground-critical-bg: #584b52;
+  }
+}
+
+[data-ground="desk"] {
+  --bg: var(--ground);
+  --bg-subtle: var(--ground);
+  --bg-card: var(--ground);
+  --text: var(--ground-ink);
+  --text-muted: var(--ground-muted);
+  --text-faint: var(--ground-muted);
+  --border: var(--ground-rule);
+  --border-strong: var(--ground-rule);
+  --positive: var(--ground-positive);
+  --warning: var(--ground-warning);
+  --critical: var(--ground-critical);
+  --accent: var(--accent-bright);
+  --accent-ink: var(--ground);
+  --accent-wash: var(--ground);
+  --series-1: #5599cc;
+  --series-2: #cf7a48;
+  --series-3: #966bfe;
+  --series-4: #f83b9b;
+  --series-neutral: #9aa2ab;
+  --series-neutral-soft: #7b838c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}
+
+/* estate-skin:end */

@@ -54,11 +54,12 @@ describe("the vendored estate kit", () => {
     expect(ignored.trim().split("\n").filter(Boolean)).toEqual([]);
   });
 
-  // The site takes the charts part only: its tokens come from the estate template in
-  // global.css, and the kit has no UK Councils token block to vendor.
-  it("carries the charts part, the guard and the components the site renders", () => {
-    expect(version).toMatch(/^parts charts$/m);
-    for (const file of ["verify-vendor.mjs", "src/components/AreaMap.astro", "src/components/RankedBars.astro", "src/components/ChartFigure.astro", "dist/src/index.js"]) {
+  // The site takes the charts and tokens parts for ukcouncils: from U1 its token and
+  // skin blocks come from the kit through scripts/apply-brand.py.
+  it("carries the charts and tokens parts, the guard and the files the site renders", () => {
+    expect(version).toMatch(/^parts charts,tokens$/m);
+    expect(version).toMatch(/^site ukcouncils$/m);
+    for (const file of ["verify-vendor.mjs", "src/components/AreaMap.astro", "src/components/RankedBars.astro", "src/components/ChartFigure.astro", "dist/src/index.js", "tokens/tokens.json", "generated/sites/ukcouncils.css", "generated/skins/ukcouncils.css"]) {
       expect(recorded.has(file), file).toBe(true);
     }
   });

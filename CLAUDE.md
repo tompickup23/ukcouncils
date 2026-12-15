@@ -137,17 +137,31 @@ and `tests/reorganisation-held.test.ts` fail if the text reaches `dist/`.
 
 The estate brand system (`clawd/briefings/uk-network-brand/BRAND-SYSTEM-2026-08-23.md`)
 governs: Source Serif 4 at 600 for display, Source Sans 3 at 400 and 600 for
-UI, via fontsource, one neutral ramp, one dark ground for OG cards. The token
-block at the top of `src/styles/global.css` is rendered from
-`clawd/briefings/uk-network-design-system/shared/tokens.css.tmpl`; do not hand
-edit inside the `estate-tokens` sentinels. This supersedes the plan's section 5
-mention of Sora and Manrope, which UK Demographics has since moved off.
+UI, via fontsource, one neutral ramp, one dark ground for OG cards. This
+supersedes the plan's section 5 mention of Sora and Manrope, which UK
+Demographics has since moved off.
+
+From U1 (December 2026, decision T6 of 3 December) the tokens come from the
+vendored Estate Kit, as on UK Council Tax. `src/vendor/estate-kit` holds the
+`charts` and `tokens` parts for site `ukcouncils`; `python3 scripts/apply-brand.py`
+splices `generated/sites/ukcouncils.css` between the `estate-tokens` sentinels
+and `generated/skins/ukcouncils.css` (the record skin: tinted paper, display
+scale, desk band, map ramp) between the `estate-skin` sentinels directly below
+it, and refuses if a custom property name would be lost. `--check` reports
+without writing. Do not hand edit inside either pair of sentinels. The six
+`@fontsource` imports sit above the token block; the 28 legacy alias names sit
+in their own `:root` rule below the skin block. The clawd estate template route
+is retired for this site.
+
+The kit marks some skin values as proposed, waiting on the owner: `paper.light`,
+`overrides.light.series-neutral-soft`, `desk.light`, `desk.dark` and
+`ramp.sequential` (the skin file's header lists them). The footer is the desk
+band (`data-ground="desk"`).
 
 Accent: deep blue, explicitly replacing pink/plum at Tom's request on 27 September 2026.
-The local accent values live in `scripts/brand-colours.json`. Run
-`python3 scripts/apply-brand.py` to render the shared estate template for this site.
-The renderer path may be supplied with `--renderer`; normal builds do not read other repos.
-Keep manual theme overrides, `palette.ts` and the favicon in sync.
+The accent values live in the kit's `tokens/tokens.json` under `sites.ukcouncils`;
+`scripts/brand-colours.json` must match them or the splice refuses. Keep
+`src/styles/palette.ts` (the share card) and the favicon in sync.
 
 | token | value | measured |
 |---|---|---|
