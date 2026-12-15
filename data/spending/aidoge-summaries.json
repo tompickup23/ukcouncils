@@ -1,14 +1,14 @@
 {
-  "generated": "2026-11-18",
+  "generated": "2026-12-14",
   "source": {
     "publisher": "AI DOGE",
     "summaries": {
       "url": "https://data.aidoge.co.uk/v1/summaries/index.json",
-      "generated": "2026-11-16"
+      "generated": "2026-12-12"
     },
     "banks": {
       "url": "https://data.aidoge.co.uk/v1/banks.json",
-      "generated": "2026-11-16"
+      "generated": "2026-12-13"
     },
     "rule": "Each council summary is keyed by its AI DOGE URL id and registry GSS code. Counts describe councils, not keys."
   },
@@ -4348,7 +4348,7 @@
     "E07000202": {
       "id": "ipswich",
       "url": "https://aidoge.co.uk/councils/ipswich/",
-      "generated": "2026-09-26",
+      "generated": "2026-12-12",
       "thresholdGbp": 500,
       "bank": true,
       "years": {
@@ -4359,6 +4359,10 @@
         "2025/26": {
           "monthsHeld": 12,
           "records": 9509
+        },
+        "2026/27": {
+          "monthsHeld": 5,
+          "records": 4398
         }
       },
       "headline": {
@@ -9774,7 +9778,7 @@
     "ipswich": {
       "id": "ipswich",
       "url": "https://aidoge.co.uk/councils/ipswich/",
-      "generated": "2026-09-26",
+      "generated": "2026-12-12",
       "thresholdGbp": 500,
       "bank": true,
       "years": {
@@ -9785,6 +9789,10 @@
         "2025/26": {
           "monthsHeld": 12,
           "records": 9509
+        },
+        "2026/27": {
+          "monthsHeld": 5,
+          "records": 4398
         }
       },
       "headline": {
