@@ -18,7 +18,7 @@ The build must fail if any expected profile or item is missing, any part has con
 
 ## Item boundaries and measured counts
 
-Measured on 20 November 2026 against base `cbc3833`, main before the North Yorkshire attachment, using Node 22.23.4. Both builds contain 329 HTML pages and 296 billing profiles. External audit lines from the MHCLG backstop lists render on 80 profiles; the other 216 keep a reason for their own cause. The original notice register has 11 historical document records on eight profiles; the other 288 profiles retain an explicit non-exhaustive register explanation. Composition remains at 294 party tables and 129 admitted control lines. The table records candidate states checked against the built content and explanations.
+Measured on 3 December 2026 against main `09f3e37`, using Node 22.23.4 and a clean build. The baseline and refreshed builds each contain 329 HTML pages and 296 billing profiles. C6 falls from 272 built and 24 absent to 269 built and 27 absent: 263 pay links and 217 bin links, from the GOV.UK export of 2 December checked by UK Places on 3 December. Five profiles gain a checked service link and eight lose their last one. Failed destinations are omitted by the collector. Every other item and part count is unchanged. External audit lines render on 80 profiles, original notices on eight, party tables on 294 and admitted control lines on 129. The table records states checked against the built content and visible explanations.
 
 | Item | Required parts | Built | Absent with reason | Out of scope |
 |---|---|---:|---:|---:|
@@ -29,7 +29,7 @@ Measured on 20 November 2026 against base `cbc3833`, main before the North Yorks
 | C3 | Budget and reserves, EFS, published payments, audit status and original statutory financial notices | 3 | 293 | 0 |
 | C4 | Independently sourced programme panel where held | 184 | 112 | 0 |
 | C5 | School calendar and reviewed council responsibilities | 287 | 9 | 0 |
-| C6 | Checked official service links | 272 | 24 | 0 |
+| C6 | Checked official service links | 269 | 27 | 0 |
 | C7 | Extension to additional body types, assessed as a dependency for each existing profile | 0 | 296 | 0 |
 | C8 | Official collection observations and same-class Band D comparison | 296 | 0 | 0 |
 | C9 | Sourced contracts and verified public referral | 0 | 296 | 0 |
@@ -51,7 +51,7 @@ D1's eleven partial profiles are the nine without a budget return plus Barnsley 
 | Independent programme panels | 184 | 112 | No independently sourced panel held |
 | School holidays | 287 | 9 | No publishable calendar in the pinned snapshot |
 | Responsibilities | 294 | 2 | Special authorities have no reviewed generic mapping |
-| Official service links | 272 | 24 | No checked link held; 266 pay links and 218 bin links |
+| Official service links | 269 | 27 | No checked link held; 263 pay links and 217 bin links; measured 3 December 2026 |
 | Additional body types | 0 | 296 | Scope and suitable registry pending |
 | Collection and Band D comparison | 296 | 0 | Observed collection is not a composite quality score |
 | Contracts | 0 | 296 | Scope, source and public destination pending |
@@ -108,7 +108,9 @@ All other profiles have the same reason because the same fact holds for each: no
 
 Decision H2 of 19 November 2026 attaches the North Yorkshire County Council row on the 13 December 2024 table to the continuing North Yorkshire profile. The page prints the name as held, the four original questions and answers, one sentence explaining the name before 1 April 2023, and The North Yorkshire (Structural Changes) Order 2022, SI 2022/328, articles 2 and 3, in a source line. The new dated crosswalk and values are regenerated from the unchanged research table. Audit parts increase from 79 to 80 and absences fall from 217 to 216. The 2024 table reaches 51 profiles; the 2025 and 2026 tables remain at 32 and 19. Cumberland retains its own two rows; Merton and the 215 no-row profiles retain their exact reasons.
 
-Only the North Yorkshire profile and the sources catalogue change. The catalogue prints the coverage count, now 80, and its identity wording now admits a reviewed continuing council under a former name. The numeric comparison permits only `councils/north-yorkshire/index.html` and `sources/index.html`. Council tax, budgets, seats, control, collection and other existing figures remain unchanged.
+In the 20 November audit PR, only the North Yorkshire profile and the sources catalogue changed. The catalogue coverage became 80 and its identity wording admitted a reviewed continuing council under a former name. That comparison permitted only `councils/north-yorkshire/index.html` and `sources/index.html`.
+
+For the C1 links rerun measured on 3 December, the numerical comparison permits `councils/*/index.html` and `sources/index.html`: service-link source dates and coverage counts change. Council tax, budgets, seats, control, collection and other existing observations remain unchanged.
 
 The [composition implementation record](COMPOSITION-SNAPSHOT-2026-11-16.md) remains the source of its decision and counts. The original notice checks compare actual dates, provisions, links, locators, citations and bibliography entries with the pinned records. They reject missing, additional, altered or hidden records, false absence explanations and any notice claim outside those checked rendering paths, including metadata.
 
@@ -133,7 +135,7 @@ Verification for this snapshot is recorded in the draft PR. The build and distri
 
 ## Every profile
 
-`B` means built from a pinned source. `A` means at least one absent part, with each reason on the page. `O` means out of January scope under the recorded decision. Partial items use the conservative roll-up above; the full generated report lists their built and absent parts. All rows below are measured on 18 November 2026, before the fallback date.
+`B` means built from a pinned source. `A` means at least one absent part, with each reason on the page. `O` means out of January scope under the recorded decision. Partial items use the conservative roll-up above; the full generated report lists their built and absent parts. All rows below are measured on 3 December 2026, before the fallback date.
 
 | Profile | D1 | D3 | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -158,7 +160,7 @@ Verification for this snapshot is recorded in the draft PR. The build and distri
 | blackpool | B | B | B | A | A | B | A | B | A | B | A |
 | bolsover | B | B | B | A | A | B | B | B | A | B | A |
 | bolton | B | B | B | A | A | A | B | B | A | B | A |
-| boston | B | B | B | A | A | B | B | B | A | B | A |
+| boston | B | B | B | A | A | B | B | A | A | B | A |
 | bournemouth-christchurch-and-poole | B | B | B | A | A | A | B | B | A | B | A |
 | bracknell-forest | B | B | B | A | A | A | B | B | A | B | A |
 | bradford | B | B | B | A | A | A | B | B | A | B | A |
@@ -219,7 +221,7 @@ Verification for this snapshot is recorded in the draft PR. The build and distri
 | east-riding-of-yorkshire | B | B | B | A | A | A | B | B | A | B | A |
 | east-staffordshire | B | B | B | A | A | B | B | B | A | B | A |
 | east-suffolk | B | B | B | A | A | B | B | B | A | B | A |
-| eastbourne | B | B | B | B | A | B | B | B | A | B | A |
+| eastbourne | B | B | B | B | A | B | B | A | A | B | A |
 | eastleigh | B | B | B | A | A | B | B | A | A | B | A |
 | elmbridge | B | B | B | A | A | B | B | B | A | B | A |
 | enfield | B | B | B | A | A | A | A | A | A | B | A |
@@ -228,19 +230,19 @@ Verification for this snapshot is recorded in the draft PR. The build and distri
 | erewash | B | B | B | A | A | B | B | B | A | B | A |
 | exeter | B | B | B | A | A | B | B | B | A | B | A |
 | fareham | B | B | B | B | A | B | B | B | A | B | A |
-| fenland | B | B | B | B | A | B | B | B | A | B | A |
+| fenland | B | B | B | B | A | B | B | A | A | B | A |
 | forest-of-dean | B | B | B | A | A | B | B | B | A | B | A |
 | fylde | B | B | B | A | A | B | B | B | A | B | A |
-| gateshead | B | B | B | B | A | A | B | B | A | B | A |
+| gateshead | B | B | B | B | A | A | B | A | A | B | A |
 | gedling | B | B | B | B | A | B | B | B | A | B | A |
 | gloucester | B | B | B | A | A | B | B | B | A | B | A |
 | gosport | B | B | B | A | A | B | B | B | A | B | A |
 | gravesham | B | B | B | B | A | B | B | B | A | B | A |
 | great-yarmouth | B | B | B | A | A | B | B | B | A | B | A |
 | greenwich | A | B | B | A | A | A | B | B | A | B | A |
-| guildford | A | B | B | A | A | B | B | B | A | B | A |
+| guildford | A | B | B | A | A | B | B | A | A | B | A |
 | hackney | B | B | B | A | A | A | B | B | A | B | A |
-| halton | B | B | B | A | A | A | A | A | A | B | A |
+| halton | B | B | B | A | A | A | A | B | A | B | A |
 | hammersmith-and-fulham | B | B | B | A | A | A | B | A | A | B | A |
 | harborough | B | B | B | A | A | B | B | B | A | B | A |
 | haringey | B | B | B | A | A | A | B | B | A | B | A |
@@ -274,7 +276,7 @@ Verification for this snapshot is recorded in the draft PR. The build and distri
 | lancaster | B | B | B | A | A | B | B | B | A | B | A |
 | leeds | B | B | B | A | A | A | B | B | A | B | A |
 | leicester | B | B | B | A | A | B | B | B | A | B | A |
-| lewes | B | B | B | A | A | B | B | B | A | B | A |
+| lewes | B | B | B | A | A | B | B | A | A | B | A |
 | lewisham | B | B | B | A | A | A | B | B | A | B | A |
 | lichfield | B | B | B | A | A | B | B | B | A | B | A |
 | lincoln | B | B | B | B | A | B | B | B | A | B | A |
@@ -300,7 +302,7 @@ Verification for this snapshot is recorded in the draft PR. The build and distri
 | newcastle-upon-tyne | B | B | B | A | A | A | B | B | A | B | A |
 | newham | B | B | B | A | A | A | A | B | A | B | A |
 | north-devon | B | B | B | A | A | B | B | B | A | B | A |
-| north-east-derbyshire | B | B | B | A | A | B | B | B | A | B | A |
+| north-east-derbyshire | B | B | B | A | A | B | B | A | A | B | A |
 | north-east-lincolnshire | B | B | B | A | A | B | B | B | A | B | A |
 | north-hertfordshire | B | B | B | A | A | B | B | B | A | B | A |
 | north-kesteven | B | B | B | B | A | B | B | B | A | B | A |
@@ -355,13 +357,13 @@ Verification for this snapshot is recorded in the draft PR. The build and distri
 | south-derbyshire | B | B | B | B | A | B | B | B | A | B | A |
 | south-gloucestershire | A | B | B | A | A | A | B | B | A | B | A |
 | south-hams | B | B | B | A | A | B | B | B | A | B | A |
-| south-holland | B | B | B | B | A | B | B | A | A | B | A |
+| south-holland | B | B | B | B | A | B | B | B | A | B | A |
 | south-kesteven | B | B | B | A | A | B | B | B | A | B | A |
 | south-norfolk | B | B | B | A | A | B | B | B | A | B | A |
 | south-oxfordshire | B | B | B | B | A | B | B | B | A | B | A |
 | south-ribble | B | B | B | B | A | B | B | B | A | B | A |
 | south-staffordshire | B | B | B | B | A | B | B | B | A | B | A |
-| south-tyneside | B | B | B | B | A | A | A | B | A | B | A |
+| south-tyneside | B | B | B | B | A | A | A | A | A | B | A |
 | southampton | B | B | B | A | A | B | B | B | A | B | A |
 | southend-on-sea | B | B | B | A | A | B | B | B | A | B | A |
 | southwark | B | B | B | A | A | A | B | B | A | B | A |
@@ -372,11 +374,11 @@ Verification for this snapshot is recorded in the draft PR. The build and distri
 | staffordshire-moorlands | B | B | B | A | A | B | B | A | A | B | A |
 | stevenage | B | B | B | B | A | B | B | B | A | B | A |
 | stockport | B | B | B | B | A | A | B | A | A | B | A |
-| stockton-on-tees | B | B | B | A | A | A | B | A | A | B | A |
+| stockton-on-tees | B | B | B | A | A | A | B | B | A | B | A |
 | stoke-on-trent | B | B | B | A | A | B | B | B | A | B | A |
 | stratford-on-avon | B | B | B | A | A | B | B | B | A | B | A |
 | stroud | B | B | B | A | A | B | B | B | A | B | A |
-| sunderland | B | B | B | B | A | A | B | A | A | B | A |
+| sunderland | B | B | B | B | A | A | B | B | A | B | A |
 | surrey-heath | B | B | B | A | A | B | B | B | A | B | A |
 | sutton | B | B | B | A | A | A | B | B | A | B | A |
 | swale | B | B | B | A | A | B | B | A | A | B | A |
@@ -410,7 +412,7 @@ Verification for this snapshot is recorded in the draft PR. The build and distri
 | waverley | B | B | B | A | A | B | B | B | A | B | A |
 | wealden | B | B | B | A | A | B | B | B | A | B | A |
 | welwyn-hatfield | B | B | B | A | A | B | B | B | A | B | A |
-| west-berkshire | B | B | B | B | A | B | B | A | A | B | A |
+| west-berkshire | B | B | B | B | A | B | B | B | A | B | A |
 | west-devon | B | B | B | A | A | B | B | B | A | B | A |
 | west-lancashire | B | B | B | A | A | B | B | B | A | B | A |
 | west-lindsey | B | B | B | A | A | B | B | B | A | B | A |
