@@ -58,7 +58,7 @@ describe.skipIf(!built)("the summary row on every built council page", () => {
       if (election) expect(by.elections.value, council.slug).toBe(String(election.dateLabel ?? election.nextYear));
     }
     // The coverage the B2 dist check reports for the sections these tiles point at.
-    expect(counts).toEqual({ "council-tax": 296, about: 294, collection: 296, elections: 174, budget: 287, "exceptional-financial-support": 51 });
+    expect(counts).toEqual({ "council-tax": 296, about: 294, collection: 296, elections: 199, budget: 287, "exceptional-financial-support": 51 });
   });
 
   it("links every tile to a section on the page and every short source to a listed address", () => {

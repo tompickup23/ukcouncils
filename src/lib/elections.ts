@@ -8,6 +8,8 @@ export interface ElectionRecord {
   sourceLabel: string;
   sourceUrl: string;
   quote: string;
+  /** The date the source was read for this record, from the UK Elections provenance file. */
+  checked: string;
   joinedVia: string | null;
 }
 export const elections = JSON.parse(readFileSync(resolve(process.cwd(), "data/elections/next-elections.json"), "utf8")) as {
@@ -16,7 +18,7 @@ export const elections = JSON.parse(readFileSync(resolve(process.cwd(), "data/el
 };
 export const electionFor = (gss: string): ElectionRecord | null => elections.councils[gss] ?? null;
 export function electionSourceLine(record: ElectionRecord) {
-  return {label: record.sourceLabel, url: record.sourceUrl, attribution: `quoted in the ${elections.source.publisher} ${elections.source.title}, checked ${longDate(elections.source.checked)}`};
+  return {label: record.sourceLabel, url: record.sourceUrl, attribution: `quoted in the ${elections.source.publisher} ${elections.source.title}, checked ${longDate(record.checked)}`};
 }
 /**
  * The bibliographic record for a scheduled election. The publisher is the body that issued the
