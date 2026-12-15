@@ -1,77 +1,70 @@
 {
-  "checked": "2026-12-02",
+  "checked": "2026-12-15",
   "registry": "data/registry/councils.json",
   "rule": "A sister council page renders only when the registry names it and its URL is in the saved sitemap below. A UK Demographics population pyramid or population change page renders only when the place page does and its own URL is in the saved UK Demographics sitemap.",
   "identity": {
     "ukelections": {
       "file": "data/links/identity/ukelections.json",
       "rule": "A UK Elections page renders only when UK Elections' own record for it names the council's GSS code (or, for Barnsley and Sheffield only, the ONS predecessor code), every ward code it lists that ONS places lies in that council, and a record UK Elections marks as a name match other than exact is confirmed by at least one such ward code.",
-      "held": [
-        {
-          "gss": "E07000214",
-          "slug": "surrey-heath",
-          "url": "https://ukelections.co.uk/seats/surrey/",
-          "reason": "UK Elections matched this page by name only (fuzzy) and no ward code confirms it"
-        }
-      ]
+      "held": []
     }
   },
   "snapshots": {
     "ukelections": {
       "file": "data/links/sitemaps/ukelections.json",
-      "accessed": "2026-12-02",
+      "accessed": "2026-12-15",
       "files": [
         {
           "url": "https://ukelections.co.uk/sitemap.xml",
-          "sha256": "7f2d861e7b679f923f72d09a90d63b26847d63c0df617dcfb33f41b5d55c74ec"
+          "sha256": "f3d8c8f510fb726d088b1368dd3197894942ec2777f953cd9d60e16f712877af"
         },
         {
           "url": "https://ukelections.co.uk/sitemap-core.xml",
-          "sha256": "524f19789f0cf27503d67694b3f921f81173b0d38da59d29e107105d34598004"
+          "sha256": "d4e3152baf9e7d858ada27fca56e6a03f2e0de7ff8f887667cc215062cbbd8aa"
         },
         {
           "url": "https://ukelections.co.uk/sitemap-councils.xml",
-          "sha256": "4c5659f8c1ac861828e06154eb9cdddcac28d0dd75ae36f72306273ce4501dc1"
+          "sha256": "d499a35d899eded344f9483f0015e8a9856e184cdf1b18afab1a4a00d3357a37"
         },
         {
           "url": "https://ukelections.co.uk/sitemap-constituencies.xml",
-          "sha256": "8ac305c2c7afe274ac544de91628acbc8c4b0f7ae5de083d4004b7501abc9ec3"
+          "sha256": "c43ad52a4b48bd13612c825674f5c8d697d3dc922572b03073fece3136004e60"
         },
         {
           "url": "https://ukelections.co.uk/sitemap-by-elections.xml",
-          "sha256": "84c15dd8430dc1114f7eb9d1a2786a03f636936c5975f480e6700f65fbc31c78"
+          "sha256": "8ae718c59f27837f888bc5bcc5e82a6169264b1213a4289b190035d21d2e4a57"
         }
       ]
     },
     "ukdemographics": {
       "file": "data/links/sitemaps/ukdemographics.json",
-      "accessed": "2026-12-02",
+      "accessed": "2026-12-15",
       "files": [
         {
           "url": "https://ukdemographics.co.uk/sitemap.xml",
-          "sha256": "72fcf523dd492759871756eb1994117be41645d0e3e8bfb63a222c83fc7ba232"
+          "sha256": "92853dc969b94c05bd72d5f545d8ed791076f4eef7c0f4661f932bce7c89f792"
         }
       ]
     },
     "aidoge": {
       "file": "data/links/sitemaps/aidoge.json",
-      "accessed": "2026-12-02",
+      "accessed": "2026-12-15",
       "files": [
         {
           "url": "https://aidoge.co.uk/sitemap.xml",
-          "sha256": "11c9ac593cc5ef7613c37261d581c2ec8452d5c101f57f3cdff2efc497c52f4b"
+          "sha256": "cc5c2afd3dea3733501d39c2410ab95ba7b1e08d8bdb2f1266ee7a44dc31fac7"
         },
         {
           "url": "https://aidoge.co.uk/sitemap-bodies.xml",
-          "sha256": "9e0287d3b12da7748b2e59a7fbaceee7aee21f39c943b4e92366f445a8771acd"
+          "sha256": "33bfe924651d973eaca7a6c151559370802b58f1ba25242ba4bd845e0220b0aa"
         },
         {
           "url": "https://aidoge.co.uk/sitemap-hubs.xml",
-          "sha256": "172a32266e852b49b664dddb2bc8f7eb68d345fe517076f39dafd0ac7332d4a0"
+          "sha256": "6b8c9640e2f5dea1eecd78be60e07e0c39633419c49f5c50c2a7de4a37a615fc"
         },
         {
           "url": "https://aidoge.co.uk/sitemap-suppliers.xml",
-          "sha256": "bec9517c0bba1766437161e13f87609f9e933d40030768258a737a7dbdafce7b"
+          "sha256": "e4f1231e4d0a74b5c8e604329995238f06fe65c06677171074a1be41edff0d35"
         }
       ]
     }

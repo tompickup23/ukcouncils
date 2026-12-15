@@ -4,36 +4,36 @@
   "files": [
     {
       "url": "https://ukelections.co.uk/sitemap.xml",
-      "accessed": "2026-12-02T22:24:32.810Z",
-      "sha256": "7f2d861e7b679f923f72d09a90d63b26847d63c0df617dcfb33f41b5d55c74ec",
+      "accessed": "2026-12-15T09:41:13.819Z",
+      "sha256": "f3d8c8f510fb726d088b1368dd3197894942ec2777f953cd9d60e16f712877af",
       "bytes": 652
     },
     {
       "url": "https://ukelections.co.uk/sitemap-core.xml",
-      "accessed": "2026-12-02T22:24:32.986Z",
-      "sha256": "524f19789f0cf27503d67694b3f921f81173b0d38da59d29e107105d34598004",
+      "accessed": "2026-12-15T09:41:13.903Z",
+      "sha256": "d4e3152baf9e7d858ada27fca56e6a03f2e0de7ff8f887667cc215062cbbd8aa",
       "bytes": 5492
     },
     {
       "url": "https://ukelections.co.uk/sitemap-councils.xml",
-      "accessed": "2026-12-02T22:24:33.130Z",
-      "sha256": "4c5659f8c1ac861828e06154eb9cdddcac28d0dd75ae36f72306273ce4501dc1",
-      "bytes": 25842
+      "accessed": "2026-12-15T09:41:13.959Z",
+      "sha256": "d499a35d899eded344f9483f0015e8a9856e184cdf1b18afab1a4a00d3357a37",
+      "bytes": 26513
     },
     {
       "url": "https://ukelections.co.uk/sitemap-constituencies.xml",
-      "accessed": "2026-12-02T22:24:33.199Z",
-      "sha256": "8ac305c2c7afe274ac544de91628acbc8c4b0f7ae5de083d4004b7501abc9ec3",
+      "accessed": "2026-12-15T09:41:14.025Z",
+      "sha256": "c43ad52a4b48bd13612c825674f5c8d697d3dc922572b03073fece3136004e60",
       "bytes": 91455
     },
     {
       "url": "https://ukelections.co.uk/sitemap-by-elections.xml",
-      "accessed": "2026-12-02T22:24:33.249Z",
-      "sha256": "84c15dd8430dc1114f7eb9d1a2786a03f636936c5975f480e6700f65fbc31c78",
-      "bytes": 35149
+      "accessed": "2026-12-15T09:41:14.132Z",
+      "sha256": "8ae718c59f27837f888bc5bcc5e82a6169264b1213a4289b190035d21d2e4a57",
+      "bytes": 36375
     }
   ],
-  "locations": 1144,
+  "locations": 1157,
   "kept": "Council routes only: the locations this registry can link.",
   "urls": [
     "https://ukelections.co.uk/seats/adur/",

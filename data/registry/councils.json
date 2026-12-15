@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-15",
+  "generated": "2026-12-15",
   "source": {
     "spine": "https://ukplaces.co.uk/data/registry/places.json",
     "mappings": [
@@ -11,12 +11,12 @@
       "ukelections": {
         "name": "UK Elections",
         "sitemap": "https://ukelections.co.uk/sitemap.xml",
-        "urls": 4025
+        "urls": 1157
       },
       "ukdemographics": {
         "name": "UK Demographics",
         "sitemap": "https://ukdemographics.co.uk/sitemap.xml",
-        "urls": 1342
+        "urls": 1736
       },
       "aidoge": {
         "name": "AI DOGE",
@@ -26,18 +26,18 @@
       "asylumstats": {
         "name": "Asylum Stats",
         "sitemap": "https://asylumstats.co.uk/sitemap.xml",
-        "urls": 479
+        "urls": 501
       },
       "ukfoodhygiene": {
         "name": "UK Food Hygiene",
         "sitemap": "https://ukfoodhygiene.co.uk/sitemap-index.xml",
-        "urls": 2507
+        "urls": 2515
       }
     },
     "rule": "A sister link is kept only when a GSS keyed mapping names its slug and the URL is in that site's live sitemap."
   },
   "counts": {
-    "ukelections": 146,
+    "ukelections": 145,
     "ukdemographics": 318,
     "aidoge": 234,
     "asylumstats": 361,
@@ -3907,7 +3907,7 @@
       "parentGss": "E10000030",
       "reorganisation": null,
       "sisters": {
-        "ukelections": "https://ukelections.co.uk/seats/surrey/",
+        "ukelections": null,
         "ukdemographics": "https://ukdemographics.co.uk/places/surrey-heath/",
         "aidoge": "https://aidoge.co.uk/councils/surrey_heath/",
         "asylumstats": "https://asylumstats.co.uk/places/surrey-heath/",

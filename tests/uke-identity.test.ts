@@ -71,14 +71,10 @@ describe("UK Elections links, by GSS code", () => {
     expect(ukeLink("E07000214")).toBeNull();
     expect(ukeMatch("E07000214", evidence.pages.surrey).ok).toBe(false);
     expect(evidence.pages["surrey-heath"]).toBeUndefined();
-    expect(loadSisterPages().identity.ukelections.held).toEqual([
-      {
-        gss: "E07000214",
-        slug: "surrey-heath",
-        url: "https://ukelections.co.uk/seats/surrey/",
-        reason: "UK Elections matched this page by name only (fuzzy) and no ward code confirms it",
-      },
-    ]);
+    // UK Places dropped the fuzzy /seats/surrey/ match on 15 December 2026 (ukplaces PRs 57 and 58),
+    // so the registry no longer claims a UK Elections page and nothing needs holding.
+    expect(surreyHeath.sisters.ukelections).toBeNull();
+    expect(loadSisterPages().identity.ukelections.held).toEqual([]);
   });
 
   it("keeps Kingston upon Hull and Lincoln, whose name matches every ward code confirms", () => {
