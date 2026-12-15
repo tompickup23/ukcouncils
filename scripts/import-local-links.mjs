@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { fetchPinnedJson, verifyPinnedHash } from './lib/pinned-json.mjs';
-export const LINKS_COMMIT = '861f7100ddfdb38c9cc94fc40cf8050e8f760663';
+export const LINKS_COMMIT = '90e75b99b785b746e5d0b38e1dc3fe7a0e50cd52';
 export const LINKS_HASH = '2f5fe752864582404eb68d017c01912165aa109df891284753ab2b64b3fd4152';
 export async function importLocalLinks(inputFile) {
   const file = 'src/data/local-links.json';

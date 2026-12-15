@@ -52,7 +52,7 @@
   "via": {
     "publisher": "UK Places",
     "file": "src/data/local-links.json",
-    "commit": "861f7100ddfdb38c9cc94fc40cf8050e8f760663",
+    "commit": "90e75b99b785b746e5d0b38e1dc3fe7a0e50cd52",
     "sha256": "2f5fe752864582404eb68d017c01912165aa109df891284753ab2b64b3fd4152"
   },
   "councils": {
