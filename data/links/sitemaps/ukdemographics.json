@@ -4,12 +4,12 @@
   "files": [
     {
       "url": "https://ukdemographics.co.uk/sitemap.xml",
-      "accessed": "2026-12-02T22:24:33.304Z",
-      "sha256": "72fcf523dd492759871756eb1994117be41645d0e3e8bfb63a222c83fc7ba232",
-      "bytes": 211656
+      "accessed": "2026-12-15T09:41:14.178Z",
+      "sha256": "92853dc969b94c05bd72d5f545d8ed791076f4eef7c0f4661f932bce7c89f792",
+      "bytes": 222995
     }
   ],
-  "locations": 1661,
+  "locations": 1736,
   "kept": "Council routes only: the locations this registry can link.",
   "urls": [
     "https://ukdemographics.co.uk/places/adur/",
@@ -168,6 +168,7 @@
     "https://ukdemographics.co.uk/places/ceredigion/",
     "https://ukdemographics.co.uk/places/ceredigion/population-change/",
     "https://ukdemographics.co.uk/places/ceredigion/population-pyramid/",
+    "https://ukdemographics.co.uk/places/ceremonial-counties/",
     "https://ukdemographics.co.uk/places/charnwood/",
     "https://ukdemographics.co.uk/places/charnwood/population-change/",
     "https://ukdemographics.co.uk/places/charnwood/population-pyramid/",
@@ -201,6 +202,7 @@
     "https://ukdemographics.co.uk/places/colchester/",
     "https://ukdemographics.co.uk/places/colchester/population-change/",
     "https://ukdemographics.co.uk/places/colchester/population-pyramid/",
+    "https://ukdemographics.co.uk/places/combined-authorities/",
     "https://ukdemographics.co.uk/places/conwy/",
     "https://ukdemographics.co.uk/places/conwy/population-change/",
     "https://ukdemographics.co.uk/places/conwy/population-pyramid/",
@@ -340,6 +342,7 @@
     "https://ukdemographics.co.uk/places/gravesham/",
     "https://ukdemographics.co.uk/places/gravesham/population-change/",
     "https://ukdemographics.co.uk/places/gravesham/population-pyramid/",
+    "https://ukdemographics.co.uk/places/great-britain/population-pyramid/",
     "https://ukdemographics.co.uk/places/great-yarmouth/",
     "https://ukdemographics.co.uk/places/great-yarmouth/population-change/",
     "https://ukdemographics.co.uk/places/great-yarmouth/population-pyramid/",
@@ -586,6 +589,7 @@
     "https://ukdemographics.co.uk/places/north-yorkshire/",
     "https://ukdemographics.co.uk/places/north-yorkshire/population-change/",
     "https://ukdemographics.co.uk/places/north-yorkshire/population-pyramid/",
+    "https://ukdemographics.co.uk/places/northern-ireland/population-pyramid/",
     "https://ukdemographics.co.uk/places/northumberland/",
     "https://ukdemographics.co.uk/places/northumberland/population-change/",
     "https://ukdemographics.co.uk/places/northumberland/population-pyramid/",
@@ -688,6 +692,7 @@
     "https://ukdemographics.co.uk/places/sandwell/",
     "https://ukdemographics.co.uk/places/sandwell/population-change/",
     "https://ukdemographics.co.uk/places/sandwell/population-pyramid/",
+    "https://ukdemographics.co.uk/places/scotland/population-pyramid/",
     "https://ukdemographics.co.uk/places/sefton/",
     "https://ukdemographics.co.uk/places/sefton/population-change/",
     "https://ukdemographics.co.uk/places/sefton/population-pyramid/",
@@ -856,6 +861,7 @@
     "https://ukdemographics.co.uk/places/tunbridge-wells/",
     "https://ukdemographics.co.uk/places/tunbridge-wells/population-change/",
     "https://ukdemographics.co.uk/places/tunbridge-wells/population-pyramid/",
+    "https://ukdemographics.co.uk/places/united-kingdom/population-pyramid/",
     "https://ukdemographics.co.uk/places/uttlesford/",
     "https://ukdemographics.co.uk/places/uttlesford/population-change/",
     "https://ukdemographics.co.uk/places/uttlesford/population-pyramid/",

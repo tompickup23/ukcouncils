@@ -1,8 +1,8 @@
 {
-  "read": "2026-12-03",
+  "read": "2026-12-15",
   "source": {
     "repository": "tompickup23/ukelections",
-    "commit": "bce932c0e89db7f5a67a478be0e7ce5015da4bc6",
+    "commit": "62c9b998dac2d7d9ee5cb047792c52be26380238",
     "files": [
       {
         "path": "data/identity/council-slug-to-lad24.json",
@@ -14,7 +14,7 @@
       },
       {
         "path": "data/identity/wards-2027.json",
-        "sha256": "d1fd913b0fc3dd7b7fd75c5dbf51d57fdeef9ec0594a9a245359af105f905e0b"
+        "sha256": "ad682677b8c66ffa20e7b020d00c383f19f3d7892aee8be3c10ac597ff1222ea"
       },
       {
         "path": "data/geography/wd26-bgc.geojson",

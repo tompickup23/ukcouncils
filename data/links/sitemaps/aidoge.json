@@ -4,27 +4,27 @@
   "files": [
     {
       "url": "https://aidoge.co.uk/sitemap.xml",
-      "accessed": "2026-12-02T22:24:33.372Z",
-      "sha256": "11c9ac593cc5ef7613c37261d581c2ec8452d5c101f57f3cdff2efc497c52f4b",
-      "bytes": 446
+      "accessed": "2026-12-15T09:41:14.252Z",
+      "sha256": "cc5c2afd3dea3733501d39c2410ab95ba7b1e08d8bdb2f1266ee7a44dc31fac7",
+      "bytes": 407
     },
     {
       "url": "https://aidoge.co.uk/sitemap-bodies.xml",
-      "accessed": "2026-12-02T22:24:33.507Z",
-      "sha256": "9e0287d3b12da7748b2e59a7fbaceee7aee21f39c943b4e92366f445a8771acd",
+      "accessed": "2026-12-15T09:41:14.350Z",
+      "sha256": "33bfe924651d973eaca7a6c151559370802b58f1ba25242ba4bd845e0220b0aa",
       "bytes": 59424
     },
     {
       "url": "https://aidoge.co.uk/sitemap-hubs.xml",
-      "accessed": "2026-12-02T22:24:33.563Z",
-      "sha256": "172a32266e852b49b664dddb2bc8f7eb68d345fe517076f39dafd0ac7332d4a0",
+      "accessed": "2026-12-15T09:41:14.422Z",
+      "sha256": "6b8c9640e2f5dea1eecd78be60e07e0c39633419c49f5c50c2a7de4a37a615fc",
       "bytes": 1329
     },
     {
       "url": "https://aidoge.co.uk/sitemap-suppliers.xml",
-      "accessed": "2026-12-02T22:24:33.649Z",
-      "sha256": "bec9517c0bba1766437161e13f87609f9e933d40030768258a737a7dbdafce7b",
-      "bytes": 930470
+      "accessed": "2026-12-15T09:41:14.477Z",
+      "sha256": "e4f1231e4d0a74b5c8e604329995238f06fe65c06677171074a1be41edff0d35",
+      "bytes": 614219
     }
   ],
   "locations": 8712,
