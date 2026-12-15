@@ -418,8 +418,10 @@ async function build(config) {
 
   const outPath = join(OUT, `england-${config.year}.json`);
   const count = Object.keys(authorities).length;
+  let existing = null;
   if (existsSync(outPath)) {
-    const previous = Object.keys(JSON.parse(readFileSync(outPath, "utf-8")).authorities).length;
+    existing = JSON.parse(readFileSync(outPath, "utf-8"));
+    const previous = Object.keys(existing.authorities).length;
     if (count < previous) {
       throw new Error(`${config.year}: refusing to write ${count} authorities over ${previous}`);
     }
@@ -451,6 +453,15 @@ async function build(config) {
     counties,
     authorities,
   };
+  // `generated` is the date this content was first written. When everything
+  // else is unchanged, keep the earlier date so the file stays byte identical:
+  // data/audit/manifest.json pins this file by SHA-256, and a new run date alone
+  // failed the weekly refresh on 23 and 30 November and 7 December 2026.
+  if (existing && typeof existing.generated === "string") {
+    const { generated: _new, ...fresh } = data;
+    const { generated: _old, ...held } = existing;
+    if (JSON.stringify(fresh) === JSON.stringify(held)) data.generated = existing.generated;
+  }
   mkdirSync(OUT, { recursive: true });
   writeFileSync(outPath, `${JSON.stringify(data, null, 2)}\n`);
   const withOwn = Object.values(authorities).filter((a) => a.own).length;

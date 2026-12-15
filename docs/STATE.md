@@ -1,15 +1,19 @@
-# State | UK Councils | 3 December 2026
+# State | UK Councils | 15 December 2026
 
-- **Main:** `09f3e37`, current fetched head. This session does not verify publication or authorise a deploy.
-- **Merged since 18 November:** PRs 72 (state), 73 (North Yorkshire audit row), 79 (UK Demographics links), 81 (UK Elections identity checks), and 80 (kit 0.6.5, merged 3 December after T1).
-- **Open:** PR 74 (contact address, draft), Dependabot PRs 75 to 78, PR 82 (Codex session prompts, draft), and this C1 links rerun and state draft.
-- **C1:** imports the same UK Places export as UK Council Tax, dated 2 December and checked 3 December. Failed destinations are absent. Registry `data/registry/councils.json` stays byte identical to its audit pin.
-- **Dossier, clean build 3 December:** 296 profiles; C6 269 built, 27 absent, 263 pay and 217 bin links. Elections 174, payments 234, holidays 287, party tables 294, control 129, audit 80 and original notices eight. Full item and part counts: `docs/DOSSIER-GATE.md`.
-- **Session record:** `docs/CODEX-SESSIONS-2026-12-03.md` is copied unchanged from the main checkout. It records Tom's decision on 3 December: T1 to T6 all as recommended.
-- **T1 to T3:** T1 completed with PR 80; T2 authorises the C2 election schedule work; T3 lets the 15 December dossier defaults take effect on 16 December.
-- **T4 to T6:** the summary and coverage page wait for C2; U3 folds into the kit family footer after the estate gates; U1 skin adoption is a Claude design session with Tom after T1.
-- **Next:** C2, as T2 is recorded as agreed; its UK Councils step waits for C1 to merge. If Tom withdraws T2, take C3 instead. No C2 work is started here.
-- **Still held:** registry reorganisation, unsupported composition inputs, PSAA per body audit data and UK Food Hygiene referrals. No new data or referral permissions arise from C1.
-- **Merge order:** Tom merges UK Places first, then UK Council Tax after its merge-commit repin, then UK Councils. Review remains separate from merge and deployment.
-- **Dates:** dossier due mid January 2027; composition refresh before 20 March and after 6 May; reversal in May to June requires Search Console evidence.
-- **Plan and checks:** UK Council Tax `docs/PLAN-CURRENT.md`, `docs/REVIEW.md`, and this PR's Progress and Handoff comments. One Astro build at a time; browser suites remain hosted.
+- **Live:** main `8bbaa60` (15 December: refresh PR 85, AI DOGE summaries with Ipswich 2026/27; Dependabot 75 to 78, jsdom 31.2.0). Before them PR 84 (`98cad94`, refresh date stamp) and PR 80 (`09f3e37`, kit 0.6.5). Deploys are Tom's yes.
+- **This PR (83, C1):** official service links from the GOV.UK Local Links Manager export of 2 December, checked by UK Places on 3 December, pinned to UK Places merge commit `90e75b9` (PR 59, merged 15 December); file SHA-256 unchanged from the reviewed branch head. 269 councils with links: 263 pay and 217 bin links. Registry `data/registry/councils.json` stays byte identical to its audit pin. `docs/CODEX-SESSIONS-2026-12-03.md` records Tom's T1 to T6 decisions of 3 December, all as recommended.
+- **Upstream, merged 15 December:** UK Places 57, 58, 59; UK Elections 240 (verified election schedules for C2: 237 of 296 billing profiles verified, up from 220).
+- **Open:** PR 86 (U1, kit skin adoption, draft); PR 82 (Codex prompts, draft); PR 74 (contact address, waits on a test message received at the mailbox).
+- **Next:** the elections repin from UK Elections' merge commit (C2's UK Councils step), then the registry refresh from UK Places (session 4a), then C3. The order is in UK Council Tax `docs/PROMPTS-2026-12-15-SEQUENCE.md`.
+- **T4 to T6:** the summary line and coverage page wait for C2; U3 folds into the kit family footer; U1 is PR 86.
+- **On main with PR 79 (brief E of the streamlining plan, 3 December 2026):** UK Elections links are now checked by GSS code as well as by sitemap. Surrey Heath (E07000214) linked the Surrey County Council page `/seats/surrey/` through a fuzzy name row in UK Elections' slug to LAD24 map; UK Elections has no Surrey Heath page, so the district now has no UK Elections link. Rule in `scripts/lib/uke-identity.mjs`, evidence in `data/links/identity/ukelections.json`, test `tests/uke-identity.test.ts`. Rendered UK Elections links: 144 before, 143 after. `npm run data:registry:snapshots -- --offline` rebuilds `sister-pages.json` from the saved sitemaps with no web request.
+- **How links are checked now:** `npm run data:registry:snapshots` saves the sitemaps of UK Elections, UK Demographics and AI DOGE under `data/links/sitemaps/` (each file's URL, access time and sha256) and writes `data/registry/sister-pages.json`. A sister link renders only when it is in that file. Snapshots taken 2 December 2026.
+- **Why a second file:** `data/registry/councils.json` is pinned by sha256 in `data/audit/manifest.json` (line 45), so it stays byte for byte unchanged.
+- **UK Food Hygiene stays unlinked:** the registry holds 361 links but the hold is recorded in `README.md` line 73, `docs/IMPROVEMENT-PLAN-2026-09-27.md` line 168, `docs/B1-QUICK-WINS-BRIEF.md` lines 16 and 61, and enforced by `src/lib/registry.ts` (the skip in `sisterLinks`), `tests/registry.test.ts` and `scripts/check-dist.mjs` line 83. Lifting it is Tom's decision.
+- **Asylum Stats and UK Public Contracts:** linked nowhere; tests fail on either host in the built pages.
+- **Estate kit:** 0.6.5 vendored (PR 80, 3 December).
+- **Local build trap:** `astro build` fails with "Tsconfig not found astro/tsconfigs/strict" when the checkout sits under a hidden folder such as `.claude/worktrees/`. Build from a copy outside it; CI is unaffected.
+- **Still held:** registry reorganisation and other composition inputs; PSAA per body audit data; X1 funding bars, sparklines and history strips.
+- **Binding dates:** dossier on all 296 profiles by mid January 2027; the May to June 2027 reversal also requires Search Console evidence.
+- **Measure:** in the UK Demographics Search Console property: Links, External links, Top linked pages, rows containing `/population-pyramid/` or `/population-change/` with ukcouncils.co.uk as a linking site; and Performance, Search results, Page filter "URLs containing" `/population-pyramid/`, then `/population-change/`, 28 days after deploy against the 28 days before. Outbound clicks from this site do not appear in its own Search Console.
+- **Plan:** UK Council Tax `docs/PLAN-CURRENT.md` and `docs/DECISIONS-2026-11-16.md`. Review rules: `docs/REVIEW.md`.
