@@ -57,6 +57,8 @@ function layout(card: OgCard) {
     {
       width: "1200px",
       height: "630px",
+      // Satori adds padding to the height unless told not to, and the last row then falls off the card.
+      boxSizing: "border-box",
       flexDirection: "column",
       justifyContent: "space-between",
       padding: "56px 64px 44px",
@@ -123,6 +125,7 @@ function layout(card: OgCard) {
 
 export async function renderOgCard(card: OgCard): Promise<Uint8Array<ArrayBuffer>> {
   if (card.figure && !card.caveat) throw new Error(`card "${card.heading}" carries a figure with no caveat`);
+  if (!/\d{1,2} [A-Z][a-z]+ \d{4}/.test(card.source)) throw new Error(`card "${card.heading}" names no source with a date`);
   const svg = await satori(layout(card) as never, { width: 1200, height: 630, fonts: fonts() });
   const png = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } }).render().asPng();
   // Astro rejects a Buffer in a Response body; copy into a fresh array.
