@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { acceptedCodes } from './lib/uke-identity.mjs';
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 export function validateFeed(manifest, bytes) {
  if(manifest.schemaVersion !== 1 || sha256(bytes) !== manifest.sha256 || bytes.length !== manifest.bytes) throw Error('Calendar snapshot integrity failed');
@@ -27,7 +28,9 @@ export function readFeed(directory) {
 }
 export function selectCalendar(feed, place) {
  // A district uses its explicit education parent, never a name or proximity join.
- const row=feed.authorities[place.parentGss || place.gss];
+ // The snapshot holds Barnsley and Sheffield under the codes they had before 1 April 2025,
+ // so a council's own former code is tried after its current one.
+ const row=acceptedCodes(place.parentGss || place.gss).map(code=>feed.authorities[code]).find(Boolean);
  if(!row || row.scope !== 'authority') return null;
  const year=row.years[feed.currentYear];
  if(!year) return null;
