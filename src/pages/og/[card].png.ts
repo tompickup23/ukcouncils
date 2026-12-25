@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { HUB_CARDS, buildOg, renderOgCard, type HubCard, type OgCard } from "../../lib/og";
 import { CURRENT_YEAR, loadYear, percent, wholePounds, yearLabel } from "../../lib/council-tax";
+import { efs } from "../../lib/efs";
 import { longDate, tableName } from "../../lib/sources";
 
 export const prerender = true;
@@ -20,9 +21,11 @@ function cards(): Record<HubCard, OgCard> {
         caveat: "Includes the adult social care and average parish precepts.",
       }
     : {};
+  // The newest of the year pages the support figures were read from.
+  const efsUpdated = Object.values(efs.pages).map((page) => page.updated).sort().at(-1);
   return {
-    "exceptional-financial-support": { eyebrow: "", heading: "Exceptional Financial Support", source: "" },
-    home: { eyebrow: "Council tax, term dates, elections", heading: "Your council, from the official record", source: "Every figure from an official table, with its date" },
+    "exceptional-financial-support": { eyebrow: "", heading: "Exceptional Financial Support", source: `MHCLG guidance pages, latest update ${longDate(efsUpdated)}` },
+    home: { eyebrow: "Council tax, term dates, elections", heading: "Your council, from the official record", source: `Council tax figures: MHCLG, ${longDate(data.source.published)}` },
     councils: { eyebrow: "Councils", heading: "Every council in England", source: `MHCLG council tax tables, ${longDate(data.source.published)}` },
     "council-tax": { eyebrow: `Council tax ${year}`, heading: "Council tax in England", ...englandFigure, source },
     rises: { eyebrow: `Council tax ${year}`, heading: "How much has council tax gone up?", ...englandFigure, source },
