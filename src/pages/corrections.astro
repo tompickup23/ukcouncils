@@ -2,8 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { longDate } from "../lib/sources";
-/** The day the correction goes live, as "2026-12-28". Set it at the merge; no date prints while it is null. */
-const GLOUCESTERSHIRE_CORRECTED: string | null = null;
+/** The day the correction went live. */
+const GLOUCESTERSHIRE_CORRECTED = "2026-12-25";
 const GLOUCESTERSHIRE_PAGES = [
   ["cheltenham", "Cheltenham"], ["cotswold", "Cotswold"], ["forest-of-dean", "Forest of Dean"],
   ["gloucester", "Gloucester"], ["stroud", "Stroud"], ["tewkesbury", "Tewkesbury"],
@@ -18,7 +18,7 @@ const GLOUCESTERSHIRE_PAGES = [
     <p><strong>What they said:</strong> the Christmas holiday was 19 December 2026 to 28 December 2026.</p>
     <p><strong>Correction:</strong> it is 19 December 2026 to 3 January 2027. The county council's Term 3 opens on Monday 4 January 2027. The council's dates had not changed; the error was in the reading of them that we used.</p>
     <p><strong>Source:</strong> <a href="https://www.gloucestershire.gov.uk/education-and-learning/term-dates/">Gloucestershire County Council, term dates</a>, for the school year from September 2026, read on 25 December 2026.</p>
-    {GLOUCESTERSHIRE_CORRECTED && <p><strong>Corrected on:</strong> {longDate(GLOUCESTERSHIRE_CORRECTED)}.</p>}
+    <p><strong>Corrected on:</strong> {longDate(GLOUCESTERSHIRE_CORRECTED)}.</p>
     <h2>What we record</h2>
     <p>When a published figure or statement needs correcting, the entry records the affected page, what it previously said, the correction, its official source and the date of the correction. Routine design changes and the addition of a new financial year are not factual corrections.</p>
     <p>Source revisions are distinguished from errors in our reading or calculation. A source publication date is not presented as the date this site last changed.</p>
