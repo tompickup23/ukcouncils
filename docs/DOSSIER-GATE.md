@@ -10,7 +10,7 @@ Every required part of D1, D3 and C1 to C9 on every billing profile must have ex
 
 1. **Built from a pinned source (`built`).** The expected content is present in the built HTML, with its existing source lines. The build report records the committed input paths and SHA-256 hashes. Existing source integrity, figure, citation and held-data checks still apply. A marker without content, a missing source pin or an unexplained missing section fails.
 2. **Absent with a stated reason (`absent`).** The content is absent and exactly one visible explanation appears in the profile's coverage section. Reason kinds are `no-source`, `not-published` or `held`. No source means no usable source in this site's pinned holdings; it does not assert that the council has published nothing. `not-published` requires specific publisher evidence and is not used for any current gap. Held means an unresolved source, identity, reuse or scope decision. A blank, hidden, duplicated or missing explanation fails.
-3. **Out of the January scope by Tom's decision (`out-of-scope`).** The content remains absent, the same visible explanation remains, and the report records the authority and effective date of the scope decision. The only encoded decisions are the three defaults Tom authorised in this task, in effect since 16 December 2026. A different decision requires a reviewed change to the state rules and, where applicable, pinned data. No live research is read by the build.
+3. **Out of the January scope by Tom's decision (`out-of-scope`).** The content remains absent, the same visible explanation remains, and the report records the authority and effective date of the scope decision. The task of 15 November 2026 authorised five defaults. Three are still encoded (audit, additional body types and contracts), in effect since 16 December 2026. A different decision requires a reviewed change to the state rules and, where applicable, pinned data. No live research is read by the build.
 
 An item with several parts is `absent` if any part is absent, otherwise `out-of-scope` if any part is excluded, otherwise `built`. This conservative roll-up does not hide built parts: their individual states and counts are reported separately. For example, C3 is built on only three profiles because most profiles have no row on the MHCLG audit lists, no EFS entry or no inspected notice, although their budgets are built. Completion means every part is accounted for in one of the three states, not that every possible figure exists.
 
@@ -18,9 +18,11 @@ The build must fail if any expected profile or item is missing, any part has con
 
 ## Item boundaries and measured counts
 
-Measured on 25 December 2026 at commit `32c3fa7`, which is main `7fbe621` plus the `/llms.txt` text file and changes no page. The run was a clean local `npm run build` on Node 22.23.4, with 329 HTML pages, 296 billing profiles and 0 failures. Every number below is read from that build's `.ops/dossier-coverage.json`. The scheduled refresh of 21 December 2026 on main `7fbe621` ([run 50807404553](https://github.com/tompickup23/ukcouncils/actions/runs/50807404553)) printed the same item counts.
+Measured on 25 December 2026 at commit `32c3fa7` (PR 89), which is main `7fbe621` plus the `/llms.txt` text file and changes no page: 329 HTML pages, 296 billing profiles and 0 failures, on Node 22.23.4. The hosted checks then built main and `a60f1b4`, the PR head at the time, from fresh checkouts and printed the same counts ([run 51709366730](https://github.com/tompickup23/ukcouncils/actions/runs/51709366730)). The scheduled refresh of 21 December 2026 on main `7fbe621` ([run 50807404553](https://github.com/tompickup23/ukcouncils/actions/runs/50807404553)) printed the same item counts.
 
-Four items have moved since the measurement of 3 December 2026 against main `09f3e37`. C2 rises from 70 built to 80, because the election schedules repinned on 15 December (PR 87) print on 199 profiles, up from 174. C3 stays at three built, and two profiles, Barnet and Thurrock, move from absent to out of scope because the audit line is their only missing part. C7 and C9 move from absent to out of scope on all 296. Among the parts, the 216 audit absences are now out of scope. C6 is unchanged at 269: 263 pay links and 217 bin links, from the GOV.UK export of 2 December checked by UK Places on 3 December. Every other item and part count is unchanged. The tables record states checked against the built content and visible explanations.
+Every built, absent and out of scope count below is read from the local build's report, `.ops/dossier-coverage.json`. These figures are not in that report: the causes of the 97 absent election schedules, counted from the UK Elections register at commit `62c9b99`; the split of the nine missing school calendars, from the pinned snapshot; the pay and bin links, from `data/links/local-links.json`; the inspected notices, from the section 114 register; and the county budget sections, counted by `npm run test:dist`.
+
+Four items have moved since the measurement of 3 December 2026, which was taken on the service links branch (PR 83) cut from main `09f3e37`. C2 rises from 70 built to 80, because the election schedules repinned on 15 December (PR 87) print on 199 profiles, up from 174. C3 stays at three built, and two profiles, Barnet and Thurrock, move from absent to out of scope because the audit line is their only missing part. C7 and C9 move from absent to out of scope on all 296. Among the parts, the 216 audit absences are now out of scope. C6 is unchanged at 269 from that branch, and main itself went from 272 to 269 when PR 83 merged on 15 December: 263 pay links and 217 bin links, from the GOV.UK export of 2 December checked by UK Places on 3 December. Every other item and part count is unchanged. The tables record states checked against the built content and visible explanations.
 
 | Item | Required parts | Built | Absent with reason | Out of scope |
 |---|---|---:|---:|---:|
@@ -43,7 +45,7 @@ D1's eleven partial profiles are the nine without a budget return plus Barnsley 
 | Summary, actions, register and nearby and alike | 296 | 0 | 0 | Existing structural checks retained |
 | Population | 294 | 2 | 0 | No matching observation held |
 | Budget summary and budget section | 287 | 9 | 0 | No return or non-zero headline in the pinned release |
-| Election schedule | 199 | 97 | 0 | No printable schedule in the pinned register. 38 are verified there, but the quoted text does not state the year; 48 are unverified; 11 are recorded as abolished |
+| Election schedule | 199 | 97 | 0 | No printable schedule in the pinned register. 38 are verified there, but the quoted text does not state the year; 48 are unverified; 11 have no next election there (register status `abolished`, which their records date to 1 April 2027) |
 | Seats by party | 294 | 2 | 0 | City of London chamber review; Isles of Scilly has no row |
 | Control | 129 | 167 | 0 | Unsupported compiler labels held; no inference from totals |
 | EFS | 51 | 245 | 0 | Not in the pinned list; no negative inference |
@@ -51,12 +53,12 @@ D1's eleven partial profiles are the nine without a budget return plus Barnsley 
 | Audit status | 80 | 0 | 216 | No row on the MHCLG lists 215; pension fund row only, Merton 1. North Yorkshire is attached under its printed former name by decision H2. PSAA per body data is out of the January scope and stays held |
 | Section 114 original notices | 8 | 288 | 0 | Eleven inspected originals; non-exhaustive register, no negative inference |
 | Independent programme panels | 184 | 112 | 0 | No independently sourced panel held |
-| School holidays | 287 | 9 | 0 | No publishable calendar in the pinned snapshot |
+| School holidays | 287 | 9 | 0 | No publishable calendar in the pinned snapshot for seven. Barnsley and Sheffield are in it under their former codes, E08000016 and E08000019, which the lookup does not try |
 | Responsibilities | 294 | 2 | 0 | Special authorities have no reviewed generic mapping |
 | Official service links | 269 | 27 | 0 | No checked link held; 263 pay links and 217 bin links; GOV.UK export of 2 December 2026 |
 | Additional body types | 0 | 0 | 296 | Out of the January scope; no suitable registry is held |
 | Collection and Band D comparison | 296 | 0 | 0 | Observed collection is not a composite quality score |
-| Contracts | 0 | 0 | 296 | Out of the January scope; no pinned source or verified public destination is held |
+| Contracts | 0 | 0 | 296 | Out of the January scope; no pinned source is held. UK Public Contracts is live, with pages for 14 of the 296, and is not linked |
 
 The nine missing budget returns are Castle Point, Coventry, Cumberland, Dudley, Epping Forest, Greenwich, Guildford, South Gloucestershire and Warwick. Whole-county budget sections remain separately sourced on 160 profiles. A county budget is not apportioned to a district. C7 does not add county, combined authority, Scottish, Welsh or Northern Irish routes to the denominator. The existing 296 English profiles are already built under C1. C8 adds no new indicator, composite score or payments ranking.
 
@@ -64,7 +66,9 @@ The registry reorganisation field remains held everywhere under `CLAUDE.md`; it 
 
 ## Scope decisions and their defaults
 
-Three decisions had **15 December 2026** as their decide-by date. No different decision was encoded by then, so the default Tom authorised in this task took effect on 16 December 2026, Europe/London: the named part is **out of the January gate**, with its absence explanation retained on every affected page. That is not a claim that Tom has selected a source, and no data hold is lifted. The build uses the London calendar date and the tests cover both sides of the boundary. No public page text changed when the defaults took effect. Composition and the original notice register were decided on 16 November and have no automatic scope expiry; their unresolved profiles keep their specific reasons.
+Three of the five decisions still had **15 December 2026** as their decide-by date when it passed. Tom took C7 and C9 out of the January scope on 19 November 2026 (UK Council Tax `docs/DECISIONS-2026-11-19.md`) and confirmed on 3 December that all three defaults should apply (T3 in `docs/CODEX-SESSIONS-2026-12-03.md`). They took effect on 16 December 2026, Europe/London: the named part is **out of the January gate**, with its absence explanation retained on every affected page. That is not a claim that Tom has selected a source, and no data hold is lifted. The build uses the London calendar date and the tests cover both sides of the boundary. No public page text changed when the defaults took effect. Composition and the original notice register were decided on 16 November and have no automatic scope expiry; their unresolved profiles keep their specific reasons.
+
+For most parts the gate checks that the expected reason is visible, not that it fits its cause. Audit, seats and control are the exception: each printed reason is chosen by cause, and all are tested but the two for City of London and Isles of Scilly. On 25 December 2026 four printed reasons are known not to fit: the election line on 38 profiles, the school holidays line on Barnsley and Sheffield, and the two lines on all 296 that say a scope decision is awaited. New wording for the election and scope lines waits on Tom. The school holidays line needs no new words. It needs the held dates corrected first, then its lookup repaired (see "Held dates that differ from the council's own page").
 
 | Decision | Default in effect since 16 December 2026 | What would bring it back into scope |
 |---|---|---|
@@ -92,7 +96,22 @@ Retrieved or attempted **15 November 2026**, Europe/London. These are research l
 
 The council-linked [Five Islands Academy term dates page](https://fiveislands.scilly.sch.uk/term-dates/) links its [2026/27 academic calendar](https://fiveislands.scilly.sch.uk/wp-content/uploads/2026/04/Term-dates-2026_27.pdf). The PDF shows autumn 1 September to 18 December 2026, spring 4 January to 25 March 2027 and summer 12 April to 23 July 2027, with school closure days separately identified. Neither page nor PDF shows a publication or update date. Retrieved 15 November 2026. This is an academy source reached through the council, not a council-published authority calendar.
 
-Five council calendar publications are verified. Scilly provides a verified council referral and a separate academy calendar. Blackpool and City of London provide council referral or directory evidence, not an authority calendar. South Tyneside remains blocked. Those limits explain why this research cannot honestly supply nine council-published calendars. Tom decides whether and how any of these sources enters the calendar pipeline. All nine profile calendars remain absent in this PR.
+Five council calendar publications are verified. Scilly provides a verified council referral and a separate academy calendar. Blackpool and City of London provide council referral or directory evidence, not an authority calendar. South Tyneside remains blocked. Those limits explain why this research cannot honestly supply nine council-published calendars. Tom decides whether and how any of these sources enters the calendar pipeline. All nine profile calendars remain absent at the measurement of 25 December 2026. For Barnsley and Sheffield the cause is the lookup: the pinned snapshot has a calendar for each, taken from the same two pages as in the table above.
+
+### Held dates that differ from the council's own page
+
+A built calendar is not a checked one. These 2026/27 dates in the pinned snapshot differ from the council's page, read on 25 December 2026. Correct them at UK School Holiday Dates and pin the snapshot again before repairing the lookup, which would otherwise publish two more wrong calendars.
+
+| Calendar | Held | Council's own page | Profiles that use it |
+|---|---|---|---|
+| Gloucestershire | Christmas holiday ends 28 December 2026 | [Term 3 opens on 4 January 2027](https://www.gloucestershire.gov.uk/education-and-learning/term-dates/) | 6 |
+| Sheffield | Christmas holiday ends 28 December 2026 | Term starts on 4 January 2027 (page in the table above) | 0, see the lookup |
+| Barnsley | No February half term; Easter holiday from 30 March 2027 | Half term 15 to 19 February 2027; Easter holiday from 26 March 2027 (page in the table above) | 0, see the lookup |
+| Staffordshire | No February half term | [Half term 15 to 19 February 2027](https://www.staffordshire.gov.uk/schools-and-learning/school-term-dates) | 8 |
+| Solihull | No February or May half term | [Half terms 15 to 19 February and 31 May to 4 June 2027](https://www.solihull.gov.uk/schools-and-learning/school-term-dates) | 1 |
+| Salford | Easter holiday 26 March to 2 April 2027 | [Schools close on 2 April and open on 19 April 2027](https://www.salford.gov.uk/schools-and-learning/school-holidays/) | 1 |
+
+The Gloucestershire and Sheffield pages both list 28 December 2026 as a bank holiday. These six were found by looking for gaps between a holiday and the next term, and for missing half terms. At least four more differ by one bank holiday: the Easter holiday held for Tameside starts on 29 March, not 26 March 2027, and the May half term held for Cumberland, Harrow and Shropshire starts on 1 June, not 31 May 2027. The May half term held for Tameside, 31 May to 11 June 2027, is also the one its page gives for primary schools only; for secondary schools the page gives 31 May to 4 June. The rest have not all been compared with their sources.
 
 ## Original notice register
 
@@ -104,7 +123,7 @@ Tom's sessions maintain the register, on request. Refresh requires original insp
 
 The [dry run](dossier-sources-2026-11/dry-run-section-114.json) records 11 admissions on Barnet, Birmingham, Croydon, Northumberland, Nottingham, Slough, Thurrock and Woking. All nine original retrieval leads are resolved; none remains unadmitted. All 11 originals have hashes. Birmingham 5 September 2023, Birmingham 21 September 2023 and Slough 2 July 2021 were first read through the web reader after direct requests returned HTTP 403; on 18 November 2026 each downloaded as a PDF with a browser user agent and was hashed. No hash is null. The [search log](dossier-sources-2026-11/section-114-register-search.json) records each attempt and the successful council library or committee copy where located. No news report, government letter, Commons Library table, EFS entry or council announcement admits a notice.
 
-All other profiles have the same reason because the same fact holds for each: no entry in this site's inspected register. That wording does not assert that a council issued no notice. No profile is labelled as having a blocked original merely because another council's retrieval was blocked. The notice decision had no scope expiry and stays in the gate.
+All other profiles have the same reason because the same fact holds for each: no entry in this site's inspected register. That wording does not assert that a council issued no notice. No profile is labelled as having a blocked original merely because another council's retrieval was blocked. The state rules kept a default for the notice register until PR 68 merged on 18 November 2026. It has no scope expiry now and stays in the gate.
 
 ## Page text exceptions and verification
 
@@ -112,9 +131,9 @@ Decision H2 of 19 November 2026 attaches the North Yorkshire County Council row 
 
 In the 20 November audit PR, only the North Yorkshire profile and the sources catalogue changed. The catalogue coverage became 80 and its identity wording admitted a reviewed continuing council under a former name. That comparison permitted only `councils/north-yorkshire/index.html` and `sources/index.html`.
 
-For the C1 links rerun measured on 3 December, the numerical comparison permits `councils/*/index.html` and `sources/index.html`: service-link source dates and coverage counts change. Council tax, budgets, seats, control, collection and other existing observations remain unchanged.
+For the service links rerun (session C1, PR 83) measured on 3 December, the numerical comparison permits `councils/*/index.html` and `sources/index.html`: service-link source dates and coverage counts change. Council tax, budgets, seats, control, collection and other existing observations remain unchanged.
 
-The measurement of 25 December changes no page: its PR adds `/llms.txt`, one distribution check and documents, so the numerical comparison allows none.
+The measurement of 25 December changes no page: its PR adds `/llms.txt` with its test, one distribution check, one licence constant in each of `src/lib/spending.ts` and `src/lib/school-holidays.ts`, and documents, so the numerical comparison allows none.
 
 The [composition implementation record](COMPOSITION-SNAPSHOT-2026-11-16.md) remains the source of its decision and counts. The original notice checks compare actual dates, provisions, links, locators, citations and bibliography entries with the pinned records. They reject missing, additional, altered or hidden records, false absence explanations and any notice claim outside those checked rendering paths, including metadata.
 
@@ -123,7 +142,7 @@ The [composition implementation record](COMPOSITION-SNAPSHOT-2026-11-16.md) rema
 With Node 22.23.4 first on PATH and `UKELECTIONS_ROOT` set to the read-only checkout, run `node scripts/snapshot-composition.mjs --write`. Retrieve the actual linked identity pages again, preserve the printed control field and website licence, and repeat both control checks. A changed source column or join count stops the run. Review every difference between snapshots; a difference triggers review, never a reconstructed total. Update the loader's pinned date and manifest paths only after review. Commit the source before page work, then repeat the full build, unit, type, distribution, browser, actual CSP and number checks. The existing snapshot cannot be overwritten by the refresh command.
 
 
-The build runs `scripts/check-dossier.mjs` after citation processing and writes the full per-profile, per-part state, reason, decision and input-hash report to ignored `.ops/dossier-coverage.json`. `npm run test:dist` also calls the coverage validator through the existing dossier gate. To reproduce:
+The build runs `scripts/check-dossier.mjs` after citation processing and writes the full per-profile, per-part state, reason, decision and input-hash report to ignored `.ops/dossier-coverage.json`. `npm run test:dist` also calls the coverage validator through the existing dossier gate. On a fresh checkout run `node scripts/import-ra-budget.mjs` first, as the hosted jobs do: `data/raw/` is not in git and two budget tests read it. To reproduce:
 
 ```sh
 npm test
@@ -135,7 +154,7 @@ node scripts/diff-numbers.mjs .ops/baseline-dist dist
 
 The baseline is a full build at the base commit before these edits. Keep it outside `dist` before building the candidate. The appendix is a frozen measurement, not the build's input. The current report must be regenerated for the January decision. No network research or document appendix is used to decide what renders.
 
-Verification for this snapshot is recorded in its draft PR. The build and distribution checks compare each rendered composition cell and admitted control line against the pinned snapshot. Mutation tests cover forbidden fields, unpinned values, unreconciled totals, unsupported and empty control, council disagreement and control on held or missing profiles. The withdrawn-registry guards remain unchanged.
+Verification for the composition snapshot is recorded in PR 64. The build and distribution checks compare each rendered composition cell and admitted control line against the pinned snapshot. Mutation tests cover forbidden fields, unpinned values, unreconciled totals, unsupported and empty control, council disagreement and control on held or missing profiles. The withdrawn-registry guards remain unchanged.
 
 ## Every profile
 
