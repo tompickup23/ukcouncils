@@ -60,7 +60,9 @@ const AUDIT = JSON.parse(readFileSync(join(ROOT, "data/audit/values-2026-11-20.j
 /** The sections a council's data supports, read from the raw files, not through the reader. */
 function expectedSections(gss: string, parentGss: string | null): string[] {
   const bandD = CURRENT.authorities[gss]?.bands.D;
-  const calendar = FEED.authorities[parentGss || gss];
+  // The snapshot holds these two under the codes they had before 1 April 2025.
+  const former: Record<string, string> = { E08000038: "E08000016", E08000039: "E08000019" };
+  const calendar = FEED.authorities[parentGss || gss] ?? FEED.authorities[former[gss]];
   const present: Record<string, boolean> = {
     about: true,
     services: true,

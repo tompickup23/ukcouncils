@@ -20,7 +20,7 @@ The build must fail if any expected profile or item is missing, any part has con
 
 Measured on 25 December 2026 at commit `32c3fa7` (PR 89), which is main `7fbe621` plus the `/llms.txt` text file and changes no page: 329 HTML pages, 296 billing profiles and 0 failures, on Node 22.23.4. The hosted checks then built main and `a60f1b4`, the PR head at the time, from fresh checkouts and printed the same counts ([run 51709366730](https://github.com/tompickup23/ukcouncils/actions/runs/51709366730)). The scheduled refresh of 21 December 2026 on main `7fbe621` ([run 50807404553](https://github.com/tompickup23/ukcouncils/actions/runs/50807404553)) printed the same item counts.
 
-Every built, absent and out of scope count below is read from the local build's report, `.ops/dossier-coverage.json`. These figures are not in that report: the causes of the 97 absent election schedules, counted from the UK Elections register at commit `62c9b99`; the split of the nine missing school calendars, from the pinned snapshot; the pay and bin links, from `data/links/local-links.json`; the inspected notices, from the section 114 register; and the county budget sections, counted by `npm run test:dist`.
+The school calendar counts were measured again later that day, after the snapshot of 25 December 2026 was pinned and the lookup repaired: they rise from 287 to 289, and nothing else moves. Every built, absent and out of scope count below is read from the local build's report, `.ops/dossier-coverage.json`. These figures are not in that report: the causes of the 97 absent election schedules, counted from the UK Elections register at commit `62c9b99`; the pay and bin links, from `data/links/local-links.json`; the inspected notices, from the section 114 register; and the county budget sections, counted by `npm run test:dist`.
 
 Four items have moved since the measurement of 3 December 2026, which was taken on the service links branch (PR 83) cut from main `09f3e37`. C2 rises from 70 built to 80, because the election schedules repinned on 15 December (PR 87) print on 199 profiles, up from 174. C3 stays at three built, and two profiles, Barnet and Thurrock, move from absent to out of scope because the audit line is their only missing part. C7 and C9 move from absent to out of scope on all 296. Among the parts, the 216 audit absences are now out of scope. C6 is unchanged at 269 from that branch, and main itself went from 272 to 269 when PR 83 merged on 15 December: 263 pay links and 217 bin links, from the GOV.UK export of 2 December checked by UK Places on 3 December. Every other item and part count is unchanged. The tables record states checked against the built content and visible explanations.
 
@@ -32,13 +32,13 @@ Four items have moved since the measurement of 3 December 2026, which was taken 
 | C2 | Verified election schedule, seats by party and control as separate parts | 80 | 216 | 0 |
 | C3 | Budget and reserves, EFS, published payments, audit status and original statutory financial notices | 3 | 291 | 2 |
 | C4 | Independently sourced programme panel where held | 184 | 112 | 0 |
-| C5 | School calendar and reviewed council responsibilities | 287 | 9 | 0 |
+| C5 | School calendar and reviewed council responsibilities | 289 | 7 | 0 |
 | C6 | Checked official service links | 269 | 27 | 0 |
 | C7 | Extension to additional body types, assessed as a dependency for each existing profile | 0 | 0 | 296 |
 | C8 | Official collection observations and same-class Band D comparison | 296 | 0 | 0 |
 | C9 | Sourced contracts and verified public referral | 0 | 0 | 296 |
 
-D1's eleven partial profiles are the nine without a budget return plus Barnsley and Sheffield without matching population observations. C5's two responsibilities exceptions are City of London and Isles of Scilly, both already among the nine missing calendars.
+D1's eleven partial profiles are the nine without a budget return plus Barnsley and Sheffield without matching population observations. C5's two responsibilities exceptions are City of London and Isles of Scilly, both already among the seven missing calendars.
 
 | Part | Built | Absent with reason | Out of scope | Reason or boundary |
 |---|---:|---:|---:|---|
@@ -53,7 +53,7 @@ D1's eleven partial profiles are the nine without a budget return plus Barnsley 
 | Audit status | 80 | 0 | 216 | No row on the MHCLG lists 215; pension fund row only, Merton 1. North Yorkshire is attached under its printed former name by decision H2. PSAA per body data is out of the January scope and stays held |
 | Section 114 original notices | 8 | 288 | 0 | Eleven inspected originals; non-exhaustive register, no negative inference |
 | Independent programme panels | 184 | 112 | 0 | No independently sourced panel held |
-| School holidays | 287 | 9 | 0 | No publishable calendar in the pinned snapshot for seven. Barnsley and Sheffield are in it under their former codes, E08000016 and E08000019, which the lookup does not try |
+| School holidays | 289 | 7 | 0 | No publishable calendar in the pinned snapshot. Barnsley and Sheffield are in it under their former codes, E08000016 and E08000019, which the lookup now tries |
 | Responsibilities | 294 | 2 | 0 | Special authorities have no reviewed generic mapping |
 | Official service links | 269 | 27 | 0 | No checked link held; 263 pay links and 217 bin links; GOV.UK export of 2 December 2026 |
 | Additional body types | 0 | 0 | 296 | Out of the January scope; no suitable registry is held |
@@ -68,7 +68,7 @@ The registry reorganisation field remains held everywhere under `CLAUDE.md`; it 
 
 Three of the five decisions still had **15 December 2026** as their decide-by date when it passed. Tom took C7 and C9 out of the January scope on 19 November 2026 (UK Council Tax `docs/DECISIONS-2026-11-19.md`) and confirmed on 3 December that all three defaults should apply (T3 in `docs/CODEX-SESSIONS-2026-12-03.md`). They took effect on 16 December 2026, Europe/London: the named part is **out of the January gate**, with its absence explanation retained on every affected page. That is not a claim that Tom has selected a source, and no data hold is lifted. The build uses the London calendar date and the tests cover both sides of the boundary. No public page text changed when the defaults took effect. Composition and the original notice register were decided on 16 November and have no automatic scope expiry; their unresolved profiles keep their specific reasons.
 
-For most parts the gate checks that the expected reason is visible, not that it fits its cause. Audit, seats and control are the exception: each printed reason is chosen by cause, and all are tested but the two for City of London and Isles of Scilly. On 25 December 2026 four printed reasons are known not to fit: the election line on 38 profiles, the school holidays line on Barnsley and Sheffield, and the two lines on all 296 that say a scope decision is awaited. New wording for the election and scope lines waits on Tom. The school holidays line needs no new words. It needs the held dates corrected first, then its lookup repaired (see "Held dates that differ from the council's own page").
+For most parts the gate checks that the expected reason is visible, not that it fits its cause. Audit, seats and control are the exception: each printed reason is chosen by cause, and all are tested but the two for City of London and Isles of Scilly. On 25 December 2026 three printed reasons are known not to fit: the election line on 38 profiles, and the two lines on all 296 that say a scope decision is awaited. New wording for them waits on Tom. The school holidays line no longer prints on Barnsley and Sheffield, whose calendars are now found.
 
 | Decision | Default in effect since 16 December 2026 | What would bring it back into scope |
 |---|---|---|
@@ -96,22 +96,26 @@ Retrieved or attempted **15 November 2026**, Europe/London. These are research l
 
 The council-linked [Five Islands Academy term dates page](https://fiveislands.scilly.sch.uk/term-dates/) links its [2026/27 academic calendar](https://fiveislands.scilly.sch.uk/wp-content/uploads/2026/04/Term-dates-2026_27.pdf). The PDF shows autumn 1 September to 18 December 2026, spring 4 January to 25 March 2027 and summer 12 April to 23 July 2027, with school closure days separately identified. Neither page nor PDF shows a publication or update date. Retrieved 15 November 2026. This is an academy source reached through the council, not a council-published authority calendar.
 
-Five council calendar publications are verified. Scilly provides a verified council referral and a separate academy calendar. Blackpool and City of London provide council referral or directory evidence, not an authority calendar. South Tyneside remains blocked. Those limits explain why this research cannot honestly supply nine council-published calendars. Tom decides whether and how any of these sources enters the calendar pipeline. All nine profile calendars remain absent at the measurement of 25 December 2026. For Barnsley and Sheffield the cause is the lookup: the pinned snapshot has a calendar for each, taken from the same two pages as in the table above.
+Five council calendar publications are verified. Scilly provides a verified council referral and a separate academy calendar. Blackpool and City of London provide council referral or directory evidence, not an authority calendar. South Tyneside remains blocked. Those limits explain why this research cannot honestly supply nine council-published calendars. Tom decides whether and how any of these sources enters the calendar pipeline. Seven of the nine profile calendars remain absent. Barnsley and Sheffield are built from the snapshot of 25 December 2026, which has a calendar for each, taken from the same two pages as in the table above.
 
-### Held dates that differ from the council's own page
+### Held dates corrected on 25 December 2026
 
-A built calendar is not a checked one. These 2026/27 dates in the pinned snapshot differ from the council's page, read on 25 December 2026. Correct them at UK School Holiday Dates and pin the snapshot again before repairing the lookup, which would otherwise publish two more wrong calendars.
+A built calendar is not a checked one. These 2026/27 dates in the snapshot of 27 September 2026 differed from the council's page. Each page was read on 25 December 2026, the dates were corrected at UK School Holiday Dates, and the snapshot was pinned again. `scripts/test-school-holidays.mjs` holds the corrected dates, and `tests/school-holidays.test.ts` runs it in the hosted checks, which nothing did before.
 
-| Calendar | Held | Council's own page | Profiles that use it |
-|---|---|---|---|
-| Gloucestershire | Christmas holiday ends 28 December 2026 | [Term 3 opens on 4 January 2027](https://www.gloucestershire.gov.uk/education-and-learning/term-dates/) | 6 |
-| Sheffield | Christmas holiday ends 28 December 2026 | Term starts on 4 January 2027 (page in the table above) | 0, see the lookup |
-| Barnsley | No February half term; Easter holiday from 30 March 2027 | Half term 15 to 19 February 2027; Easter holiday from 26 March 2027 (page in the table above) | 0, see the lookup |
+| Calendar | Was | Now, from the council's own page | Profiles that use it |
+|---|---|---|---:|
+| Gloucestershire | Christmas holiday ends 28 December 2026 | [Ends 3 January 2027; Term 3 opens on 4 January](https://www.gloucestershire.gov.uk/education-and-learning/term-dates/) | 6 |
+| Sheffield | Christmas holiday ends 28 December 2026 | [Ends 1 January 2027; term starts on 4 January](https://www.sheffield.gov.uk/schools-childcare/school-information-term-dates) | 1 |
+| Barnsley | No February half term; Easter holiday from 30 March 2027 | [Half term 15 to 19 February; Easter holiday 26 March to 9 April 2027](https://www.barnsley.gov.uk/services/schools-and-education/school-terms-and-holidays/) | 1 |
 | Staffordshire | No February half term | [Half term 15 to 19 February 2027](https://www.staffordshire.gov.uk/schools-and-learning/school-term-dates) | 8 |
 | Solihull | No February or May half term | [Half terms 15 to 19 February and 31 May to 4 June 2027](https://www.solihull.gov.uk/schools-and-learning/school-term-dates) | 1 |
-| Salford | Easter holiday 26 March to 2 April 2027 | [Schools close on 2 April and open on 19 April 2027](https://www.salford.gov.uk/schools-and-learning/school-holidays/) | 1 |
+| Salford | Easter holiday 26 March to 2 April 2027 | [Easter holiday 3 to 18 April; schools close on 2 April and open on 19 April 2027](https://www.salford.gov.uk/schools-and-learning/school-holidays/) | 1 |
+| Tameside | Easter holiday from 29 March 2027 | [Easter holiday 26 March to 9 April 2027](https://www.tameside.gov.uk/education/governors/pupil-days-holidays-and-term-times-for-primary-s) | 1 |
+| Cumberland | May half term from 1 June 2027 | [31 May to 4 June 2027](https://www.cumberland.gov.uk/schools-and-education/school-term-and-holiday-dates) | 1 |
+| Harrow | May half term from 1 June 2027 | [31 May to 4 June 2027](https://www.harrow.gov.uk/schools-learning/school-term-dates) | 1 |
+| Shropshire | May half term from 1 June 2027 | [31 May to 4 June 2027](https://next.shropshire.gov.uk/schools-and-education/term-time-and-holiday-dates/) | 1 |
 
-The Gloucestershire and Sheffield pages both list 28 December 2026 as a bank holiday. These six were found by looking for gaps between a holiday and the next term, and for missing half terms. At least four more differ by one bank holiday: the Easter holiday held for Tameside starts on 29 March, not 26 March 2027, and the May half term held for Cumberland, Harrow and Shropshire starts on 1 June, not 31 May 2027. The May half term held for Tameside, 31 May to 11 June 2027, is also the one its page gives for primary schools only; for secondary schools the page gives 31 May to 4 June. The rest have not all been compared with their sources.
+Tameside's May half term, 31 May to 11 June 2027, is for primary schools. Its page gives secondary schools 31 May to 4 June. UK School Holiday Dates says so beside the calendar; this site links there and does not yet print the note. UK School Holiday Dates now refuses to publish a calendar with a school day that no term, holiday, staff day or bank holiday accounts for. Fourteen councils' pages refused the script that day and were not compared: Lancashire, Hampshire, Norfolk, Middlesbrough, Stockton-on-Tees, North Lincolnshire, West Berkshire, Southampton, Isle of Wight, Wiltshire, Manchester, Sunderland, Gateshead and Barnet.
 
 ## Original notice register
 
@@ -170,7 +174,7 @@ Verification for the composition snapshot is recorded in PR 64. The build and di
 | babergh | B | B | B | A | A | B | B | B | O | B | O |
 | barking-and-dagenham | B | B | B | A | A | A | B | B | O | B | O |
 | barnet | B | B | B | A | O | A | B | B | O | B | O |
-| barnsley | A | B | B | B | A | A | A | B | O | B | O |
+| barnsley | A | B | B | B | A | A | B | B | O | B | O |
 | basildon | B | B | B | A | A | B | B | A | O | B | O |
 | basingstoke-and-deane | B | B | B | A | A | B | B | B | O | B | O |
 | bassetlaw | B | B | B | B | A | B | B | B | O | B | O |
@@ -370,7 +374,7 @@ Verification for the composition snapshot is recorded in PR 64. The build and di
 | sandwell | B | B | B | B | A | A | B | B | O | B | O |
 | sefton | B | B | B | B | A | A | B | B | O | B | O |
 | sevenoaks | B | B | B | A | A | B | B | B | O | B | O |
-| sheffield | A | B | B | A | A | A | A | B | O | B | O |
+| sheffield | A | B | B | A | A | A | B | B | O | B | O |
 | shepway | B | B | B | A | A | B | B | B | O | B | O |
 | shropshire | B | B | B | B | A | A | B | B | O | B | O |
 | slough | B | B | B | A | A | A | B | B | O | B | O |

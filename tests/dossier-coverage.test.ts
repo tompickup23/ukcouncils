@@ -61,7 +61,7 @@ describe('dossier completion states', () => {
   });
   it('keeps an absent input distinct from an absent official publication', () => {
     const missing = report.profiles.filter(row => row.parts.find(part => part.key === 'holidays')!.state === 'absent');
-    expect(missing.map(row => row.slug).sort()).toEqual(['barnsley', 'blackpool', 'city-of-london', 'enfield', 'halton', 'isles-of-scilly', 'newham', 'sheffield', 'south-tyneside']);
+    expect(missing.map(row => row.slug).sort()).toEqual(['blackpool', 'city-of-london', 'enfield', 'halton', 'isles-of-scilly', 'newham', 'south-tyneside']);
     expect(missing.every(row => row.parts.find(part => part.key === 'holidays')!.absenceKind === 'no-source')).toBe(true);
   });
   it('runs the coverage gate during the build and the dist check', () => {
