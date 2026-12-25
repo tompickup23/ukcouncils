@@ -43,6 +43,9 @@ export interface SpendingFile {
   bodies: Record<string, SpendingBody>;
 }
 
+/** The licence AI DOGE gives everything it derives from council files: https://aidoge.co.uk/policies/, read 25 December 2026. */
+export const SPENDING_LICENCE = "Open Government Licence v3.0";
+
 let cached: SpendingFile | null = null;
 
 export function spendingPath(root = process.cwd()): string {

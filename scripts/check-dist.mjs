@@ -241,6 +241,30 @@ else {
   for (const url of urls) if (!routes.includes(url)) failures.push(`index row without profile: ${url}`);
 }
 
+// llms.txt is plain text built from site data. The loop above reads it for dashes and the fixed
+// held phrases. Its wording rule reads HTML only, so that rule runs again here.
+const llmsFile = join(DIST, "llms.txt");
+if (!existsSync(llmsFile)) failures.push("llms.txt missing");
+else {
+  const text = readFileSync(llmsFile, "utf8");
+  if (!text.startsWith(`# ${SITE_NAME}\n`)) failures.push("llms.txt does not start with the site name heading");
+  if (heldWording(text)) failures.push("held wording in llms.txt");
+  const sourcesAt = text.indexOf("\n## Sources and licences\n");
+  if (sourcesAt < 0) failures.push("llms.txt has no sources and licences section");
+  // Every http or https address, in a link or in a sentence. Only the sources section may hold one on another host.
+  for (const match of text.matchAll(/https?:\/\/[^\s)]+/g)) {
+    const url = match[0].replace(/[.,;]+$/, "");
+    if (!url.startsWith(`${SITE_URL}/`)) {
+      if (sourcesAt < 0 || match.index < sourcesAt) failures.push(`llms.txt names another host outside its sources: ${url}`);
+      continue;
+    }
+    const path = new URL(url).pathname;
+    if (!existsSync(join(DIST, path, "index.html")) && !(!path.endsWith("/") && existsSync(join(DIST, path)))) {
+      failures.push(`llms.txt links a page that was not built: ${url}`);
+    }
+  }
+}
+
 // When the build rendered cards (BUILD_OG=1), every og:image must resolve to
 // a card in the tree. An iteration build renders none and skips this.
 if (existsSync(join(DIST, "og"))) {

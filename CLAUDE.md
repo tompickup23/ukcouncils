@@ -94,8 +94,8 @@ is lost when the worktree is removed: put it in the pull request. On 13 November
 2026 a UK Council Tax session's uncommitted work survived an archive only as a
 Codex snapshot under `refs/codex/snapshots`; look there, and in Codex's archived
 session logs, before concluding that a session's work was never done. The
-current plan for both sites is in tompickup23/ukcounciltax,
-`docs/PLAN-2026-11-13-ASSESSMENT-AND-NEXT.md`.
+current plan for both sites is `docs/PLAN-CURRENT.md` in
+tompickup23/ukcounciltax, one page that is replaced, not appended to.
 
 ## Session state
 
