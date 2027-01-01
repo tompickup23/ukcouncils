@@ -65,7 +65,7 @@ jobs:
           NODE
 
       - name: Restore pinned RA workbooks
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             data/raw/RA_2026-27_data_Part_1.ods
@@ -158,7 +158,7 @@ jobs:
 
       - name: Restore the last submitted IndexNow manifest
         if: steps.publish.outcome == 'success'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .indexnow/previous.json
           key: indexnow-manifest-${{ github.run_id }}-${{ github.run_attempt }}
@@ -182,7 +182,7 @@ jobs:
 
       - name: Save the IndexNow manifest
         if: steps.indexnow.outcome == 'success'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .indexnow/previous.json
           key: indexnow-manifest-${{ github.run_id }}-${{ github.run_attempt }}
