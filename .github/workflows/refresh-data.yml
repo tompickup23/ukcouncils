@@ -86,7 +86,7 @@ jobs:
           NODE
 
       - name: Restore pinned RA workbooks
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             data/raw/RA_2026-27_data_Part_1.ods
