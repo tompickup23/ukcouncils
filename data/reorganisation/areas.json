@@ -2301,18 +2301,34 @@
       "proposalSource": "S15:oxfordshire",
       "invitationSource": "S3:oxfordshire",
       "mindedTo": {
-        "date": "2026-10-29",
-        "quote": "the three unitary option submitted by Oxford City Council with modifications to the proposed boundaries to create Greater Oxford Council, Northern Oxfordshire Council and Ridgeway Council",
+        "date": "2026-11-23",
+        "quote": "the three-unitary option submitted by Oxford City Council, with modifications to the proposed boundaries to create Greater Oxford Council, Northern Oxfordshire Council and Ridgeway Council, on the basis of the intended 49-parish Greater Oxford geography",
         "newCouncils": [
           "Greater Oxford Council",
           "Northern Oxfordshire Council",
           "Ridgeway Council"
         ],
-        "statusPage": 11,
-        "statutoryPage": 12,
+        "statusPage": 14,
+        "statutoryPage": 15,
         "source": "S8",
         "paragraph": "Minded to decision",
-        "page": 1
+        "page": 1,
+        "pages": [
+          1,
+          2
+        ],
+        "also": [
+          {
+            "source": "S24",
+            "paragraph": "About this call for representations"
+          }
+        ],
+        "replaces": {
+          "date": "2026-10-29",
+          "source": "S8",
+          "paragraph": "Replacement minded-to decision",
+          "page": 2
+        }
       },
       "window": {
         "opens": "2026-11-23",
@@ -2331,10 +2347,14 @@
       "order": null,
       "quotes": [
         {
-          "text": "the three unitary option submitted by Oxford City Council with modifications to the proposed boundaries to create Greater Oxford Council, Northern Oxfordshire Council and Ridgeway Council",
+          "text": "the three-unitary option submitted by Oxford City Council, with modifications to the proposed boundaries to create Greater Oxford Council, Northern Oxfordshire Council and Ridgeway Council, on the basis of the intended 49-parish Greater Oxford geography",
           "source": "S8",
           "paragraph": "Minded to decision",
-          "page": 1
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ]
         },
         {
           "text": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
@@ -2348,7 +2368,7 @@
         "basis": "timetable",
         "source": "S8",
         "paragraph": "Timetable",
-        "page": 1
+        "page": 2
       },
       "timeline": [
         {

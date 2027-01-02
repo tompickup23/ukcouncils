@@ -44,9 +44,10 @@ describe('the reviewed reorganisation sources', () => {
     walk(data);
     for (const area of data.areas) for(const quote of area.quotes) {
       const source=sources[quote.source];
-      const page='page' in quote ? source.pageTexts?.[String(quote.page)] : source.text;
-      expect(page).toBeTruthy();
-      expect(readFileSync(resolve('docs/reorganisation-sources/text',page!),'utf8')).toContain(quote.text);
+      const numbers='pages' in quote ? quote.pages as number[] : 'page' in quote ? [quote.page] : [];
+      const files=numbers.length ? numbers.map(n=>source.pageTexts?.[String(n)]) : [source.text];
+      for (const file of files) expect(file).toBeTruthy();
+      expect(files.map(f=>readFileSync(resolve('docs/reorganisation-sources/text',f!),'utf8').trim()).join(' ')).toContain(quote.text);
       expect(quote.text).not.toMatch(/[\u2013\u2014]|£|%|population|saving|cost|funding/i);
     }
   });

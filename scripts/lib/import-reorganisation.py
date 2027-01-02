@@ -36,7 +36,7 @@ for line in (RAW / 'SHA256SUMS').read_text().splitlines():
     path = RAW / name
     require(path.is_file() and digest(path) == expected, f'Hash mismatch: {name}')
     manifest[path.resolve()] = expected
-require(len(manifest) == 174, 'Expected the 174 reviewed source files')
+require(len(manifest) == 177, 'Expected the 177 reviewed source files')
 
 def read(path):
     require(path.resolve() in manifest, f'Unregistered source: {path}')
@@ -95,12 +95,17 @@ pdf_source('S5', 'Local_government_reorganisation_-_review_letter_to_6_areas.pdf
 minded = [
  ('east-sussex-and-brighton-and-hove', 'S6', 'Local_government_reorganisation_-_minded_to_decision_letter_to_East_Sussex_and_Brighton_and_Hove_council_leaders.pdf', 9, 10, ['East Sussex Council', 'Brighton and Hove Council']),
  ('gloucestershire', 'S7', 'Local_government_reorganisation_-_minded_to_decision_letters_to_Gloucestershire_council_leaders.pdf', 6, 6, ['Gloucestershire']),
- ('oxfordshire', 'S8', 'Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire.pdf', 11, 12, ['Greater Oxford Council', 'Northern Oxfordshire Council', 'Ridgeway Council']),
+ ('oxfordshire', 'S8', 'Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire_council_leaders.pdf', 14, 15, ['Greater Oxford Council', 'Northern Oxfordshire Council', 'Ridgeway Council']),
  ('warwickshire', 'S9', 'Local_government_reorganisation_-_minded_to_decision_letters_to_Warwickshire_council_leaders.pdf', 6, 7, ['North Warwickshire', 'South Warwickshire']),
  ('worcestershire', 'S10', 'Local_government_reorganisation_-_minded_to_decision_letter_to_Worcestershire_council_leaders.pdf', 6, 7, ['North Worcestershire', 'South Worcestershire']),
 ]
 for _, sid, filename, _, _, _ in minded:
-    pdf_source(sid, filename, 'local-government-reorganisation-minded-to-decision-letters-to-council-leaders', '2026-10-29')
+    # MHCLG replaced the Oxfordshire letter and its decision on 23 November 2026; the other four are unchanged.
+    replaced = sid == 'S8'
+    pdf_source(sid, filename, 'local-government-reorganisation-minded-to-decision-letters-to-council-leaders',
+               '2026-11-23' if replaced else '2026-10-29', NEW if replaced else RAW / 'mhclg')
+api_source('S24', NEW/'calls-for-evidence/att-oxfordshire.json', '2026-11-23')
+require('It has now been replaced by a fresh minded-to decision based on the intended 49-parish Greater Oxford geography.' in texts['S24.txt'], 'S24 replacement mismatch')
 december = [
  ('essex-southend-on-sea-and-thurrock', 'S20', 'Local_government_reorganisation_-_minded_to_decision_letter_Essex__Southend-on-Sea_and_Thurrock.pdf', 9, 10, ['West Essex', 'North east Essex', 'Mid Essex', 'South west Essex', 'South east Essex']),
  ('hampshire-isle-of-wight-portsmouth-and-southampton', 'S21', 'Local_government_reorganisation_-_minded_to_decision_letter_-_Hampshire_Isle_of_Wight_Portsmouth_Southampton.pdf', 13, 13, ['North Hampshire', 'Mid Hampshire', 'South east Hampshire', 'South west Hampshire']),
@@ -231,11 +236,18 @@ for slug, proposal_count in zip(slugs, expected):
         area['lancashireRule'] = {'checked':FIRST_RETRIEVED, 'documentsOnly':True, 'statusCheckSources':['S17','S18']}
     if match:
         _, sid, _, status_page, statutory_page, names = match
-        quote = re.search(r'minded to implement (.*?)\.(?:\s|$)', page(sid,1))
+        # The Oxfordshire sentence runs from page 1 to page 2.
+        opening = page(sid,1) + ' ' + page(sid,2) if sid=='S8' else page(sid,1)
+        quote = re.search(r'minded to implement (.*?)\.(?:\s|$)', opening)
         require(quote is not None, f'Missing minded to source line: {slug}')
         area['mindedTo'] = dict(date=sources[sid]['date'], quote=quote[1], newCouncils=names, statusPage=status_page, statutoryPage=statutory_page, **citation(sid,'Minded to decision',1))
         require('This letter does not constitute a final decision' in page(sid,status_page), f'Final decision line mismatch: {slug}')
         require('This letter does not itself establish any new council' in page(sid,statutory_page), f'Statutory line mismatch: {slug}')
+        if sid=='S8':
+            require('This decision replaces the earlier minded-to decision.' in page(sid,2), 'Oxfordshire replacement mismatch')
+            require('West Berkshire Council' in page(sid,2), 'Ridgeway council table mismatch')
+            area['mindedTo'].update(pages=[1,2],also=[citation('S24','About this call for representations')],
+                replaces=dict(date='2026-10-29',**citation(sid,'Replacement minded-to decision',2)))
         if sid=='S21':
             change = re.search(r'To achieve this, the Secretary of State would implement (.*?)\. ', page(sid,1))
             require(change is not None, 'Missing Hampshire modification line')
@@ -248,11 +260,11 @@ for slug, proposal_count in zip(slugs, expected):
         require(window_quote in page(window_source,window_page), f'Window quote mismatch: {slug}')
         area['window'] = dict(opens=opens,closes=closes,quote=window_quote,also=[citation('S1','Programme announcements')],
                               **citation(window_source,'Representation period',window_page))
-        area['vesting'] = dict(month='2029-04',basis='timetable',**citation(sid,'Timetable',1))
+        area['vesting'] = dict(month='2029-04',basis='timetable',**citation(sid,'Timetable',2 if sid=='S8' else 1))
         if match in december:
             require('vesting day on 1 April 2029' in page('S5',2), 'S5 timetable mismatch')
             area['vesting']['also'] = [citation('S5','Timetable',2)]
-        area['quotes'] = [dict(text=quote[1],**citation(sid,'Minded to decision',1)), dict(text=window_quote,**citation(window_source,'Representation period',window_page))]
+        area['quotes'] = [dict(text=quote[1],**citation(sid,'Minded to decision',1),**({'pages':[1,2]} if sid=='S8' else {})), dict(text=window_quote,**citation(window_source,'Representation period',window_page))]
         if sid=='S21': area['quotes'].append(dict(text=change[1],**citation(sid,'Minded to decision',1)))
     elif slug=='surrey':
         for n in range(1,5):page('S12',n)
@@ -299,10 +311,10 @@ for a in areas:
     for q in a['quotes']:
         require(not re.search(r'[\u2013\u2014]|\x20-\x20',q['text']), f'Dash in quote: {a["id"]}')
         require(not re.search(r'£|%|population|saving|cost|funding',q['text'],re.I), f'Forbidden quote: {a["id"]}')
-for sid,n in [('S4',2),('S5',2),('S8',3)]:page(sid,n)
+for sid,n in [('S4',2),('S5',2)]:page(sid,n)
 OUT.mkdir(parents=True,exist_ok=True)
 TEXT.mkdir(parents=True,exist_ok=True)
 for name,text in texts.items():(TEXT/name).write_text(text+'\n')
 (OUT/'sources.json').write_text(json.dumps(sources,indent=2,ensure_ascii=False)+'\n')
 (OUT/'areas.json').write_text(json.dumps(dict(checked=CHECKED,ordersChecked=ORDERS_CHECKED,programmeSource='S1',areas=areas),indent=2,ensure_ascii=False)+'\n')
-print('Verified 174 hashes; 21 areas; 204 invited councils plus West Berkshire; 184 council pages.')
+print('Verified 177 hashes; 21 areas; 204 invited councils plus West Berkshire; 184 council pages.')

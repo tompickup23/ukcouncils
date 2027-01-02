@@ -80,7 +80,7 @@ it('cites each page that says the letter is not a final decision', () => {
     const c = panelView(a.councils.find(m => m.role !== 'county')!.gss)!.status.find(s => s.key === 'statutory')!;
     return [c.source, c.pages ?? [c.page]];
   }));
-  expect(pages).toEqual({S6:[9,10],S7:[6],S8:[11,12],S9:[6,7],S10:[6,7],S20:[9,10],S21:[13]});
+  expect(pages).toEqual({S6:[9,10],S7:[6],S8:[14,15],S9:[6,7],S10:[6,7],S20:[9,10],S21:[13]});
 });
 
 it('exempts a spaced hyphen only in a cited title that links to its own document', () => {
@@ -94,4 +94,16 @@ it('exempts a spaced hyphen only in a cited title that links to its own document
   expect(check(`<p>${title}</p>`)).toBe(true);
   expect(check(`<a href="/other/">${title}</a>`)).toBe(true);
   expect(check(`<a href="${url}">${title}</a> our words\x20-\x20here`)).toBe(true);
+});
+
+it('dates the Oxfordshire decision by the letter that replaced the first one', () => {
+  for (const gss of ['E07000178','E06000037']) {
+    const view = panelView(gss)!;
+    expect(view.status[0]).toMatchObject({text:'On 23 November 2026 the government said it is minded to implement',pages:[1,2],also:[{source:'S24'}]});
+    expect(view.status[0].quote).toMatch(/^the three-unitary option .* on the basis of the intended 49-parish Greater Oxford geography$/);
+    expect(view.status[1]).toMatchObject({text:'This replaced the decision the government announced on 29 October 2026.',page:2});
+    expect(view.rail.find(s => s.step === 'minded-to')!.date).toBe('2026-11-23');
+  }
+  const others = reorganisationData.areas.filter(a => a.mindedTo?.replaces).map(a => a.id);
+  expect(others).toEqual(['oxfordshire']);
 });

@@ -19,7 +19,7 @@ export interface ReorganisationArea extends Citation {
   id: string; name: string; status: string; documentsOnly: boolean; collection: string;
   councils: AreaCouncil[]; submitted: string; proposalSource: string; invitationSource: string;
   proposals: (Citation & {by: string[]; councils: number; split: boolean; submitted: string})[];
-  mindedTo: (Citation & {date: string; quote: string; statusPage: number; statutoryPage: number; modification?: Citation & {quote: string}}) | null;
+  mindedTo: (Citation & {date: string; quote: string; statusPage: number; statutoryPage: number; modification?: Citation & {quote: string}; replaces?: Citation & {date: string}}) | null;
   window: (Citation & {opens: string; closes: string; quote: string}) | null;
   order: (Citation & {si: string; made: string; articles: Record<string, Citation & {quote: string}>}) | null;
   vesting: Citation & {date?: string; month?: string; basis: string};
@@ -72,6 +72,7 @@ export const templates = {
   order: 'Under the Surrey (Structural Changes) Order 2026 (SI 2026/264), on 1 April 2027 the district of {name} is abolished as a local government area and {orderName} is wound up and dissolved. {successor} becomes the council for the area.',
   minded: 'On {date} the government said it is minded to implement',
   modification: 'The letter says that, to achieve this, the Secretary of State would implement',
+  replaces: 'This replaced the decision the government announced on {date}.',
   // Dates only, with no tense, so the line is as true after the window closes as before.
   window: 'From {opens} to {closes}',
   statutory: 'The letter says this is not a final decision, and that it does not itself establish any new council or alter any boundary.',
@@ -110,7 +111,8 @@ export function panelView(gss: string, today = londonToday()) {
   if (!area.documentsOnly) {
     if (area.order) status.push({...claim('status',fillTemplate(templates.order,{name,orderName:council.orderName!,successor:council.successor!}), 'S12',council.orderPage), article:`${council.orderArticle}(5) and ${council.orderArticle}(2)`});
     else if (area.mindedTo) {
-      status.push({...claim('status',fillTemplate(templates.minded,{date:longDate(area.mindedTo.date)!}),area.mindedTo.source,1,area.mindedTo.quote),also:area.mindedTo.also});
+      status.push({...claim('status',fillTemplate(templates.minded,{date:longDate(area.mindedTo.date)!}),area.mindedTo.source,area.mindedTo.pages ? undefined : 1,area.mindedTo.quote),pages:area.mindedTo.pages,also:area.mindedTo.also});
+      if (area.mindedTo.replaces) status.push({...claim('replaces',fillTemplate(templates.replaces,{date:longDate(area.mindedTo.replaces.date)!}),area.mindedTo.replaces.source,area.mindedTo.replaces.page),also:area.mindedTo.also});
       if (area.mindedTo.modification) status.push(claim('modification',templates.modification,area.mindedTo.modification.source,area.mindedTo.modification.page,area.mindedTo.modification.quote));
       const {source,statusPage,statutoryPage} = area.mindedTo;
       status.push(statusPage === statutoryPage ? claim('statutory',templates.statutory,source,statutoryPage)
@@ -119,7 +121,7 @@ export function panelView(gss: string, today = londonToday()) {
     else if (area.status === 'withdrawn-2026-09') {
       status.push({...claim('status',fillTemplate(templates.september,{area:area.name}),'S1'),also:[{source:'S5',page:2}]});
     } else status.push(claim('status',fillTemplate(templates.undecided,{area:area.name}),'S5',2));
-    if (gss === 'E06000037') status.push({...claim('berkshire',templates.berkshire,'S8'),pages:[1,3],also:[{source:area.invitationSource}]});
+    if (gss === 'E06000037') status.push({...claim('berkshire',templates.berkshire,'S8'),pages:[1,2],also:[{source:area.invitationSource}]});
     status[0].lead = true;
     // Straight after the decision, and outside the drawer: the decision is about the rest of the area.
     if (gss === 'E06000046') status.splice(1,0,{...claim('island','',area.source,undefined,templates.island),also:[{source:'S21',page:1}],lead:true});

@@ -256,7 +256,7 @@ Every fetch used `curl` with a plain user agent; GOV.UK pages were fetched from 
 
 ## 11. Update of 2 January 2027
 
-Sections 1 to 10 record the position on 9 November 2026 and are kept as written. This section records what changed. New files are under `raw/mhclg/2027-01-02/` and `raw/parliament/`, fetched on 2 January 2027 and added to `SHA256SUMS` (now 174 files).
+Sections 1 to 10 record the position on 9 November 2026 and are kept as written. This section records what changed. New files are under `raw/mhclg/2027-01-02/` and `raw/parliament/`, fetched on 2 January 2027 and added to `SHA256SUMS` (now 177 files).
 
 **S1 now points at another page.** On 23 November 2026 MHCLG moved the programme timeline and "The current position" from the policy and programme updates page to [Local government reorganisation: list of programme announcements](https://www.gov.uk/guidance/local-government-reorganisation-list-of-programme-announcements), last updated 10 December 2026. The old page no longer holds either, so S1 is now the list.
 
@@ -271,9 +271,13 @@ Second sources: the written statement HCWS568 of 10 December 2026 (S22) for both
 
 **The November window.** The five areas of section 4 have dates. Each letter of 23 November 2026 (S23) says "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.": East Sussex page 2, Gloucestershire page 1, Oxfordshire page 2, Warwickshire page 1, Worcestershire page 1. S1 gives the same dates. MHCLG's seven call for evidence pages carry the same opening and closing dates in their own date fields (`calls-for-evidence/`).
 
-**Not a final decision.** All seven letters say "This letter does not constitute a final decision" and "This letter does not itself establish any new council". Pages: East Sussex 9 and 10, Gloucestershire 6, Oxfordshire 11 and 12, Warwickshire 6 and 7, Worcestershire 6 and 7, Essex 9 and 10, Hampshire 13. The importer checks both sentences on those pages.
+**Not a final decision.** All seven letters say "This letter does not constitute a final decision" and "This letter does not itself establish any new council". Pages: East Sussex 9 and 10, Gloucestershire 6, Oxfordshire 14 and 15, Warwickshire 6 and 7, Worcestershire 6 and 7, Essex 9 and 10, Hampshire 13. The importer checks both sentences on those pages.
 
 **Isle of Wight.** S21 page 1 says the new councils are set out "with the Isle of Wight remaining unchanged", which agrees with the area page (S2). The line is printed beside the decision, outside the drawer.
+
+**Oxfordshire: the decision of 29 October was replaced on 23 November 2026.** MHCLG put a new letter in the same publication, with the change note "Letter to Oxfordshire council leaders updated to correct an error in the number of parishes listed." The letter (18 pages, dated 23 November 2026) goes further than the note: "This decision replaces the earlier minded-to decision." (page 2), and "This letter replaces it with a fresh minded-to decision based on the intended 49-parish Greater Oxford geography." The first letter used a written schedule of 41 parishes. S8 is now the new letter; the letter of 29 October stays in `raw/mhclg/` as the record behind sections 4 to 7. Its address now redirects to the new file, so its pages 1, 3, 11 and 12 no longer match what a reader opens. Second source, S24: MHCLG's call for evidence page for Oxfordshire, "It has now been replaced by a fresh minded-to decision based on the intended 49-parish Greater Oxford geography." The minded to sentence runs from page 1 to page 2. The other sixteen letters were downloaded again on 2 January 2027 and match the saved files.
+
+**Check letters by hash, not by area page.** The area page for Oxfordshire did not show the replacement. Each release should download every cited letter again and compare hashes.
 
 **All 21 area pages** were fetched again and compared with the files of 9 November. Fourteen have the same text. Seven changed: the five November areas and the two December areas, each for the events above. Cambridgeshire, Norfolk, Suffolk and West Sussex are still under review, as are the nine areas withdrawn on 29 October 2026.
 

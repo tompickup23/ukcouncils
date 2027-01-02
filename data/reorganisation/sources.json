@@ -115,19 +115,19 @@
     "id": "S8",
     "publisher": "Ministry of Housing, Communities and Local Government",
     "title": "Local government reorganisation: minded to decision letter to Oxfordshire council leaders",
-    "date": "2026-10-29",
-    "url": "https://assets.publishing.service.gov.uk/media/6ae34ec783b993d8d93eb77a/Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire.pdf",
-    "file": "docs/reorganisation-sources/raw/mhclg/Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire.pdf",
-    "sha256": "712107f078d62f6c5251920b4afcf0187040c2c4c48e1a69021651ac77a637e9",
-    "retrieved": "2026-11-09",
+    "date": "2026-11-23",
+    "url": "https://assets.publishing.service.gov.uk/media/6b0444687851d12bf3b2469b/Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire_council_leaders.pdf",
+    "file": "docs/reorganisation-sources/raw/mhclg/2027-01-02/Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire_council_leaders.pdf",
+    "sha256": "2f7ffa52fb8213737871299fc84d3bfa66ae058da151d77bf0d76aba18ebb0be",
+    "retrieved": "2027-01-02",
     "parent": "Local government reorganisation: minded to decision letters to council leaders",
     "parentUrl": "https://www.gov.uk/government/publications/local-government-reorganisation-minded-to-decision-letters-to-council-leaders",
-    "pages": 14,
+    "pages": 18,
     "pageTexts": {
-      "1": "Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire.p1.txt",
-      "11": "Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire.p11.txt",
-      "12": "Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire.p12.txt",
-      "3": "Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire.p3.txt"
+      "1": "Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire_council_leaders.p1.txt",
+      "2": "Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire_council_leaders.p2.txt",
+      "14": "Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire_council_leaders.p14.txt",
+      "15": "Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire_council_leaders.p15.txt"
     }
   },
   "S9": {
@@ -165,6 +165,17 @@
       "6": "Local_government_reorganisation_-_minded_to_decision_letter_to_Worcestershire_council_leaders.p6.txt",
       "7": "Local_government_reorganisation_-_minded_to_decision_letter_to_Worcestershire_council_leaders.p7.txt"
     }
+  },
+  "S24": {
+    "id": "S24",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "title": "Local government reorganisation in Oxfordshire: further representations",
+    "date": "2026-11-23",
+    "url": "https://www.gov.uk/government/calls-for-evidence/local-government-reorganisation-in-oxfordshire-further-representations/local-government-reorganisation-in-oxfordshire-further-representations",
+    "file": "docs/reorganisation-sources/raw/mhclg/2027-01-02/calls-for-evidence/att-oxfordshire.json",
+    "sha256": "c8630e5c0529dbdb1a9e48626b6489b7c1aef57497c4b2527fb91d1051a183d8",
+    "retrieved": "2027-01-02",
+    "text": "S24.txt"
   },
   "S20": {
     "id": "S20",
