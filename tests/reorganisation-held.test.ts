@@ -183,7 +183,7 @@ it.skipIf(!existsSync(DIST))('accounts for every panel text node and verifies ev
       }
     }
     // A cited document keeps its publisher's own title; every other word follows the house style.
-    const ownWords=Object.values(reorganisationSources).filter(s=>s.title.includes(' - ')).reduce((html,s)=>html.replaceAll(`>${s.title}</a>`,'></a>'),panel);
+    const ownWords=Object.values(reorganisationSources).filter(s=>/\x20-\x20/.test(s.title)).reduce((html,s)=>html.replaceAll(`>${s.title}</a>`,'></a>'),panel);
     expect(ownWords).not.toMatch(/[\u2013\u2014]|&mdash;|&ndash;|&#821[12];|\x20-\x20/);
     if(view.area.documentsOnly) {
       expect(nodes.some(n=>['q','blockquote'].includes(n.name)||'data-proposals' in n.attributes)).toBe(false);

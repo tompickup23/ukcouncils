@@ -8,7 +8,7 @@ export function reorganisationChecks(root,dist) {
   const registry=JSON.parse(readFileSync(join(root,'data/registry/councils.json'),'utf8')).councils;
   const tax=JSON.parse(readFileSync(join(root,'data/council-tax/england-2026-27.json'),'utf8')).authorities;
   // A cited document keeps its publisher's own title, so titles are removed before the dash check.
-  const titles=Object.values(JSON.parse(readFileSync(join(root,'data/reorganisation/sources.json'),'utf8'))).map(s=>s.title).filter(t=>t.includes(' - '));
+  const titles=Object.values(JSON.parse(readFileSync(join(root,'data/reorganisation/sources.json'),'utf8'))).map(s=>s.title).filter(t=>/\x20-\x20/.test(t));
   const failures=[];const check=(ok,message)=>{if(!ok)failures.push(message);};
   const expected=new Map(data.areas.flatMap(a=>a.councils.filter(c=>c.role!=='county').map(c=>[c.gss,a])));
   const counts={areas:data.areas.length,panels:0,absent:0,counties:0,documentsOnly:0,maps:0,rails:0,steps:0,status:{}};
