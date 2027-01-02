@@ -1,7 +1,7 @@
 import {parse, walkSync, ELEMENT_NODE, TEXT_NODE} from 'ultrahtml';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {INPUT_PATHS} from './audit-crosswalk.mjs';
+import {FIRM_NAMES_PATH} from './audit-crosswalk.mjs';
 import {loadAuditStatus, auditAbsence, auditLine, auditAnswers, auditSource, auditFootnote, auditIdentity, AUDIT_HEADING, AUDIT_COVERAGE} from './audit-status.mjs';
 
 const decode = value => value.replace(/&quot;|&#34;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -34,7 +34,7 @@ let firms;
 /** Firm names from the research table's firm column, read only to keep them out of pages. */
 export function auditFirmNames(root = process.cwd()) {
   if (firms) return firms;
-  const research = JSON.parse(readFileSync(resolve(root, INPUT_PATHS[0]), 'utf8'));
+  const research = JSON.parse(readFileSync(resolve(root, FIRM_NAMES_PATH), 'utf8'));
   const printed = research.tables.slice(1).flatMap(table => table.rows.slice(1).map(row => row[2]))
     .filter(cell => !/^No appointed auditor/.test(cell));
   // Also the trading names without a legal suffix, so a shortened name is caught too.

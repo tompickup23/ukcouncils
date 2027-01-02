@@ -13,7 +13,7 @@ export function loadAuditStatus(root = process.cwd()) {
   return result;
 }
 
-/** Every committed file the audit lines depend on: the manifest, its pinned files and the research table. */
+/** Every committed file the audit lines depend on: the manifest, its pinned files and the table file. */
 export const AUDIT_STATUS_PATHS = [...AUDIT_PATHS, INPUT_PATHS[0]];
 
 export const AUDIT_HEADING = 'External audit';

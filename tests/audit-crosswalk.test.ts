@@ -3,7 +3,7 @@ import {readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync} from 'node:
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
-import {AUDIT_PATHS, INPUT_PATHS, ANSWER_KEYS, ASTERISK_FOOTNOTE, loadAuditCrosswalk, normaliseAuditName, rebuildAuditCrosswalk} from '../scripts/lib/audit-crosswalk.mjs';
+import {AUDIT_PATHS, FIRM_NAMES_PATH, INPUT_PATHS, ANSWER_KEYS, ASTERISK_FOOTNOTE, loadAuditCrosswalk, normaliseAuditName, rebuildAuditCrosswalk} from '../scripts/lib/audit-crosswalk.mjs';
 
 const data = loadAuditCrosswalk();
 type Json = Record<string, any>;
@@ -139,27 +139,60 @@ describe('pinned MHCLG answers through the crosswalk', () => {
     expect(data.valuesDryRun.byTable.map((table: Json) => table.profilesWithLines)).toEqual([51, 32, 19]);
     expect(data.valuesDryRun.profilesByTableCount.map((row: Json) => row.profiles)).toEqual([60, 18, 2]);
     for (const profile of values.profiles) for (const entry of profile.entries) {
-      const table = research.tables[1 + values.tables.findIndex((item: Json) => item.backstop === entry.backstop)];
+      const table = research.tables[values.tables.findIndex((item: Json) => item.backstop === entry.backstop)];
       const printed = table.rows[entry.row];
       expect(printed[0]).toBe(entry.label);
-      expect(ANSWER_KEYS.map(key => entry.answers[key])).toEqual([printed[1], printed[3], printed[4], printed[5]]);
+      expect(ANSWER_KEYS.map(key => entry.answers[key])).toEqual(printed.slice(1));
     }
     expect(values.tables.map((table: Json) => table.questions.opinionDelivered)).toEqual([
       'All audit opinions delivered by 13 December 2024?', 'Audit opinion delivered by 28 February 2025?', 'Audit opinion delivered by 27 February 2026?']);
   });
-  it('changes no existing profile values, table questions, footnote or other reviewed identity', () => {
-    const previous = JSON.parse(readFileSync('data/audit/values-2026-11-18.json', 'utf8'));
-    expect(values.profiles.filter((profile: Json) => profile.gss !== 'E06000065')).toEqual(previous.profiles);
-    expect(values.tables).toEqual(previous.tables);
-    expect(values.footnote).toEqual(previous.footnote);
-    const previousReview = JSON.parse(readFileSync('data/audit/review-2026-11-18.json', 'utf8'));
-    const others = (rows: Json[]) => rows.filter(row => row.label !== 'North Yorkshire County Council');
-    expect(others(data.review.rows)).toEqual(others(previousReview.rows));
+  it('changes only the 21 reviewed rows since the edition of 26 March 2026, and no identity', () => {
+    const previous = JSON.parse(readFileSync('data/audit/values-2026-11-20.json', 'utf8'));
+    const rows = (value: Json) => value.profiles.flatMap((profile: Json) => profile.entries.map((entry: Json) => ({gss: profile.gss, ...entry})));
+    const before = rows(previous), after = rows(values);
+    const identity = ({gss, backstop, row, label, asterisk}: Json) => ({gss, backstop, row, label, asterisk});
+    expect(after.map(identity)).toEqual(before.map(identity));
+    const changed = after.flatMap((entry: Json, index: number) => {
+      const old = before[index].answers;
+      const keys = ANSWER_KEYS.filter(key => entry.answers[key] !== old[key]);
+      return keys.length ? [[entry.label, entry.backstop, ...keys.map(key => `${old[key]} > ${entry.answers[key]}`)].join(' | ')] : [];
+    });
+    expect(changed.sort()).toEqual([
+      'Bromsgrove District Council | 2025-02-28 | n/a > 06/08/26 | no > yes',
+      'Cheltenham Borough Council | 2026-02-27 | n/a > 10/06/26 | no > yes',
+      'Cumberland Council | 2025-02-28 | n/a > 13/03/26 | no > yes',
+      'Cumberland Council | 2026-02-27 | n/a > 13/03/26 | no > yes',
+      'Gloucester City Council | 2024-12-13 | yes > no',
+      'Gloucester City Council | 2025-02-28 | n/a > 23/04/26 | no > yes',
+      'Gloucester City Council | 2026-02-27 | n/a > 05/08/26 | no > yes',
+      'Guildford Borough Council | 2024-12-13 | Yes > yes',
+      'Lancaster City Council | 2025-02-28 | n/a > 18/03/26 | no > yes',
+      'Lancaster City Council | 2026-02-27 | n/a > 08/05/26 | no > yes',
+      'North West Leicestershire District Council | 2025-02-28 | n/a > 12/03/26 | no > yes',
+      'North West Leicestershire District Council | 2026-02-27 | n/a > 12/03/26 | no > yes',
+      'Norwich City Council | 2026-02-27 | n/a > 23/03/26 | no > yes',
+      'Nottingham City Council | 2026-02-27 | n/a > 15/04/26 | no > yes',
+      'Redditch Borough Council | 2025-02-28 | n/a > 06/08/26 | no > yes',
+      'Runnymede Borough Council * | 2026-02-27 | n/a > 20/03/26 | no > yes',
+      'Sheffield City Council | 2026-02-27 | n/a > 27/03/26 | no > yes',
+      'Stoke-on-Trent City Council | 2026-02-27 | n/a > 26/03/26 | no > yes',
+      'Thanet District Council | 2024-12-13 | n/a > 27/07/26 | no > yes',
+      'Uttlesford District Council | 2024-12-13 | yes > no',
+      'Woking Borough Council * | 2026-02-27 | No > no',
+    ]);
+    expect(values.footnote.printed).toBe(previous.footnote.printed);
+    const undated = (tables: Json[]) => tables.map(table => ({...table, questions: {...table.questions, opinionPublished: null}}));
+    expect(undated(values.tables)).toEqual(undated(previous.tables));
+    for (const table of values.tables) expect(table.questions.opinionPublished.replace(/\s+/g, ' ')).toMatch(/published as of 4 November 2026\?$/);
+    const previousReview = JSON.parse(readFileSync('data/audit/review-2026-11-20.json', 'utf8'));
+    expect(data.review.rows).toEqual(previousReview.rows);
   });
   it('never carries the appointed audit firm column or a firm name', () => {
-    const firms = new Set(research.tables.slice(1).flatMap((table: Json) => table.rows.map((row: string[]) => row[2])));
+    const named = JSON.parse(readFileSync(FIRM_NAMES_PATH, 'utf8'));
+    const firms = new Set(named.tables.slice(1).flatMap((table: Json) => table.rows.map((row: string[]) => row[2])));
     expect(firms.has('Appointed audit firm')).toBe(true);
-    for (const path of [AUDIT_PATHS[4], AUDIT_PATHS[5]]) {
+    for (const path of [INPUT_PATHS[0], AUDIT_PATHS[4], AUDIT_PATHS[5]]) {
       const text = readFileSync(path, 'utf8');
       for (const firm of firms) if (firm !== 'Appointed audit firm') expect(text.includes(firm as string), `${path}: ${firm}`).toBe(false);
       expect(text).not.toMatch(/\bLLP\b|auditFirm|appointed auditor/i);
@@ -176,8 +209,8 @@ describe('pinned MHCLG answers through the crosswalk', () => {
     const northYorkshire = values.profiles.find((row: Json) => row.gss === 'E06000065')!;
     expect(northYorkshire.entries).toEqual([{
       backstop: '2024-12-13', row: 44, label: 'North Yorkshire County Council', asterisk: false,
-      answers: {draftAccounts: research.tables[1].rows[44][1], opinionDelivered: research.tables[1].rows[44][3],
-        dateDelivered: research.tables[1].rows[44][4], opinionPublished: research.tables[1].rows[44][5]},
+      answers: {draftAccounts: research.tables[0].rows[44][1], opinionDelivered: research.tables[0].rows[44][2],
+        dateDelivered: research.tables[0].rows[44][3], opinionPublished: research.tables[0].rows[44][4]},
     }]);
     const identity = data.crosswalk.profiles.find((row: Json) => row.gss === 'E06000065')!;
     expect(identity.labels[0].tier).toBe(2);

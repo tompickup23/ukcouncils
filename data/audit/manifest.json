@@ -3,17 +3,17 @@
     "publisher": "Ministry of Housing, Communities and Local Government",
     "title": "Addressing the local audit backlog in England: Non-compliance lists",
     "url": "https://www.gov.uk/government/publications/addressing-the-local-audit-backlog-in-england-non-compliance-lists/addressing-the-local-audit-backlog-in-england-non-compliance-lists--2",
-    "original_sha256": "49e66ae8896985dfa87202c925c3cb36da643ef181b2dd6e7822cdaeb74d9d78",
-    "published_or_updated": "2026-03-26",
-    "data_cut_off": "2026-03-09",
-    "retrieved": "2026-11-15",
+    "original_sha256": "befa529a8361d91bdd3ebf56835119b01ec6bb18df19784a7005d8a03591b8af",
+    "published_or_updated": "2026-11-30",
+    "data_cut_off": "2026-11-04",
+    "retrieved": "2027-01-02",
     "licence": "Open Government Licence v3.0",
     "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-    "edition_checked": "2026-11-18",
+    "edition_checked": "2027-01-02",
     "edition_url": "https://www.gov.uk/government/publications/addressing-the-local-audit-backlog-in-england-non-compliance-lists",
     "scope": "Lists of bodies that did not publish by the relevant backstop, not a census. A missing row is not evidence of anything. Pension fund entries are separate from main council accounts.",
     "discrepancy": "The first table has 67 body rows although publisher prose says 68 bodies. No row is added.",
-    "transformation": "Identity labels and table membership only. No personal names, audit firm names or per-body PSAA values. Labels retain the research spelling; in the Merton pension fund label the original dash is represented by two spaces, to, two spaces. No other label change.",
+    "transformation": "Identity labels, table membership and the four printed answers. No personal names, audit firm names or per-body PSAA values. Labels are as printed in this edition; in the Merton pension fund label the original dash is represented by two spaces, to, two spaces. No other label change.",
     "tables": [
       {
         "backstop": "2024-12-13",
@@ -34,8 +34,8 @@
   },
   "inputs": [
     {
-      "path": "docs/dossier-sources-2026-11/audit-mhclg-tables.json",
-      "sha256": "2201ea208b8cc1d9a7712959b628735e611f206ed4014a4435372641c8b2ba9b"
+      "path": "data/audit/mhclg-tables-2026-11-30.json",
+      "sha256": "4e52ba914598b81f9f2501898b91ff014763cdaa08c8a1d9e666c633cfb1847e"
     },
     {
       "path": "data/council-tax/england-2026-27.json",
@@ -48,24 +48,24 @@
   ],
   "files": [
     {
-      "path": "data/audit/review-2026-11-20.json",
-      "sha256": "8da30a13230e530eab31c7213561b1f0d0dd30d119284914ff7cd7579cb8e235"
+      "path": "data/audit/review-2027-01-02.json",
+      "sha256": "4123382794abbf96bd418b01a00e1260038d990b3adb10dbcf2a4726e35f25b5"
     },
     {
-      "path": "data/audit/crosswalk-2026-11-20.json",
-      "sha256": "c29f01c1b0f7e7518d84e7c813e52b6ef7e390eab06e4147a4444b01e33d035b"
+      "path": "data/audit/crosswalk-2027-01-02.json",
+      "sha256": "67b2f38a0c457f31db59297ae852b4b4c4d179506fea1a72c5e33efc1bb89e9a"
     },
     {
-      "path": "data/audit/dry-run-2026-11-20.json",
-      "sha256": "904b98c89b9d48ce1a0da8b02576aec7ade47085cd24eeb36295d78f157634a5"
+      "path": "data/audit/dry-run-2027-01-02.json",
+      "sha256": "2e9bee39a203b27f206e65c3f978a6e465c11219392bf26ec8449c5d743d5ff3"
     },
     {
-      "path": "data/audit/values-2026-11-20.json",
-      "sha256": "61acc33e72f5aaab01c51b1ff1cd02a76984e186cd9c0ede1ae3c8753a96cc4a"
+      "path": "data/audit/values-2027-01-02.json",
+      "sha256": "ef2bfd7b7442894a116ce78d1156e36994c60ae56f62e253985c12ae307b2919"
     },
     {
-      "path": "data/audit/values-dry-run-2026-11-20.json",
-      "sha256": "e069c0ceb4b1fee6e6ba707862fdf71a90461129edf3c4e36811c98c8adcd8f2"
+      "path": "data/audit/values-dry-run-2027-01-02.json",
+      "sha256": "804e503de0bb94a054952b0b0c48308c2c36be0955c35531fd178c2c4f361607"
     }
   ]
 }
