@@ -65,3 +65,19 @@ it('keeps the same words either side of the closing date and moves only the mark
     expect(closed.rail.find(s => s.step === 'window')!.state).toBe('done');
   }
 });
+
+it('prints the Isle of Wight line beside the decision and the whole Hampshire sentence', () => {
+  const lead = (gss: string) => panelView(gss)!.status.filter(c => c.lead).map(c => c.key);
+  expect(lead('E06000046')).toEqual(['status','island']);
+  expect(lead('E07000094')).toEqual(['status']);
+  expect(panelView('E06000046')!.status[1]).toMatchObject({quote:templates.island,also:[{source:'S21',page:1}]});
+  expect(panelView('E07000094')!.status[0].quote).toMatch(/^a 5-unitary model .* historic identity$/);
+});
+
+it('cites each page that says the letter is not a final decision', () => {
+  const pages = Object.fromEntries(reorganisationData.areas.filter(a => a.mindedTo).map(a => {
+    const c = panelView(a.councils.find(m => m.role !== 'county')!.gss)!.status.find(s => s.key === 'statutory')!;
+    return [c.source, c.pages ?? [c.page]];
+  }));
+  expect(pages).toEqual({S6:[9,10],S7:[6],S8:[11,12],S9:[6,7],S10:[6,7],S20:[9,10],S21:[13]});
+});

@@ -528,6 +528,7 @@
           "East Sussex Council",
           "Brighton and Hove Council"
         ],
+        "statusPage": 9,
         "statutoryPage": 10,
         "source": "S6",
         "paragraph": "Minded to decision",
@@ -742,6 +743,7 @@
           "South west Essex",
           "South east Essex"
         ],
+        "statusPage": 9,
         "statutoryPage": 10,
         "source": "S20",
         "paragraph": "Minded to decision",
@@ -907,6 +909,7 @@
         "newCouncils": [
           "Gloucestershire"
         ],
+        "statusPage": 6,
         "statutoryPage": 6,
         "source": "S7",
         "paragraph": "Minded to decision",
@@ -1113,13 +1116,14 @@
       "invitationSource": "S3:hampshire-isle-of-wight-portsmouth-and-southampton",
       "mindedTo": {
         "date": "2026-12-10",
-        "quote": "a 5-unitary model informed by the proposal put forward by Eastleigh Borough Council, Fareham Borough Council, Hart District Council, Havant Borough Council, Portsmouth City Council, Rushmoor Borough Council and Southampton City Council",
+        "quote": "a 5-unitary model informed by the proposal put forward by Eastleigh Borough Council, Fareham Borough Council, Hart District Council, Havant Borough Council, Portsmouth City Council, Rushmoor Borough Council and Southampton City Council (known locally as Option 1a and referred to hereafter as the 5 Unitary (Eastleigh) proposal), but addressing the clear concerns raised in the consultation about dividing the New Forest district and its rural, cultural and historic identity",
         "newCouncils": [
           "North Hampshire",
           "Mid Hampshire",
           "South east Hampshire",
           "South west Hampshire"
         ],
+        "statusPage": 13,
         "statutoryPage": 13,
         "source": "S21",
         "paragraph": "Minded to decision",
@@ -1154,7 +1158,7 @@
       "order": null,
       "quotes": [
         {
-          "text": "a 5-unitary model informed by the proposal put forward by Eastleigh Borough Council, Fareham Borough Council, Hart District Council, Havant Borough Council, Portsmouth City Council, Rushmoor Borough Council and Southampton City Council",
+          "text": "a 5-unitary model informed by the proposal put forward by Eastleigh Borough Council, Fareham Borough Council, Hart District Council, Havant Borough Council, Portsmouth City Council, Rushmoor Borough Council and Southampton City Council (known locally as Option 1a and referred to hereafter as the 5 Unitary (Eastleigh) proposal), but addressing the clear concerns raised in the consultation about dividing the New Forest district and its rural, cultural and historic identity",
           "source": "S21",
           "paragraph": "Minded to decision",
           "page": 1
@@ -2304,6 +2308,7 @@
           "Northern Oxfordshire Council",
           "Ridgeway Council"
         ],
+        "statusPage": 11,
         "statutoryPage": 12,
         "source": "S8",
         "paragraph": "Minded to decision",
@@ -2929,6 +2934,7 @@
           "North Warwickshire",
           "South Warwickshire"
         ],
+        "statusPage": 6,
         "statutoryPage": 7,
         "source": "S9",
         "paragraph": "Minded to decision",
@@ -3184,6 +3190,7 @@
           "North Worcestershire",
           "South Worcestershire"
         ],
+        "statusPage": 6,
         "statutoryPage": 7,
         "source": "S10",
         "paragraph": "Minded to decision",

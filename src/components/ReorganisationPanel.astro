@@ -10,12 +10,12 @@ const map=view ? areaMap(view.area.councils.filter(c=>c.role!=='county').map(c=>
   <h2 id="reorganisation-heading" data-claim="heading" data-source={view.heading.source}>{view.heading.text}</h2>
   {view.area.documentsOnly && <p>The published documents cover {view.area.name}.</p>}
   <ReorganisationSource {...view.heading} />
-  {view.status.slice(0, 1).map(c => <>
+  {view.status.filter(c => c.lead).map(c => <>
     <p data-claim={c.key} data-source={c.source} data-page={c.page}>{c.text}{c.quote && <> <q>{c.quote}</q></>}</p>
     <ReorganisationSource {...c} />
   </>)}
   <details data-reorganisation-drawer><summary>Read the reorganisation stages, proposals and area councils for {view.name}</summary>
-  {view.status.slice(1).map(c => <>
+  {view.status.filter(c => !c.lead).map(c => <>
     <p data-claim={c.key} data-source={c.source} data-page={c.page}>{c.text}{c.quote && <> <q>{c.quote}</q></>}</p>
     <ReorganisationSource {...c} />
   </>)}

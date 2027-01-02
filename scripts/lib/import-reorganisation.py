@@ -95,9 +95,9 @@ pdf_source('S5', 'Local_government_reorganisation_-_review_letter_to_6_areas.pdf
 minded = [
  ('east-sussex-and-brighton-and-hove', 'S6', 'Local_government_reorganisation_-_minded_to_decision_letter_to_East_Sussex_and_Brighton_and_Hove_council_leaders.pdf', 9, 10, ['East Sussex Council', 'Brighton and Hove Council']),
  ('gloucestershire', 'S7', 'Local_government_reorganisation_-_minded_to_decision_letters_to_Gloucestershire_council_leaders.pdf', 6, 6, ['Gloucestershire']),
- ('oxfordshire', 'S8', 'Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire.pdf', None, 12, ['Greater Oxford Council', 'Northern Oxfordshire Council', 'Ridgeway Council']),
- ('warwickshire', 'S9', 'Local_government_reorganisation_-_minded_to_decision_letters_to_Warwickshire_council_leaders.pdf', 7, 7, ['North Warwickshire', 'South Warwickshire']),
- ('worcestershire', 'S10', 'Local_government_reorganisation_-_minded_to_decision_letter_to_Worcestershire_council_leaders.pdf', 7, 7, ['North Worcestershire', 'South Worcestershire']),
+ ('oxfordshire', 'S8', 'Local_government_reorganisation_-_minded_to_decision_letter_Oxfordshire.pdf', 11, 12, ['Greater Oxford Council', 'Northern Oxfordshire Council', 'Ridgeway Council']),
+ ('warwickshire', 'S9', 'Local_government_reorganisation_-_minded_to_decision_letters_to_Warwickshire_council_leaders.pdf', 6, 7, ['North Warwickshire', 'South Warwickshire']),
+ ('worcestershire', 'S10', 'Local_government_reorganisation_-_minded_to_decision_letter_to_Worcestershire_council_leaders.pdf', 6, 7, ['North Worcestershire', 'South Worcestershire']),
 ]
 for _, sid, filename, _, _, _ in minded:
     pdf_source(sid, filename, 'local-government-reorganisation-minded-to-decision-letters-to-council-leaders', '2026-10-29')
@@ -230,16 +230,16 @@ for slug, proposal_count in zip(slugs, expected):
             timeline.append(dict(date=sources[sid]['date'],kind=kind,label=sources[sid]['title'],**citation(sid,'Title',1)))
         area['lancashireRule'] = {'checked':FIRST_RETRIEVED, 'documentsOnly':True, 'statusCheckSources':['S17','S18']}
     if match:
-        _, sid, _, _, statutory_page, names = match
-        # The Hampshire letter's sentence runs on into the reasons, so its quotation stops at the councils.
-        ending = r'(?= \(known locally)' if sid=='S21' else r'(?:\.(?:\s|$))'
-        quote = re.search(r'minded to implement (.*?)' + ending, page(sid,1))
+        _, sid, _, status_page, statutory_page, names = match
+        quote = re.search(r'minded to implement (.*?)\.(?:\s|$)', page(sid,1))
         require(quote is not None, f'Missing minded to source line: {slug}')
-        area['mindedTo'] = dict(date=sources[sid]['date'], quote=quote[1], newCouncils=names, statutoryPage=statutory_page, **citation(sid,'Minded to decision',1))
-        page(sid,statutory_page)
+        area['mindedTo'] = dict(date=sources[sid]['date'], quote=quote[1], newCouncils=names, statusPage=status_page, statutoryPage=statutory_page, **citation(sid,'Minded to decision',1))
+        require('This letter does not constitute a final decision' in page(sid,status_page), f'Final decision line mismatch: {slug}')
+        require('This letter does not itself establish any new council' in page(sid,statutory_page), f'Statutory line mismatch: {slug}')
         if sid=='S21':
             change = re.search(r'To achieve this, the Secretary of State would implement (.*?)\. ', page(sid,1))
             require(change is not None, 'Missing Hampshire modification line')
+            require('with the Isle of Wight remaining unchanged' in page(sid,1), 'Missing Isle of Wight line')
             area['mindedTo']['modification'] = dict(quote=change[1],**citation(sid,'Minded to decision',1))
         if match in december:
             area['mindedTo']['also'] = [citation('S22','New minded to decisions')]

@@ -19,7 +19,7 @@ export interface ReorganisationArea extends Citation {
   id: string; name: string; status: string; documentsOnly: boolean; collection: string;
   councils: AreaCouncil[]; submitted: string; proposalSource: string; invitationSource: string;
   proposals: (Citation & {by: string[]; councils: number; split: boolean; submitted: string})[];
-  mindedTo: (Citation & {date: string; quote: string; statutoryPage: number; modification?: Citation & {quote: string}}) | null;
+  mindedTo: (Citation & {date: string; quote: string; statusPage: number; statutoryPage: number; modification?: Citation & {quote: string}}) | null;
   window: (Citation & {opens: string; closes: string; quote: string}) | null;
   order: (Citation & {si: string; made: string; articles: Record<string, Citation & {quote: string}>}) | null;
   vesting: Citation & {date?: string; month?: string; basis: string};
@@ -45,7 +45,7 @@ export function validateReorganisation(data: unknown, sources: Record<string, Re
     if (typeof value !== 'string' && typeof value !== 'number') return;
     const text = String(value);
     if ((key === 'quote' || key === 'label') && (forbidden.test(text) || dash.test(text))) throw new Error(`Unprintable ${key}`);
-    if (/^(date|month|checked|ordersChecked|submitted|opens|closes|made|inForce|abolition|si|page|orderPage|statutoryPage|article|orderArticle|councils)$/.test(key)) return;
+    if (/^(date|month|checked|ordersChecked|submitted|opens|closes|made|inForce|abolition|si|page|orderPage|statusPage|statutoryPage|article|orderArticle|councils)$/.test(key)) return;
     for (const digits of text.match(/\d{3,}/g) ?? []) if (!/^(202[4-9]|264)$/.test(digits)) throw new Error(`Unpermitted figure in ${key}`);
   }
   visit(data);
@@ -74,7 +74,7 @@ export const templates = {
   modification: 'The letter says that, to achieve this, the Secretary of State would implement',
   // Dates only, with no tense, so the line is as true after the window closes as before.
   window: 'From {opens} to {closes}',
-  statutory: 'This is not a final decision. The letter says it does not itself establish any new council or alter any boundary.',
+  statutory: 'The letter says this is not a final decision, and that it does not itself establish any new council or alter any boundary.',
   october: 'On 29 October 2026 the government withdrew the decision it announced for {area} in July 2026. All options and proposals remain under consideration.',
   september: 'On 7 September 2026 the government withdrew the decision it announced for {area} in March 2026. The area is in the review the government began that day.',
   undecided: 'The government has not decided on the proposals for {area}. The area is in the review the government began on 7 September 2026.',
@@ -95,7 +95,8 @@ export function fillTemplate(template: string, values: Record<string,string | nu
 }
 export {longDate};
 
-export interface PanelClaim extends Citation {key: string; text: string; quote?: string}
+/** `lead` claims are printed outside the closed drawer. */
+export interface PanelClaim extends Citation {key: string; text: string; quote?: string; lead?: boolean}
 export interface RailStep extends PanelClaim {step: string; state: string; label: string; date?: string}
 /** Whether a representation window has closed on the London calendar date given. It sets the rail marker only, never the words. */
 export function windowState(closes: string, today: string): 'current' | 'done' {return today > closes ? 'done' : 'current';}
@@ -111,13 +112,17 @@ export function panelView(gss: string, today = londonToday()) {
     else if (area.mindedTo) {
       status.push({...claim('status',fillTemplate(templates.minded,{date:longDate(area.mindedTo.date)!}),area.mindedTo.source,1,area.mindedTo.quote),also:area.mindedTo.also});
       if (area.mindedTo.modification) status.push(claim('modification',templates.modification,area.mindedTo.modification.source,area.mindedTo.modification.page,area.mindedTo.modification.quote));
-      status.push(claim('statutory',templates.statutory,area.mindedTo.source,area.mindedTo.statutoryPage));
+      const {source,statusPage,statutoryPage} = area.mindedTo;
+      status.push(statusPage === statutoryPage ? claim('statutory',templates.statutory,source,statutoryPage)
+        : {...claim('statutory',templates.statutory,source),pages:[statusPage,statutoryPage]});
     } else if (area.status === 'withdrawn-2026-10') status.push(claim('status',fillTemplate(templates.october,{area:area.name}),'S4',2));
     else if (area.status === 'withdrawn-2026-09') {
       status.push({...claim('status',fillTemplate(templates.september,{area:area.name}),'S1'),also:[{source:'S5',page:2}]});
     } else status.push(claim('status',fillTemplate(templates.undecided,{area:area.name}),'S5',2));
     if (gss === 'E06000037') status.push({...claim('berkshire',templates.berkshire,'S8'),pages:[1,3],also:[{source:area.invitationSource}]});
-    if (gss === 'E06000046') status.push(claim('island','',area.source,undefined,templates.island));
+    status[0].lead = true;
+    // Straight after the decision, and outside the drawer: the decision is about the rest of the area.
+    if (gss === 'E06000046') status.splice(1,0,{...claim('island','',area.source,undefined,templates.island),also:[{source:'S21',page:1}],lead:true});
   }
   const rail: RailStep[] = area.documentsOnly ? [] : [
     {...claim('rail-proposals','',area.proposalSource),step:'proposals',state:'done',label:'Proposals submitted',date:area.submitted},
