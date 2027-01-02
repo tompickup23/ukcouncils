@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 import {loadRegistry} from './registry';
 import {CURRENT_YEAR, loadYear} from './council-tax';
 import {longDate} from './sources';
-import {londonToday} from './council-profile';
+import {londonToday} from './london-today';
 
 export interface Citation {source: string; page?: number; pages?: number[]; article?: string; also?: Citation[]}
 export interface ReorganisationSource {
