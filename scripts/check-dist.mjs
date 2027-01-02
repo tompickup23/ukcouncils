@@ -3,7 +3,7 @@ import {section114Checks} from './lib/section-114-checks.mjs';
 import {auditChecks, firmChecks} from './lib/audit-checks.mjs';
 import {AUDIT_SOURCES_NOTE} from './lib/audit-status.mjs';
 import {loadDossier} from './lib/dossier-state.mjs';
-import {reorganisationChecks} from './lib/reorganisation-checks.mjs';
+import {reorganisationChecks, reorganisationSources, withoutCitedTitles} from './lib/reorganisation-checks.mjs';
 import { budgetChecks } from './lib/budget-checks.mjs';
 import { heldWording, RA_906_LABEL } from './lib/held-wording.mjs';
 /**
@@ -41,6 +41,7 @@ const SITE_URL = "https://ukcouncils.co.uk";
 const BEACON_TOKEN = "78d78550d291419997e07dfb8c36dbdc";
 // Built from parts so this file does not carry the entity names it looks for.
 const DASH = new RegExp(`[\\u2013\\u2014]|&${"m"}dash;|&${"n"}dash;`);
+const citedSources = reorganisationSources(process.cwd());
 const HELD_PHRASES = ["government-decided", "four-unitary", "Structural Change Order"];
 
 if (!existsSync(DIST)) {
@@ -93,7 +94,7 @@ for (const path of files(DIST)) {
   }
   if (heldWording(text)) failures.push(`held wording outside cited source text in ${rel(path)}`);
   failures.push(...firmChecks(text).map(error => `${error} ${rel(path)}`));
-  const prose = text.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, "").replace(/<[^>]+>/g, " ");
+  const prose = withoutCitedTitles(text, citedSources).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, "").replace(/<[^>]+>/g, " ");
   if (/\s-\s/.test(prose)) failures.push(`spaced hyphen in prose on ${rel(path)}`);
 
   const title = /<title>([^<]*)<\/title>/.exec(text)?.[1];

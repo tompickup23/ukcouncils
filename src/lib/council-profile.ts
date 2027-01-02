@@ -12,6 +12,7 @@ import { populationFor, populationSource } from "./population";
 import { ownPagesFor, localLinksSource, type OwnPages } from "./local-links";
 import { CLASS_PLURAL, type StripPoint } from "./position-strip";
 import { boundaryAreas, boundarySource } from "./boundaries";
+import { londonToday } from "./london-today";
 import {
   CURRENT_YEAR,
   PREVIOUS_YEAR,
@@ -94,16 +95,6 @@ export interface CouncilProfile {
   termDates: ProfileTermDates | null;
   sources: SourceRef[];
   sections: ProfileSection[];
-}
-
-/** Today in Europe/London as YYYY-MM-DD, the date a build selects the next break on. */
-export function londonToday(now = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/London",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
 }
 
 export function registrySource(): SourceRef {

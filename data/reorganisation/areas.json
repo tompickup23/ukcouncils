@@ -1,5 +1,6 @@
 {
-  "checked": "2026-11-09",
+  "checked": "2027-01-02",
+  "ordersChecked": "2026-11-09",
   "programmeSource": "S1",
   "areas": [
     {
@@ -527,19 +528,25 @@
           "East Sussex Council",
           "Brighton and Hove Council"
         ],
+        "statusPage": 9,
         "statutoryPage": 10,
         "source": "S6",
         "paragraph": "Minded to decision",
         "page": 1
       },
       "window": {
-        "opens": null,
-        "closes": null,
-        "minimum": "three weeks",
-        "quote": "This representation period will be for a minimum of three weeks.",
-        "source": "S6",
+        "opens": "2026-11-23",
+        "closes": "2026-12-14",
+        "quote": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
+        "also": [
+          {
+            "source": "S1",
+            "paragraph": "Programme announcements"
+          }
+        ],
+        "source": "S23:east-sussex-and-brighton-and-hove",
         "paragraph": "Representation period",
-        "page": 9
+        "page": 2
       },
       "order": null,
       "quotes": [
@@ -550,10 +557,10 @@
           "page": 1
         },
         {
-          "text": "This representation period will be for a minimum of three weeks.",
-          "source": "S6",
+          "text": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
+          "source": "S23:east-sussex-and-brighton-and-hove",
           "paragraph": "Representation period",
-          "page": 9
+          "page": 2
         }
       ],
       "vesting": {
@@ -586,7 +593,7 @@
       "collection": "https://www.gov.uk/government/collections/essex-southend-on-sea-and-thurrock-local-government-reorganisation",
       "source": "S2:essex-southend-on-sea-and-thurrock",
       "paragraph": "Title",
-      "status": "withdrawn-2026-09",
+      "status": "minded-to",
       "documentsOnly": false,
       "councils": [
         {
@@ -726,16 +733,70 @@
       "submitted": "2025-09-26",
       "proposalSource": "S15:essex-southend-on-sea-and-thurrock",
       "invitationSource": "S3:essex-southend-on-sea-and-thurrock",
-      "mindedTo": null,
-      "window": null,
+      "mindedTo": {
+        "date": "2026-12-10",
+        "quote": "the five unitary proposal originally submitted by Basildon Borough Council, Brentwood Borough Council, Castle Point Borough Council, Chelmsford City Council, Colchester City Council, Harlow District Council, Maldon District Council, Southend-on-Sea City Council, Tendring District Council and Uttlesford District Council",
+        "newCouncils": [
+          "West Essex",
+          "North east Essex",
+          "Mid Essex",
+          "South west Essex",
+          "South east Essex"
+        ],
+        "statusPage": 9,
+        "statutoryPage": 10,
+        "source": "S20",
+        "paragraph": "Minded to decision",
+        "page": 1,
+        "also": [
+          {
+            "source": "S22",
+            "paragraph": "New minded to decisions"
+          }
+        ]
+      },
+      "window": {
+        "opens": "2026-12-10",
+        "closes": "2027-01-12",
+        "quote": "Responses can be made from today until 23:59 on 12 January 2027.",
+        "also": [
+          {
+            "source": "S1",
+            "paragraph": "Programme announcements"
+          }
+        ],
+        "source": "S20",
+        "paragraph": "Representation period",
+        "page": 9
+      },
       "order": null,
-      "quotes": [],
+      "quotes": [
+        {
+          "text": "the five unitary proposal originally submitted by Basildon Borough Council, Brentwood Borough Council, Castle Point Borough Council, Chelmsford City Council, Colchester City Council, Harlow District Council, Maldon District Council, Southend-on-Sea City Council, Tendring District Council and Uttlesford District Council",
+          "source": "S20",
+          "paragraph": "Minded to decision",
+          "page": 1
+        },
+        {
+          "text": "Responses can be made from today until 23:59 on 12 January 2027.",
+          "source": "S20",
+          "paragraph": "Representation period",
+          "page": 9
+        }
+      ],
       "vesting": {
-        "date": "2029-04-01",
+        "month": "2029-04",
         "basis": "timetable",
-        "source": "S5",
+        "source": "S20",
         "paragraph": "Timetable",
-        "page": 2
+        "page": 1,
+        "also": [
+          {
+            "source": "S5",
+            "paragraph": "Timetable",
+            "page": 2
+          }
+        ]
       },
       "timeline": [
         {
@@ -848,19 +909,25 @@
         "newCouncils": [
           "Gloucestershire"
         ],
+        "statusPage": 6,
         "statutoryPage": 6,
         "source": "S7",
         "paragraph": "Minded to decision",
         "page": 1
       },
       "window": {
-        "opens": null,
-        "closes": null,
-        "minimum": "three weeks",
-        "quote": "This representation period will be for a minimum of three weeks.",
-        "source": "S7",
+        "opens": "2026-11-23",
+        "closes": "2026-12-14",
+        "quote": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
+        "also": [
+          {
+            "source": "S1",
+            "paragraph": "Programme announcements"
+          }
+        ],
+        "source": "S23:gloucestershire",
         "paragraph": "Representation period",
-        "page": 6
+        "page": 1
       },
       "order": null,
       "quotes": [
@@ -871,10 +938,10 @@
           "page": 1
         },
         {
-          "text": "This representation period will be for a minimum of three weeks.",
-          "source": "S7",
+          "text": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
+          "source": "S23:gloucestershire",
           "paragraph": "Representation period",
-          "page": 6
+          "page": 1
         }
       ],
       "vesting": {
@@ -907,7 +974,7 @@
       "collection": "https://www.gov.uk/government/collections/hampshire-isle-of-wight-portsmouth-and-southampton-local-government-reorganisation",
       "source": "S2:hampshire-isle-of-wight-portsmouth-and-southampton",
       "paragraph": "Title",
-      "status": "withdrawn-2026-09",
+      "status": "minded-to",
       "documentsOnly": false,
       "councils": [
         {
@@ -1047,16 +1114,81 @@
       "submitted": "2025-09-26",
       "proposalSource": "S15:hampshire-isle-of-wight-portsmouth-and-southampton",
       "invitationSource": "S3:hampshire-isle-of-wight-portsmouth-and-southampton",
-      "mindedTo": null,
-      "window": null,
+      "mindedTo": {
+        "date": "2026-12-10",
+        "quote": "a 5-unitary model informed by the proposal put forward by Eastleigh Borough Council, Fareham Borough Council, Hart District Council, Havant Borough Council, Portsmouth City Council, Rushmoor Borough Council and Southampton City Council (known locally as Option 1a and referred to hereafter as the 5 Unitary (Eastleigh) proposal), but addressing the clear concerns raised in the consultation about dividing the New Forest district and its rural, cultural and historic identity",
+        "newCouncils": [
+          "North Hampshire",
+          "Mid Hampshire",
+          "South east Hampshire",
+          "South west Hampshire"
+        ],
+        "statusPage": 13,
+        "statutoryPage": 13,
+        "source": "S21",
+        "paragraph": "Minded to decision",
+        "page": 1,
+        "modification": {
+          "quote": "the 5-unitary proposal submitted by Basingstoke and Deane Borough Council, New Forest District Council and Test Valley Borough Council, (known locally as Option 1 and referred to hereafter as the 5 Unitary (Basingstoke) proposal), with modifications to give effect to the seven parish boundary changes retained from the 5 Unitary (Eastleigh) proposal",
+          "source": "S21",
+          "paragraph": "Minded to decision",
+          "page": 1
+        },
+        "also": [
+          {
+            "source": "S22",
+            "paragraph": "New minded to decisions"
+          }
+        ]
+      },
+      "window": {
+        "opens": "2026-12-10",
+        "closes": "2027-01-12",
+        "quote": "The representation period will run from 10 December 2026 until 23:59 on 12 January 2027, a period of approximately four and a half weeks.",
+        "also": [
+          {
+            "source": "S1",
+            "paragraph": "Programme announcements"
+          }
+        ],
+        "source": "S21",
+        "paragraph": "Representation period",
+        "page": 13
+      },
       "order": null,
-      "quotes": [],
+      "quotes": [
+        {
+          "text": "a 5-unitary model informed by the proposal put forward by Eastleigh Borough Council, Fareham Borough Council, Hart District Council, Havant Borough Council, Portsmouth City Council, Rushmoor Borough Council and Southampton City Council (known locally as Option 1a and referred to hereafter as the 5 Unitary (Eastleigh) proposal), but addressing the clear concerns raised in the consultation about dividing the New Forest district and its rural, cultural and historic identity",
+          "source": "S21",
+          "paragraph": "Minded to decision",
+          "page": 1
+        },
+        {
+          "text": "The representation period will run from 10 December 2026 until 23:59 on 12 January 2027, a period of approximately four and a half weeks.",
+          "source": "S21",
+          "paragraph": "Representation period",
+          "page": 13
+        },
+        {
+          "text": "the 5-unitary proposal submitted by Basingstoke and Deane Borough Council, New Forest District Council and Test Valley Borough Council, (known locally as Option 1 and referred to hereafter as the 5 Unitary (Basingstoke) proposal), with modifications to give effect to the seven parish boundary changes retained from the 5 Unitary (Eastleigh) proposal",
+          "source": "S21",
+          "paragraph": "Minded to decision",
+          "page": 1
+        }
+      ],
       "vesting": {
-        "date": "2029-04-01",
+        "month": "2029-04",
         "basis": "timetable",
-        "source": "S5",
+        "source": "S21",
         "paragraph": "Timetable",
-        "page": 2
+        "page": 1,
+        "also": [
+          {
+            "source": "S5",
+            "paragraph": "Timetable",
+            "page": 2
+          }
+        ]
       },
       "timeline": [
         {
@@ -2169,38 +2301,66 @@
       "proposalSource": "S15:oxfordshire",
       "invitationSource": "S3:oxfordshire",
       "mindedTo": {
-        "date": "2026-10-29",
-        "quote": "the three unitary option submitted by Oxford City Council with modifications to the proposed boundaries to create Greater Oxford Council, Northern Oxfordshire Council and Ridgeway Council",
+        "date": "2026-11-23",
+        "quote": "the three-unitary option submitted by Oxford City Council, with modifications to the proposed boundaries to create Greater Oxford Council, Northern Oxfordshire Council and Ridgeway Council, on the basis of the intended 49-parish Greater Oxford geography",
         "newCouncils": [
           "Greater Oxford Council",
           "Northern Oxfordshire Council",
           "Ridgeway Council"
         ],
-        "statutoryPage": 12,
+        "statusPage": 14,
+        "statutoryPage": 15,
         "source": "S8",
         "paragraph": "Minded to decision",
-        "page": 1
+        "page": 1,
+        "pages": [
+          1,
+          2
+        ],
+        "also": [
+          {
+            "source": "S24",
+            "paragraph": "About this call for representations"
+          }
+        ],
+        "replaces": {
+          "date": "2026-10-29",
+          "source": "S8",
+          "paragraph": "Replacement minded-to decision",
+          "page": 2
+        }
       },
       "window": {
-        "opens": null,
-        "closes": null,
-        "minimum": "three weeks",
-        "quote": "There will be a period of three weeks minimum for further representations before final decisions are taken.",
-        "source": "S11",
-        "paragraph": "Representation period"
+        "opens": "2026-11-23",
+        "closes": "2026-12-14",
+        "quote": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
+        "also": [
+          {
+            "source": "S1",
+            "paragraph": "Programme announcements"
+          }
+        ],
+        "source": "S23:oxfordshire",
+        "paragraph": "Representation period",
+        "page": 2
       },
       "order": null,
       "quotes": [
         {
-          "text": "the three unitary option submitted by Oxford City Council with modifications to the proposed boundaries to create Greater Oxford Council, Northern Oxfordshire Council and Ridgeway Council",
+          "text": "the three-unitary option submitted by Oxford City Council, with modifications to the proposed boundaries to create Greater Oxford Council, Northern Oxfordshire Council and Ridgeway Council, on the basis of the intended 49-parish Greater Oxford geography",
           "source": "S8",
           "paragraph": "Minded to decision",
-          "page": 1
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ]
         },
         {
-          "text": "There will be a period of three weeks minimum for further representations before final decisions are taken.",
-          "source": "S11",
-          "paragraph": "Representation period"
+          "text": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
+          "source": "S23:oxfordshire",
+          "paragraph": "Representation period",
+          "page": 2
         }
       ],
       "vesting": {
@@ -2208,7 +2368,7 @@
         "basis": "timetable",
         "source": "S8",
         "paragraph": "Timetable",
-        "page": 1
+        "page": 2
       },
       "timeline": [
         {
@@ -2794,19 +2954,25 @@
           "North Warwickshire",
           "South Warwickshire"
         ],
+        "statusPage": 6,
         "statutoryPage": 7,
         "source": "S9",
         "paragraph": "Minded to decision",
         "page": 1
       },
       "window": {
-        "opens": null,
-        "closes": null,
-        "minimum": "three weeks",
-        "quote": "This representation period will be for a minimum of three weeks.",
-        "source": "S9",
+        "opens": "2026-11-23",
+        "closes": "2026-12-14",
+        "quote": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
+        "also": [
+          {
+            "source": "S1",
+            "paragraph": "Programme announcements"
+          }
+        ],
+        "source": "S23:warwickshire",
         "paragraph": "Representation period",
-        "page": 7
+        "page": 1
       },
       "order": null,
       "quotes": [
@@ -2817,10 +2983,10 @@
           "page": 1
         },
         {
-          "text": "This representation period will be for a minimum of three weeks.",
-          "source": "S9",
+          "text": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
+          "source": "S23:warwickshire",
           "paragraph": "Representation period",
-          "page": 7
+          "page": 1
         }
       ],
       "vesting": {
@@ -3044,19 +3210,25 @@
           "North Worcestershire",
           "South Worcestershire"
         ],
+        "statusPage": 6,
         "statutoryPage": 7,
         "source": "S10",
         "paragraph": "Minded to decision",
         "page": 1
       },
       "window": {
-        "opens": null,
-        "closes": null,
-        "minimum": "three weeks",
-        "quote": "This representation period will be for a minimum of three weeks.",
-        "source": "S10",
+        "opens": "2026-11-23",
+        "closes": "2026-12-14",
+        "quote": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
+        "also": [
+          {
+            "source": "S1",
+            "paragraph": "Programme announcements"
+          }
+        ],
+        "source": "S23:worcestershire",
         "paragraph": "Representation period",
-        "page": 7
+        "page": 1
       },
       "order": null,
       "quotes": [
@@ -3067,10 +3239,10 @@
           "page": 1
         },
         {
-          "text": "This representation period will be for a minimum of three weeks.",
-          "source": "S10",
+          "text": "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.",
+          "source": "S23:worcestershire",
           "paragraph": "Representation period",
-          "page": 7
+          "page": 1
         }
       ],
       "vesting": {

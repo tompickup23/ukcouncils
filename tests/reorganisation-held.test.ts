@@ -2,6 +2,7 @@ import {parse, walkSync, TEXT_NODE, ELEMENT_NODE, type Node, type ElementNode} f
 import {panelView, reorganisationData, reorganisationSources, longDate, type PanelClaim} from '../src/lib/reorganisation';
 import {boundarySource} from '../src/lib/boundaries';
 import {councilPages} from '../src/lib/paths';
+import {withoutCitedTitles} from '../scripts/lib/reorganisation-checks.mjs';
 import { heldWording, RA_906_LABEL, outsideReorganisation } from '../scripts/lib/held-wording.mjs';
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -155,9 +156,10 @@ it.skipIf(!existsSync(DIST))('accounts for every panel text node and verifies ev
       expect(following?.attributes['data-pages'] || undefined).toBe(c.pages?.join(','));
       expect(collapse(text(following!)),`${council.slug} citation ${key}`).toBe(collapse(citationText));
       for(const q of elements(node).filter(n=>n.name==='q'||n.name==='blockquote')) {
-        const filename=c.page ? source.pageTexts?.[String(c.page)] : source.text;
-        expect(filename,`${c.source} page ${c.page}`).toBeTruthy();
-        expect(collapse(readFileSync(resolve('docs/reorganisation-sources/text',filename!),'utf8'))).toContain(collapse(text(q)));
+        const numbers=c.pages ?? (c.page ? [c.page] : []);
+        const filenames=numbers.length ? numbers.map(n=>source.pageTexts?.[String(n)]) : [source.text];
+        for(const filename of filenames)expect(filename,`${c.source} pages ${numbers}`).toBeTruthy();
+        expect(collapse(filenames.map(f=>readFileSync(resolve('docs/reorganisation-sources/text',f!),'utf8')).join(' '))).toContain(collapse(text(q)));
       }
       expect(collapse(text(node))).not.toMatch(/£|%|population|saving|cost|funding|cancel|scrap|delay/i);
       for(const digits of text(node).match(/\d{3,}/g)??[])expect(digits).toMatch(/^(202[4-9]|264)$/);
@@ -182,7 +184,9 @@ it.skipIf(!existsSync(DIST))('accounts for every panel text node and verifies ev
         expect(elements(citation).some(n=>n.name==='a'&&decode(n.attributes.href??'')===file.url)).toBe(true);
       }
     }
-    expect(panel).not.toMatch(/[\u2013\u2014]|&mdash;|&ndash;|&#821[12];|\x20-\x20/);
+    // A cited document keeps its publisher's own title; every other word follows the house style.
+    const ownWords=withoutCitedTitles(panel,reorganisationSources);
+    expect(ownWords).not.toMatch(/[\u2013\u2014]|&mdash;|&ndash;|&#821[12];|\x20-\x20/);
     if(view.area.documentsOnly) {
       expect(nodes.some(n=>['q','blockquote'].includes(n.name)||'data-proposals' in n.attributes)).toBe(false);
       expect(view.rail).toEqual([]);
