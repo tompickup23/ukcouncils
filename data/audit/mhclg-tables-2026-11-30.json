@@ -1,0 +1,1106 @@
+{
+  "publisher": "Ministry of Housing, Communities and Local Government",
+  "title": "Addressing the local audit backlog in England: Non-compliance lists",
+  "url": "https://www.gov.uk/government/publications/addressing-the-local-audit-backlog-in-england-non-compliance-lists/addressing-the-local-audit-backlog-in-england-non-compliance-lists--2",
+  "original_sha256": "befa529a8361d91bdd3ebf56835119b01ec6bb18df19784a7005d8a03591b8af",
+  "published_or_updated": "2026-11-30",
+  "data_cut_off": "2026-11-04",
+  "retrieved": "2027-01-02",
+  "licence": "Open Government Licence v3.0",
+  "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "transformation": "The three body tables only, from the GOV.UK Content API response whose hash is given. One column, naming a firm for each body, is left out. In the Merton pension fund label the original dash is represented by two spaces, to, two spaces. Cells are otherwise as printed.",
+  "tables": [
+    {
+      "backstop": "2024-12-13",
+      "financialYears": "Up to and including 2022/23",
+      "bodyRows": 67,
+      "rows": [
+        [
+          "Name of body",
+          "All unaudited draft accounts published by 31 October 2024?",
+          "All audit opinions delivered by 13 December 2024?",
+          "Date audit opinion delivered",
+          "All audit opinions published as of 4 November 2026?"
+        ],
+        [
+          "Amber Valley Borough Council",
+          "yes",
+          "yes",
+          "11/12/24",
+          "yes"
+        ],
+        [
+          "Babergh District Council",
+          "yes",
+          "yes",
+          "09/12/24",
+          "yes"
+        ],
+        [
+          "Bexley London Borough Council",
+          "yes",
+          "yes",
+          "10/12/24",
+          "yes"
+        ],
+        [
+          "Birmingham City Council",
+          "no",
+          "no",
+          "21/11/25",
+          "yes"
+        ],
+        [
+          "Broadland District Council",
+          "yes",
+          "yes",
+          "29/11/24",
+          "yes"
+        ],
+        [
+          "Bromsgrove District Council",
+          "no",
+          "no",
+          "16/01/25",
+          "yes"
+        ],
+        [
+          "Buckinghamshire Council",
+          "yes",
+          "yes",
+          "29/11/24",
+          "yes"
+        ],
+        [
+          "Calderdale Metropolitan Borough Council",
+          "yes",
+          "yes",
+          "09/12/24",
+          "yes"
+        ],
+        [
+          "Canterbury City Council",
+          "yes",
+          "Yes",
+          "14/03/24",
+          "yes"
+        ],
+        [
+          "Castle Point Borough Council",
+          "yes",
+          "yes",
+          "10/12/24",
+          "yes"
+        ],
+        [
+          "Chesterfield Borough Council",
+          "yes",
+          "yes",
+          "10/12/24",
+          "yes"
+        ],
+        [
+          "Chief Constable of Derbyshire",
+          "yes",
+          "yes",
+          "10/12/24",
+          "yes"
+        ],
+        [
+          "Chief Constable of Hertfordshire",
+          "yes",
+          "no",
+          "07/02/25",
+          "yes"
+        ],
+        [
+          "Chief Constable of Leicestershire",
+          "yes",
+          "yes",
+          "13/12/24",
+          "yes"
+        ],
+        [
+          "Colchester City Council",
+          "yes",
+          "no",
+          "20/12/24",
+          "yes"
+        ],
+        [
+          "Copeland Borough Council",
+          "no",
+          "no",
+          "14/05/25",
+          "yes"
+        ],
+        [
+          "Croydon London Borough Council",
+          "no",
+          "no",
+          "15/08/25",
+          "yes"
+        ],
+        [
+          "Derby City Council",
+          "no",
+          "no",
+          "18/12/24",
+          "yes"
+        ],
+        [
+          "Derbyshire Fire Authority",
+          "yes",
+          "yes",
+          "12/12/24",
+          "yes"
+        ],
+        [
+          "Dover District Council",
+          "yes",
+          "yes",
+          "12/12/24",
+          "yes"
+        ],
+        [
+          "East Hertfordshire District Council",
+          "no",
+          "no",
+          "24/04/25",
+          "yes"
+        ],
+        [
+          "Gloucester City Council",
+          "no",
+          "no",
+          "27/01/25",
+          "yes"
+        ],
+        [
+          "Guildford Borough Council",
+          "yes",
+          "yes",
+          "06/12/24",
+          "yes"
+        ],
+        [
+          "Haringey London Borough Council",
+          "yes",
+          "no",
+          "18/12/24",
+          "yes"
+        ],
+        [
+          "Hastings Borough Council",
+          "yes",
+          "yes",
+          "12/12/24",
+          "yes"
+        ],
+        [
+          "Hertsmere Borough Council",
+          "yes",
+          "yes",
+          "12/12/24",
+          "yes"
+        ],
+        [
+          "Horsham District Council",
+          "yes",
+          "yes",
+          "28/11/24",
+          "yes"
+        ],
+        [
+          "King’s Lynn Internal Drainage Board",
+          "yes",
+          "yes",
+          "12/12/24",
+          "yes"
+        ],
+        [
+          "Lewes District Council",
+          "no",
+          "no",
+          "11/07/25",
+          "yes"
+        ],
+        [
+          "Lindsey Marsh Drainage Board",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "London Borough of Enfield",
+          "yes",
+          "no",
+          "04/07/25",
+          "yes"
+        ],
+        [
+          "London Borough of Redbridge",
+          "yes",
+          "yes",
+          "11/12/24",
+          "yes"
+        ],
+        [
+          "London Fire Commissioner",
+          "yes",
+          "yes",
+          "11/12/24",
+          "yes"
+        ],
+        [
+          "Luton Borough Council",
+          "yes",
+          "yes",
+          "09/12/24",
+          "yes"
+        ],
+        [
+          "Malvern Hills District Council",
+          "yes",
+          "yes",
+          "03/12/24",
+          "yes"
+        ],
+        [
+          "Mansfield District Council",
+          "yes",
+          "yes",
+          "14/12/23",
+          "yes"
+        ],
+        [
+          "Merseyside Waste Disposal Authority",
+          "no",
+          "no",
+          "07/08/25",
+          "yes"
+        ],
+        [
+          "Mid Suffolk District Council",
+          "yes",
+          "yes",
+          "09/12/24",
+          "yes"
+        ],
+        [
+          "Middlesbrough Council",
+          "yes",
+          "yes",
+          "11/12/24",
+          "yes"
+        ],
+        [
+          "Newham London Borough Council",
+          "yes",
+          "yes",
+          "11/12/24",
+          "yes"
+        ],
+        [
+          "North Northamptonshire Council",
+          "yes",
+          "yes",
+          "04/12/24",
+          "yes"
+        ],
+        [
+          "North Tyneside Council",
+          "yes",
+          "yes",
+          "09/12/24",
+          "yes"
+        ],
+        [
+          "North York Moors National Park Authority",
+          "yes",
+          "yes",
+          "14/11/24",
+          "yes"
+        ],
+        [
+          "North Yorkshire County Council",
+          "yes",
+          "no",
+          "18/12/24",
+          "yes"
+        ],
+        [
+          "North Yorkshire Police Fire and Crime Commissioner",
+          "yes",
+          "yes",
+          "09/12/24",
+          "yes"
+        ],
+        [
+          "Peak District National Park Authority",
+          "yes",
+          "yes",
+          "11/10/24",
+          "yes"
+        ],
+        [
+          "Police and Crime Commissioner for Derbyshire",
+          "yes",
+          "yes",
+          "10/12/24",
+          "yes"
+        ],
+        [
+          "Police and Crime Commissioner for Durham",
+          "yes",
+          "yes",
+          "12/12/24",
+          "yes"
+        ],
+        [
+          "Police and Crime Commissioner for Hertfordshire",
+          "yes",
+          "no",
+          "07/02/25",
+          "yes"
+        ],
+        [
+          "Police and Crime Commissioner for Leicestershire",
+          "yes",
+          "yes",
+          "13/12/24",
+          "yes"
+        ],
+        [
+          "Redditch Borough Council",
+          "no",
+          "no",
+          "28/01/25",
+          "yes"
+        ],
+        [
+          "Rushmoor Borough Council",
+          "yes",
+          "yes",
+          "11/12/23",
+          "yes"
+        ],
+        [
+          "Sevenoaks District Council",
+          "yes",
+          "yes",
+          "06/12/24",
+          "yes"
+        ],
+        [
+          "Slough Borough Council",
+          "no",
+          "no",
+          "28/02/25",
+          "yes"
+        ],
+        [
+          "South Cambridgeshire District Council",
+          "yes",
+          "yes",
+          "09/12/24",
+          "yes"
+        ],
+        [
+          "South Norfolk District Council",
+          "yes",
+          "yes",
+          "09/12/24",
+          "yes"
+        ],
+        [
+          "South Oxfordshire District Council",
+          "yes",
+          "yes",
+          "09/12/24",
+          "yes"
+        ],
+        [
+          "St Albans City and District Council",
+          "yes",
+          "no",
+          "31/01/25",
+          "yes"
+        ],
+        [
+          "Surrey Heath Borough Council",
+          "yes",
+          "no",
+          "23/12/24",
+          "yes"
+        ],
+        [
+          "Thanet District Council",
+          "yes",
+          "no",
+          "27/07/26",
+          "yes"
+        ],
+        [
+          "Three Rivers District Council",
+          "yes",
+          "yes",
+          "13/12/24",
+          "yes"
+        ],
+        [
+          "Uttlesford District Council",
+          "no",
+          "no",
+          "28/01/25",
+          "yes"
+        ],
+        [
+          "Vale of White Horse District Council",
+          "yes",
+          "yes",
+          "09/12/24",
+          "yes"
+        ],
+        [
+          "Warrington Borough Council",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "Watford Borough Council",
+          "yes",
+          "yes",
+          "29/11/24",
+          "yes"
+        ],
+        [
+          "Wiltshire Council",
+          "no",
+          "no",
+          "28/02/25",
+          "yes"
+        ],
+        [
+          "Wychavon District Council",
+          "yes",
+          "yes",
+          "12/12/24",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "backstop": "2025-02-28",
+      "financialYears": "2023/24",
+      "bodyRows": 50,
+      "rows": [
+        [
+          "Name of body",
+          "Draft accounts published by 16 January 2025?",
+          "Audit opinion delivered by 28 February 2025?",
+          "Date audit opinion delivered",
+          "Audit opinion published as of 4 November 2026?"
+        ],
+        [
+          "Ashfield District Council",
+          "yes",
+          "no",
+          "19/03/25",
+          "yes"
+        ],
+        [
+          "Birmingham City Council",
+          "no",
+          "no",
+          "21/11/25",
+          "yes"
+        ],
+        [
+          "Bromsgrove District Council",
+          "yes",
+          "no",
+          "06/08/26",
+          "yes"
+        ],
+        [
+          "Cambridge City Council",
+          "no",
+          "no",
+          "14/05/25",
+          "yes"
+        ],
+        [
+          "Cambridgeshire County Council",
+          "yes",
+          "yes",
+          "28/02/25",
+          "yes"
+        ],
+        [
+          "Charnwood Borough Council",
+          "yes",
+          "yes",
+          "10/02/25",
+          "yes"
+        ],
+        [
+          "Cheshire West and Chester Council",
+          "yes",
+          "no",
+          "24/03/25",
+          "yes"
+        ],
+        [
+          "Chief Constable of Cleveland",
+          "yes",
+          "yes",
+          "24/02/25",
+          "yes"
+        ],
+        [
+          "Chief Constable of Hertfordshire",
+          "yes",
+          "no",
+          "23/04/25",
+          "yes"
+        ],
+        [
+          "Colchester City Council",
+          "yes",
+          "no",
+          "16/05/25",
+          "yes"
+        ],
+        [
+          "Croydon London Borough Council",
+          "yes",
+          "no",
+          "18/08/25",
+          "yes"
+        ],
+        [
+          "Cumberland Council",
+          "no",
+          "no",
+          "13/03/26",
+          "yes"
+        ],
+        [
+          "East Hertfordshire District Council",
+          "no",
+          "no",
+          "01/10/25",
+          "yes"
+        ],
+        [
+          "East Midlands Combined Authority",
+          "no",
+          "no",
+          "27/02/26",
+          "yes"
+        ],
+        [
+          "Eastbourne Borough Council",
+          "no",
+          "no",
+          "11/03/25",
+          "yes"
+        ],
+        [
+          "Gloucester City Council",
+          "no",
+          "no",
+          "23/04/26",
+          "yes"
+        ],
+        [
+          "Gravesham Borough Council",
+          "no",
+          "no",
+          "09/07/25",
+          "yes"
+        ],
+        [
+          "Harlow District Council",
+          "yes",
+          "no",
+          "12/11/25",
+          "yes"
+        ],
+        [
+          "Hartlepool Development Corporation",
+          "no",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "Hastings Borough Council",
+          "yes",
+          "yes",
+          "28/02/25",
+          "yes"
+        ],
+        [
+          "Hereford and Worcester Fire Authority",
+          "no",
+          "no",
+          "29/07/25",
+          "yes"
+        ],
+        [
+          "Lancaster City Council",
+          "yes",
+          "no",
+          "18/03/26",
+          "yes"
+        ],
+        [
+          "Leicester, Leicestershire and Rutland Combined Fire Authority",
+          "yes",
+          "yes",
+          "28/02/25",
+          "yes"
+        ],
+        [
+          "Lewes District Council",
+          "no",
+          "no",
+          "15/07/25",
+          "yes"
+        ],
+        [
+          "Lindsey Marsh Drainage Board",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "London Borough of Enfield",
+          "yes",
+          "no",
+          "29/08/25",
+          "yes"
+        ],
+        [
+          "London Borough of Hillingdon",
+          "no",
+          "no",
+          "27/03/25",
+          "yes"
+        ],
+        [
+          "Luton Borough Council",
+          "no",
+          "no",
+          "25/04/25",
+          "yes"
+        ],
+        [
+          "Malvern Hills District Council",
+          "yes",
+          "yes",
+          "28/02/25",
+          "yes"
+        ],
+        [
+          "Merseyside Waste Disposal Authority",
+          "no",
+          "no",
+          "07/08/25",
+          "yes"
+        ],
+        [
+          "Middlesbrough Development Corporation",
+          "no",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "North London Waste Authority",
+          "yes",
+          "yes",
+          "28/02/25",
+          "yes"
+        ],
+        [
+          "North West Leicestershire District Council",
+          "no",
+          "no",
+          "12/03/26",
+          "yes"
+        ],
+        [
+          "Pendle Borough Council",
+          "yes",
+          "yes",
+          "27/02/25",
+          "yes"
+        ],
+        [
+          "Police and Crime Commissioner for Hertfordshire",
+          "yes",
+          "no",
+          "23/04/25",
+          "yes"
+        ],
+        [
+          "Police and Crime Commissioner for Humberside",
+          "yes",
+          "yes",
+          "26/02/25",
+          "yes"
+        ],
+        [
+          "Redditch Borough Council",
+          "no",
+          "no",
+          "06/08/26",
+          "yes"
+        ],
+        [
+          "Reigate and Banstead Borough Council",
+          "yes",
+          "yes",
+          "28/02/25",
+          "yes"
+        ],
+        [
+          "Royal Borough of Kingston upon Thames",
+          "yes",
+          "no",
+          "14/03/25",
+          "yes"
+        ],
+        [
+          "Slough Borough Council",
+          "no",
+          "no",
+          "30/01/26",
+          "yes"
+        ],
+        [
+          "South Tees Development Corporation",
+          "no",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "St Albans City and District Council",
+          "yes",
+          "no",
+          "12/05/25",
+          "yes"
+        ],
+        [
+          "Stafford Borough Council",
+          "no",
+          "no",
+          "11/06/25",
+          "yes"
+        ],
+        [
+          "Staffordshire County Council",
+          "yes",
+          "yes",
+          "28/02/25",
+          "yes"
+        ],
+        [
+          "Tees Valley Combined Authority",
+          "no",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "Warrington Borough Council",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "West Midlands Fire and Rescue Authority",
+          "yes",
+          "yes",
+          "18/02/25",
+          "yes"
+        ],
+        [
+          "Wiltshire Council",
+          "no",
+          "no",
+          "27/08/25",
+          "yes"
+        ],
+        [
+          "Worcester City Council",
+          "yes",
+          "yes",
+          "28/02/25",
+          "yes"
+        ],
+        [
+          "York and North Yorkshire Combined Authority",
+          "yes",
+          "yes",
+          "27/02/25",
+          "yes"
+        ]
+      ]
+    },
+    {
+      "backstop": "2026-02-27",
+      "financialYears": "2024/25",
+      "bodyRows": 33,
+      "rows": [
+        [
+          "Name of body",
+          "Draft accounts published by 15 January 2026?",
+          "Audit opinion delivered by 27 February 2026?",
+          "Date audit opinion delivered",
+          "Audit opinion published as of 4 November  2026?"
+        ],
+        [
+          "Basildon Borough Council *",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "Cheltenham Borough Council",
+          "no",
+          "no",
+          "10/06/26",
+          "yes"
+        ],
+        [
+          "Chief Constable of Northumbria",
+          "yes",
+          "no",
+          "27/03/26",
+          "yes"
+        ],
+        [
+          "County Durham and Darlington Fire and Rescue Service",
+          "yes",
+          "yes",
+          "18/02/26, reissued 17/04/26",
+          "yes"
+        ],
+        [
+          "Cumberland Council",
+          "no",
+          "no",
+          "13/03/26",
+          "yes"
+        ],
+        [
+          "East Sussex County Council",
+          "yes",
+          "yes",
+          "25/02/26",
+          "yes"
+        ],
+        [
+          "Gloucester City Council",
+          "no",
+          "no",
+          "05/08/26",
+          "yes"
+        ],
+        [
+          "Gosport Borough Council",
+          "yes",
+          "yes",
+          "19/02/26",
+          "yes"
+        ],
+        [
+          "Hartlepool Development Corporation",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "Huntingdonshire District Council",
+          "yes",
+          "no",
+          "04/03/26",
+          "yes"
+        ],
+        [
+          "Hyndburn Borough Council",
+          "yes",
+          "yes",
+          "26/02/26",
+          "yes"
+        ],
+        [
+          "Lancaster City Council",
+          "yes",
+          "no",
+          "08/05/26",
+          "yes"
+        ],
+        [
+          "Lindsey Marsh Drainage Board",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "London Borough of Merton (Pension fund only  to  the opinion for the main accounts was published by the backstop)",
+          "yes",
+          "yes",
+          "16/02/26",
+          "yes"
+        ],
+        [
+          "Middlesbrough Development Corporation",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "Norfolk County Council (including Norfolk Pension Fund)",
+          "yes",
+          "no",
+          "13/05/26",
+          "yes"
+        ],
+        [
+          "North West Leicestershire District Council",
+          "yes",
+          "no",
+          "12/03/26",
+          "yes"
+        ],
+        [
+          "Norwich City Council",
+          "yes",
+          "no",
+          "23/03/26",
+          "yes"
+        ],
+        [
+          "Nottingham City Council",
+          "yes",
+          "no",
+          "15/04/26",
+          "yes"
+        ],
+        [
+          "Police and Crime Commissioner for Northumbria",
+          "yes",
+          "no",
+          "27/03/26",
+          "yes"
+        ],
+        [
+          "Reading Borough Council",
+          "yes",
+          "yes",
+          "27/02/26",
+          "yes"
+        ],
+        [
+          "Runnymede Borough Council *",
+          "yes",
+          "no",
+          "20/03/26",
+          "yes"
+        ],
+        [
+          "Salisbury City Council",
+          "yes",
+          "n/a",
+          "n/a",
+          "no"
+        ],
+        [
+          "Sheffield City Council",
+          "yes",
+          "no",
+          "27/03/26",
+          "yes"
+        ],
+        [
+          "South Tees Development Corporation",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "Stoke-on-Trent City Council",
+          "yes",
+          "no",
+          "26/03/26",
+          "yes"
+        ],
+        [
+          "Tees Valley Combined Authority",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "Transport for the North",
+          "yes",
+          "no",
+          "27/03/26",
+          "yes"
+        ],
+        [
+          "Warrington Borough Council *",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "West London Waste Authority",
+          "yes",
+          "no",
+          "07/05/26",
+          "yes"
+        ],
+        [
+          "Wigan Council",
+          "yes",
+          "yes",
+          "27/02/26",
+          "yes"
+        ],
+        [
+          "Woking Borough Council *",
+          "yes",
+          "no",
+          "n/a",
+          "no"
+        ],
+        [
+          "Wychavon District Council",
+          "yes",
+          "yes",
+          "27/02/26",
+          "yes"
+        ]
+      ]
+    }
+  ]
+}

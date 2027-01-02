@@ -4,25 +4,33 @@ import {readFileSync, writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-export const AUDIT_DATE = '2026-11-20';
-const ORIGINAL_REVIEW_DATE = '2026-11-18';
+export const AUDIT_DATE = '2027-01-02';
+// Identity evidence keeps the day it was read. The January 2027 edition prints the same labels.
+const EVIDENCE_DATES = ['2026-11-18', '2026-11-20'];
 export const AUDIT_PATHS = ['data/audit/manifest.json', `data/audit/review-${AUDIT_DATE}.json`,
   `data/audit/crosswalk-${AUDIT_DATE}.json`, `data/audit/dry-run-${AUDIT_DATE}.json`,
   `data/audit/values-${AUDIT_DATE}.json`, `data/audit/values-dry-run-${AUDIT_DATE}.json`];
-export const INPUT_PATHS = ['docs/dossier-sources-2026-11/audit-mhclg-tables.json',
+// The November 2026 research table, kept only as the list of firm names that must stay off pages.
+export const FIRM_NAMES_PATH = 'docs/dossier-sources-2026-11/audit-mhclg-tables.json';
+export const INPUT_PATHS = ['data/audit/mhclg-tables-2026-11-30.json',
   'data/council-tax/england-2026-27.json', 'data/registry/councils.json'];
 // The four answer columns, in printed order. The appointed audit firm column is
-// dropped as soon as the research table is read and never enters a value file.
+// dropped by scripts/import-audit-tables.mjs and never enters a file in data/audit/.
 export const ANSWER_KEYS = ['draftAccounts', 'opinionDelivered', 'dateDelivered', 'opinionPublished'];
-const FIRM_COLUMN = 'Appointed audit firm';
+export const FIRM_COLUMN = 'Appointed audit firm';
+export const SOURCE_TABLES = [
+  {backstop: '2024-12-13', financialYears: 'Up to and including 2022/23', bodyRows: 67},
+  {backstop: '2025-02-28', financialYears: '2023/24', bodyRows: 50},
+  {backstop: '2026-02-27', financialYears: '2024/25', bodyRows: 33},
+];
 // The footnote printed below the 27 February 2026 table, retrieved from GOV.UK on
-// 18 November 2026. Its asterisk follows four body labels in that table.
+// 2 January 2027. Its asterisk follows four body labels in that table.
 export const ASTERISK_FOOTNOTE = {
   marker: '*',
   printed: '*These bodies and their appointed audit firms are included on the list because audit opinions from prior years, relating to audits carried out by previous auditors, remained outstanding at the time of the backstop.',
   backstop: '2026-02-27',
   location: 'Paragraph printed immediately after the 27 February 2026 table',
-  retrieved: ORIGINAL_REVIEW_DATE,
+  retrieved: AUDIT_DATE,
 };
 export const BODY_CLASSES = ['county', 'police', 'fire', 'pension-fund', 'combined-authority', 'other'];
 const keys = (value, expected) => {
@@ -43,7 +51,7 @@ function validateEvidence(evidence) {
     assert.equal(url.protocol, 'https:');
     assert(url.hostname.endsWith('.gov.uk') || url.hostname === 'salisburycitycouncil.gov.uk'
       || url.hostname === 'cumberland.moderngov.co.uk', 'Evidence must use an official source');
-    assert([ORIGINAL_REVIEW_DATE, AUDIT_DATE].includes(item.retrieved), 'Unexpected audit evidence retrieval date');
+    assert(EVIDENCE_DATES.includes(item.retrieved), 'Unexpected audit evidence retrieval date');
   }
 }
 
@@ -74,15 +82,11 @@ export function validateAuditReview(review) {
 function validateSource(source) {
   keys(source, ['publisher', 'title', 'url', 'original_sha256', 'published_or_updated', 'data_cut_off',
     'retrieved', 'licence', 'licence_url', 'edition_checked', 'edition_url', 'scope', 'discrepancy', 'transformation', 'tables']);
-  assert.equal(source.published_or_updated, '2026-03-26');
-  assert.equal(source.data_cut_off, '2026-03-09');
-  assert.equal(source.edition_checked, ORIGINAL_REVIEW_DATE);
+  assert.equal(source.published_or_updated, '2026-11-30');
+  assert.equal(source.data_cut_off, '2026-11-04');
+  assert.equal(source.edition_checked, AUDIT_DATE);
   assert.equal(source.licence, 'Open Government Licence v3.0');
-  assert.deepEqual(source.tables, [
-    {backstop: '2024-12-13', financialYears: 'Up to and including 2022/23', bodyRows: 67},
-    {backstop: '2025-02-28', financialYears: '2023/24', bodyRows: 50},
-    {backstop: '2026-02-27', financialYears: '2024/25', bodyRows: 33},
-  ]);
+  assert.deepEqual(source.tables, SOURCE_TABLES);
   for (const [key, value] of Object.entries(source)) if (key !== 'tables') nonempty(value);
 }
 
@@ -102,12 +106,11 @@ function readInputs(root, manifest) {
     return {gss, officialName: council.officialName};
   });
   assert.equal(profiles.length, 296);
-  const tables = audit.tables.slice(1).map((table, index) => {
+  const tables = audit.tables.map((table, index) => {
     assert.equal(table.rows[0][0], 'Name of body');
-    assert(table.rows.every(row => Array.isArray(row) && row.length === 6), 'Unexpected audit table shape');
-    assert.equal(table.rows[0][2], FIRM_COLUMN, 'Audit firm column moved; stop and report');
-    // Drop the firm column here so no later step can read it.
-    const [header, ...body] = table.rows.map(row => row.filter((_, column) => column !== 2));
+    assert(table.rows.every(row => Array.isArray(row) && row.length === 5), 'Unexpected audit table shape');
+    const [header, ...body] = table.rows;
+    assert(!header.includes(FIRM_COLUMN), 'Audit firm column in the table file; stop and report');
     const labels = body.map(row => row[0]);
     assert.equal(labels.length, manifest.source.tables[index].bodyRows);
     assert.equal(new Set(labels).size, labels.length, 'Duplicate source label within table');
@@ -281,7 +284,7 @@ export function auditValuesDryRun(values) {
     profilesByTableCount: [1, 2, 3].map(count => ({tables: count, profiles: values.profiles.filter(profile => profile.entries.length === count).length})),
     byTable, footnote: {printed: values.footnote.printed, retrieved: values.footnote.retrieved,
       profiles: values.profiles.filter(profile => profile.entries.some(entry => entry.asterisk)).map(profile => profile.gss)},
-    excluded: 'The appointed audit firm column is not read into any value file. Answers respond to the dated question in each printed column heading; they are not audit opinion types.'};
+    excluded: 'The appointed audit firm column is not in any value file. Answers respond to the dated question in each printed column heading; they are not audit opinion types.'};
 }
 
 export function loadAuditCrosswalk(root = process.cwd()) {
