@@ -83,4 +83,4 @@ All 150 rows carry the same labels in the same order, so every identity decision
 
 Of the 102 rows the site prints, 19 changed in substance on 14 councils, and 2 (Guildford and Woking) changed only a capital letter. In 17 rows a date of delivery replaces `n/a` and the opinion is now published. In the other 2, Gloucester and Uttlesford on the 13 December 2024 table, the publisher's answer on delivery by the backstop moves from `yes` to `no`; the delivery dates it prints, 27/01/25 and 28/01/25, have not changed and are later than that backstop. `tests/audit-crosswalk.test.ts` lists all 21.
 
-To take a later edition, save the response, update the dates in both scripts, and compare every label before carrying the review forward.
+To take a later edition: save the response; update the dates and the table file name in `scripts/import-audit-tables.mjs` and `scripts/lib/audit-crosswalk.mjs`; run the importer; compare every label before copying the review to its new date; update the manifest's source block, input hash and file names; run `--rebuild`; then update the list of changes in the tests. The importer stops at a firm name the page guard does not know.

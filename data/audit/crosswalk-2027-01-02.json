@@ -13,7 +13,7 @@
     "edition_url": "https://www.gov.uk/government/publications/addressing-the-local-audit-backlog-in-england-non-compliance-lists",
     "scope": "Lists of bodies that did not publish by the relevant backstop, not a census. A missing row is not evidence of anything. Pension fund entries are separate from main council accounts.",
     "discrepancy": "The first table has 67 body rows although publisher prose says 68 bodies. No row is added.",
-    "transformation": "Identity labels and table membership only. No personal names, audit firm names or per-body PSAA values. Labels retain the research spelling; in the Merton pension fund label the original dash is represented by two spaces, to, two spaces. No other label change.",
+    "transformation": "Identity labels, table membership and the four printed answers. No personal names, audit firm names or per-body PSAA values. Labels are as printed in this edition; in the Merton pension fund label the original dash is represented by two spaces, to, two spaces. No other label change.",
     "tables": [
       {
         "backstop": "2024-12-13",

@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {parse, walkSync, ELEMENT_NODE, TEXT_NODE} from 'ultrahtml';
+import {auditFirmNames} from './lib/audit-checks.mjs';
 import {ASTERISK_FOOTNOTE, FIRM_COLUMN, INPUT_PATHS, SOURCE_TABLES} from './lib/audit-crosswalk.mjs';
 
 const RETRIEVED = '2027-01-02';
@@ -36,6 +37,8 @@ const tables = elements(document, ['table']).slice(1).map((table, index) => {
   assert(rows.every(row => row.length === 6) && rows[0][0] === 'Name of body' && rows[0][2] === FIRM_COLUMN, 'Table shape changed');
   assert(rows[0][5].replace(/\s+/g, ' ').endsWith(`published as of ${CUT_OFF_PRINTED}?`), 'Cut-off date differs from the column heading');
   assert.equal(rows.length-1, SOURCE_TABLES[index].bodyRows, 'Row count changed');
+  // The guard that keeps firm names off pages knows only the names it has been given.
+  for (const row of rows.slice(1)) assert(auditFirmNames().includes(row[2]) || row[2].startsWith('No appointed auditor'), `Firm name unknown to the page guard: ${row[0]}`);
   return {...SOURCE_TABLES[index], rows: rows.map(row => row.filter((_, column) => column !== 2))};
 });
 assert.equal(tables.length, 3);

@@ -182,6 +182,8 @@ describe('pinned MHCLG answers through the crosswalk', () => {
       'Woking Borough Council * | 2026-02-27 | No > no',
     ]);
     expect(values.footnote.printed).toBe(previous.footnote.printed);
+    const undated = (tables: Json[]) => tables.map(table => ({...table, questions: {...table.questions, opinionPublished: null}}));
+    expect(undated(values.tables)).toEqual(undated(previous.tables));
     for (const table of values.tables) expect(table.questions.opinionPublished.replace(/\s+/g, ' ')).toMatch(/published as of 4 November 2026\?$/);
     const previousReview = JSON.parse(readFileSync('data/audit/review-2026-11-20.json', 'utf8'));
     expect(data.review.rows).toEqual(previousReview.rows);
