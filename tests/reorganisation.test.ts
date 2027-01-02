@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
+import {withoutCitedTitles} from '../scripts/lib/reorganisation-checks.mjs';
 import {panelView, templates, windowState, reorganisationFor, reorganisationData, reorganisationSources, validateReorganisation} from '../src/lib/reorganisation';
 describe('the sourced panel loader', () => {
   it('joins 184 pages and omits counties and councils outside the programme', () => {
@@ -80,4 +81,17 @@ it('cites each page that says the letter is not a final decision', () => {
     return [c.source, c.pages ?? [c.page]];
   }));
   expect(pages).toEqual({S6:[9,10],S7:[6],S8:[11,12],S9:[6,7],S10:[6,7],S20:[9,10],S21:[13]});
+});
+
+it('exempts a spaced hyphen only in a cited title that links to its own document', () => {
+  const spaced = /\x20-\x20/;
+  const cited = Object.values(reorganisationSources).filter(s => spaced.test(s.title));
+  expect(cited.map(s => s.id)).toEqual(['S23:worcestershire']);
+  const {title,url} = cited[0];
+  const check = (html: string) => spaced.test(withoutCitedTitles(html,reorganisationSources));
+  expect(check(`<a href="${url}">${title}</a>`)).toBe(false);
+  expect(check(`<a href="${url}" data-astro-cid-x>${title}</a>`)).toBe(false);
+  expect(check(`<p>${title}</p>`)).toBe(true);
+  expect(check(`<a href="/other/">${title}</a>`)).toBe(true);
+  expect(check(`<a href="${url}">${title}</a> our words\x20-\x20here`)).toBe(true);
 });

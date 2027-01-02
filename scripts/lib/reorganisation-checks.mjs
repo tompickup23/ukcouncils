@@ -3,12 +3,21 @@ import {join} from 'node:path';
 import {outsideReorganisation} from './held-wording.mjs';
 const text = html => html.replace(/<[^>]*>/g,' ').replace(/&#39;|&#x27;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const panel = html => /<section\b[^>]*\bid="reorganisation"[^>]*>[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+const literal=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/**
+ * A cited document keeps its publisher's own title, which may hold a spaced hyphen. This removes such a title
+ * only where it is the whole text of a link to that document, so the site's own words are still checked.
+ */
+export function withoutCitedTitles(html,sources) {
+  return Object.values(sources).filter(s=>/\x20-\x20/.test(s.title))
+    .reduce((out,s)=>out.replace(new RegExp(`(<a href="${literal(s.url)}"[^>]*>)${literal(s.title)}</a>`,'g'),'$1</a>'),html);
+}
+export const reorganisationSources=root=>JSON.parse(readFileSync(join(root,'data/reorganisation/sources.json'),'utf8'));
 export function reorganisationChecks(root,dist) {
+  const sources=reorganisationSources(root);
   const data=JSON.parse(readFileSync(join(root,'data/reorganisation/areas.json'),'utf8'));
   const registry=JSON.parse(readFileSync(join(root,'data/registry/councils.json'),'utf8')).councils;
   const tax=JSON.parse(readFileSync(join(root,'data/council-tax/england-2026-27.json'),'utf8')).authorities;
-  // A cited document keeps its publisher's own title, so titles are removed before the dash check.
-  const titles=Object.values(JSON.parse(readFileSync(join(root,'data/reorganisation/sources.json'),'utf8'))).map(s=>s.title).filter(t=>/\x20-\x20/.test(t));
   const failures=[];const check=(ok,message)=>{if(!ok)failures.push(message);};
   const expected=new Map(data.areas.flatMap(a=>a.councils.filter(c=>c.role!=='county').map(c=>[c.gss,a])));
   const counts={areas:data.areas.length,panels:0,absent:0,counties:0,documentsOnly:0,maps:0,rails:0,steps:0,status:{}};
@@ -29,7 +38,7 @@ export function reorganisationChecks(root,dist) {
     check(p.includes(`data-reorganisation-panel="${area.id}"`)&&p.includes(`data-reorganisation-status="${area.status}"`),`Panel identity ${c.slug}`);
     const prose=p.replace(/<p\b[^>]*class="source-line[^\"]*"[^>]*>[\s\S]*?<\/p>/g,'');
     check(!/£|%|population|saving|cost|funding|cancel|scrap|delay|chaos|blow|U-turn/i.test(text(prose)),`Restricted panel wording ${c.slug}`);
-    check(!/[\u2013\u2014]|&(?:m|n)dash;|&#821[12];|\x20-\x20/.test(titles.reduce((html,title)=>html.replaceAll(`>${title}</a>`,'></a>'),p)),`Panel house style ${c.slug}`);
+    check(!/[\u2013\u2014]|&(?:m|n)dash;|&#821[12];|\x20-\x20/.test(withoutCitedTitles(p,sources)),`Panel house style ${c.slug}`);
     check(!/<script|<astro-island/.test(p),`Static panel ${c.slug}`);
     const drawer = /<details\b[^>]*data-reorganisation-drawer[^>]*>[\s\S]*?<\/details>/.exec(p)?.[0] ?? '';
     check((p.match(/<details\b/g) ?? []).length === 1 && drawer !== '' && !/<details\b[^>]*\bopen(?:[\s=>])/.test(drawer),`Closed evidence drawer ${c.slug}`);
