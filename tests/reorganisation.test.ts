@@ -101,7 +101,7 @@ it('dates the Oxfordshire decision by the letter that replaced the first one', (
     const view = panelView(gss)!;
     expect(view.status[0]).toMatchObject({text:'On 23 November 2026 the government said it is minded to implement',pages:[1,2],also:[{source:'S24'}]});
     expect(view.status[0].quote).toMatch(/^the three-unitary option .* on the basis of the intended 49-parish Greater Oxford geography$/);
-    expect(view.status[1]).toMatchObject({text:'This replaced the decision the government announced on 29 October 2026.',page:2});
+    expect(view.status[1]).toMatchObject({text:'The minded to decision of 23 November 2026 replaced the one the government announced on 29 October 2026.',page:2});
     expect(view.rail.find(s => s.step === 'minded-to')!.date).toBe('2026-11-23');
   }
   const others = reorganisationData.areas.filter(a => a.mindedTo?.replaces).map(a => a.id);

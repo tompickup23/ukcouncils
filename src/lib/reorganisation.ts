@@ -72,7 +72,7 @@ export const templates = {
   order: 'Under the Surrey (Structural Changes) Order 2026 (SI 2026/264), on 1 April 2027 the district of {name} is abolished as a local government area and {orderName} is wound up and dissolved. {successor} becomes the council for the area.',
   minded: 'On {date} the government said it is minded to implement',
   modification: 'The letter says that, to achieve this, the Secretary of State would implement',
-  replaces: 'This replaced the decision the government announced on {date}.',
+  replaces: 'The minded to decision of {date} replaced the one the government announced on {previous}.',
   // Dates only, with no tense, so the line is as true after the window closes as before.
   window: 'From {opens} to {closes}',
   statutory: 'The letter says this is not a final decision, and that it does not itself establish any new council or alter any boundary.',
@@ -112,7 +112,7 @@ export function panelView(gss: string, today = londonToday()) {
     if (area.order) status.push({...claim('status',fillTemplate(templates.order,{name,orderName:council.orderName!,successor:council.successor!}), 'S12',council.orderPage), article:`${council.orderArticle}(5) and ${council.orderArticle}(2)`});
     else if (area.mindedTo) {
       status.push({...claim('status',fillTemplate(templates.minded,{date:longDate(area.mindedTo.date)!}),area.mindedTo.source,area.mindedTo.pages ? undefined : 1,area.mindedTo.quote),pages:area.mindedTo.pages,also:area.mindedTo.also});
-      if (area.mindedTo.replaces) status.push({...claim('replaces',fillTemplate(templates.replaces,{date:longDate(area.mindedTo.replaces.date)!}),area.mindedTo.replaces.source,area.mindedTo.replaces.page),also:area.mindedTo.also});
+      if (area.mindedTo.replaces) status.push({...claim('replaces',fillTemplate(templates.replaces,{date:longDate(area.mindedTo.date)!,previous:longDate(area.mindedTo.replaces.date)!}),area.mindedTo.replaces.source,area.mindedTo.replaces.page),also:area.mindedTo.also});
       if (area.mindedTo.modification) status.push(claim('modification',templates.modification,area.mindedTo.modification.source,area.mindedTo.modification.page,area.mindedTo.modification.quote));
       const {source,statusPage,statutoryPage} = area.mindedTo;
       status.push(statusPage === statutoryPage ? claim('statutory',templates.statutory,source,statutoryPage)
