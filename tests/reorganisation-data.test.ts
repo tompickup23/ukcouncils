@@ -31,7 +31,7 @@ describe('the reviewed reorganisation sources', () => {
       }
     }
     expect(Object.fromEntries(['order','minded-to','withdrawn-2026-10','withdrawn-2026-09','undecided'].map(s=>[s,data.areas.filter(a=>a.status===s).length])))
-      .toEqual({order:1,'minded-to':5,'withdrawn-2026-10':9,'withdrawn-2026-09':4,undecided:2});
+      .toEqual({order:1,'minded-to':7,'withdrawn-2026-10':9,'withdrawn-2026-09':2,undecided:2});
   });
   it('has a named source and location for every imported claim', () => {
     function walk(value: unknown) {
@@ -50,16 +50,23 @@ describe('the reviewed reorganisation sources', () => {
       expect(quote.text).not.toMatch(/[\u2013\u2014]|£|%|population|saving|cost|funding/i);
     }
   });
-  it('keeps Lancashire documents only and representation dates absent', () => {
+  it('keeps Lancashire documents only and dates every representation window from two sources', () => {
     const lancashire=data.areas.filter(a=>a.documentsOnly);
     expect(lancashire).toHaveLength(1);
     expect(lancashire[0].councils.filter(c=>c.role!=='county')).toHaveLength(14);
     expect(lancashire[0].proposals).toEqual([]);
     expect(lancashire[0].quotes).toEqual([]);
     expect(lancashire[0].timeline.map(t=>t.date)).toEqual(['2025-02-05','2026-02-05','2026-07-16','2026-10-29']);
-    for(const area of data.areas) if(area.window) {
-      expect(area.window.opens).toBeNull(); expect(area.window.closes).toBeNull();
-    }
+    const windows=Object.fromEntries(data.areas.filter(a=>a.window).map(a=>[a.id,[a.window!.opens,a.window!.closes]]));
+    const november=['2026-11-23','2026-12-14'], december=['2026-12-10','2027-01-12'];
+    expect(windows).toEqual({
+      'east-sussex-and-brighton-and-hove':november,gloucestershire:november,oxfordshire:november,warwickshire:november,worcestershire:november,
+      'essex-southend-on-sea-and-thurrock':december,'hampshire-isle-of-wight-portsmouth-and-southampton':december,
+    });
+    const programme=readFileSync(resolve('docs/reorganisation-sources/text/S1.txt'),'utf8');
+    expect(programme).toContain('The representation period runs from 23 November to 14 December 2026.');
+    expect(programme).toContain('The representation period runs from 10 December 2026 to 12 January 2027.');
+    for(const area of data.areas) if(area.window) expect(area.window.also.map(c=>c.source)).toEqual(['S1']);
   });
 });
 

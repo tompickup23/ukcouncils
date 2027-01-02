@@ -13,7 +13,15 @@ API = RAW / 'mhclg/govuk-content-api'
 TEXT = ROOT / 'docs/reorganisation-sources/text'
 OUT = ROOT / 'data/reorganisation'
 MHCLG = 'Ministry of Housing, Communities and Local Government'
-CHECKED = '2026-11-09'
+NEW = RAW / 'mhclg/2027-01-02'
+PARLIAMENT = RAW / 'parliament'
+# The day MHCLG's list of programme announcements and the 21 area pages were last read.
+CHECKED = '2027-01-02'
+# The day the legislation.gov.uk feeds were last read. The site was offline on 2 January 2027,
+# so this date moves only when the four L1 feeds are fetched again.
+ORDERS_CHECKED = '2026-11-09'
+# The day the documents saved before the January 2027 check were fetched.
+FIRST_RETRIEVED = '2026-11-09'
 
 def require(condition, message):
     if not condition:
@@ -28,7 +36,7 @@ for line in (RAW / 'SHA256SUMS').read_text().splitlines():
     path = RAW / name
     require(path.is_file() and digest(path) == expected, f'Hash mismatch: {name}')
     manifest[path.resolve()] = expected
-require(len(manifest) == 132, 'Expected the 132 reviewed source files')
+require(len(manifest) == 174, 'Expected the 174 reviewed source files')
 
 def read(path):
     require(path.resolve() in manifest, f'Unregistered source: {path}')
@@ -42,8 +50,9 @@ texts = {}
 
 def source(id, path, title, date, url, publisher=MHCLG, **extra):
     require(path.resolve() in manifest, f'Unregistered source: {path}')
+    retrieved = CHECKED if NEW in path.parents or PARLIAMENT in path.parents else FIRST_RETRIEVED
     value = dict(id=id, publisher=publisher, title=title, date=date, url=url,
-                 file=str(path.relative_to(ROOT)), sha256=digest(path), retrieved=CHECKED, **extra)
+                 file=str(path.relative_to(ROOT)), sha256=digest(path), retrieved=retrieved, **extra)
     sources[id] = value
     return id
 
@@ -56,10 +65,10 @@ def api_source(id, path, date=None):
     sources[id]['text'] = textname
     return doc
 
-def pdf_source(id, filename, publication, date):
-    parent = read(API / 'publications' / (publication + '.json'))
+def pdf_source(id, filename, publication, date, folder=RAW / 'mhclg'):
+    parent = read(NEW / (publication + '.json') if folder == NEW else API / 'publications' / (publication + '.json'))
     attachment = next(a for a in parent['details']['attachments'] if a['url'].split('/')[-1] == filename)
-    return source(id, RAW / 'mhclg' / filename, attachment['title'], date, attachment['url'],
+    return source(id, folder / filename, attachment['title'], date, attachment['url'],
                   parent=parent['title'], parentUrl='https://www.gov.uk'+parent['base_path'],
                   pages=attachment.get('number_of_pages'))
 
@@ -74,7 +83,9 @@ def page(id, number):
 def citation(id, location, page_number=None):
     return {'source': id, 'paragraph': location, **({'page': page_number} if page_number else {})}
 
-api_source('S1', API/'collections/policy.json', '2026-10-29')
+# MHCLG moved the programme timeline to this page on 23 November 2026.
+S1 = api_source('S1', NEW/'list-of-programme-announcements.json', '2026-12-10')
+require(S1['public_updated_at'][:10] == '2026-12-10', 'S1 edition mismatch')
 api_source('S3', API/'publications/local-government-reorganisation-invitation-to-local-authorities-in-two-tier-areas.json', '2025-02-05')
 api_source('S11', API/'publications/local-government-reorganisation-moves-forward-in-five-counties.json', '2026-10-29')
 api_source('S16', API/'publications/local-government-reorganisation-decision-letters-to-council-leaders.json', '2026-07-16')
@@ -90,6 +101,36 @@ minded = [
 ]
 for _, sid, filename, _, _, _ in minded:
     pdf_source(sid, filename, 'local-government-reorganisation-minded-to-decision-letters-to-council-leaders', '2026-10-29')
+december = [
+ ('essex-southend-on-sea-and-thurrock', 'S20', 'Local_government_reorganisation_-_minded_to_decision_letter_Essex__Southend-on-Sea_and_Thurrock.pdf', 9, 10, ['West Essex', 'North east Essex', 'Mid Essex', 'South west Essex', 'South east Essex']),
+ ('hampshire-isle-of-wight-portsmouth-and-southampton', 'S21', 'Local_government_reorganisation_-_minded_to_decision_letter_-_Hampshire_Isle_of_Wight_Portsmouth_Southampton.pdf', 13, 13, ['North Hampshire', 'Mid Hampshire', 'South east Hampshire', 'South west Hampshire']),
+]
+for _, sid, filename, _, _, _ in december:
+    pdf_source(sid, filename, 'minded-to-decision-letters-10-december-2026', '2026-12-10', NEW)
+statement = read(PARLIAMENT/'hcws568-2026-12-10.json')['value']
+require(statement['uin'] == 'HCWS568' and statement['dateMade'][:10] == '2026-12-10', 'HCWS568 mismatch')
+source('S22', PARLIAMENT/'hcws568-2026-12-10.json', 'Local Government Reorganisation, written statement HCWS568', '2026-12-10',
+       'https://questions-statements.parliament.uk/written-statements/detail/2026-12-10/hcws568', 'UK Parliament', text='S22.txt')
+texts['S22.txt'] = plain(statement['text'])
+# Representation windows: the letter that dates each one, its page, and its sentence.
+november_sentence = 'Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.'
+windows = {
+ 'east-sussex-and-brighton-and-hove': ('S23:east-sussex-and-brighton-and-hove', 'East_Sussex_and_Brighton_and_Hove', 2),
+ 'gloucestershire': ('S23:gloucestershire', 'Gloucestershire', 1),
+ 'oxfordshire': ('S23:oxfordshire', 'Oxfordshire', 2),
+ 'warwickshire': ('S23:warwickshire', 'Warwickshire', 1),
+ 'worcestershire': ('S23:worcestershire', 'Worcestershire', 1),
+}
+for sid, place, _ in windows.values():
+    pdf_source(sid, f'Local_government_reorganisation_-_representations_letter_to_{place}_leaders.pdf',
+               'letters-november-2026-representations-process', '2026-11-23', NEW)
+windows = {slug: (sid, number, '2026-11-23', '2026-12-14', november_sentence) for slug, (sid, _, number) in windows.items()}
+windows['essex-southend-on-sea-and-thurrock'] = ('S20', 9, '2026-12-10', '2027-01-12',
+    'Responses can be made from today until 23:59 on 12 January 2027.')
+windows['hampshire-isle-of-wight-portsmouth-and-southampton'] = ('S21', 13, '2026-12-10', '2027-01-12',
+    'The representation period will run from 10 December 2026 until 23:59 on 12 January 2027, a period of approximately four and a half weeks.')
+require('The representation period runs from 23 November to 14 December 2026.' in texts['S1.txt'], 'S1 November window mismatch')
+require('The representation period runs from 10 December 2026 to 12 January 2027.' in texts['S1.txt'], 'S1 December window mismatch')
 source('S12', RAW/'legislation/uksi-2026-264-made.pdf', 'The Surrey (Structural Changes) Order 2026',
        '2026-03-09', 'https://www.legislation.gov.uk/uksi/2026/264/contents/made', 'legislation.gov.uk', pages=32)
 pdf_source('S13', 'Local_government_reorganisation_-_programme_review_and_decisions_withdrawal_letter_to_Surrey_leaders.pdf',
@@ -110,7 +151,7 @@ for kind, year in [('uksi',2026),('ukdsi',2026),('uksi',2025),('ukdsi',2025)]:
         url=f'https://www.legislation.gov.uk/{kind}/{year}/data.feed?title=structural%20changes'))
 source('L1', ROOT/feeds[0]['file'],
     'UK Statutory Instruments and UK Draft Statutory Instruments, 2025 and 2026, titles containing Structural Changes',
-    CHECKED, feeds[0]['url'], 'legislation.gov.uk', files=feeds)
+    ORDERS_CHECKED, feeds[0]['url'], 'legislation.gov.uk', files=feeds)
 
 registry = json.loads((ROOT/'data/registry/councils.json').read_text())['councils']
 counties = read(RAW/'ukplaces/county-councils.json')
@@ -148,8 +189,8 @@ for slug, proposal_count in zip(slugs, expected):
     if slug == 'oxfordshire':
         councils.append(dict(gss='E06000037', role='unitary', via='S8', **citation('S8', 'Addressees', 1)))
     documents_only = slug.startswith('lancashire')
-    match = next((m for m in minded if m[0] == slug), None)
-    status = 'order' if slug=='surrey' else 'minded-to' if match else 'undecided' if slug in ['cambridgeshire-and-peterborough','west-sussex'] else 'withdrawn-2026-09' if slug in ['essex-southend-on-sea-and-thurrock','hampshire-isle-of-wight-portsmouth-and-southampton','norfolk','suffolk'] else 'withdrawn-2026-10'
+    match = next((m for m in minded + december if m[0] == slug), None)
+    status = 'order' if slug=='surrey' else 'minded-to' if match else 'undecided' if slug in ['cambridgeshire-and-peterborough','west-sussex'] else 'withdrawn-2026-09' if slug in ['norfolk','suffolk'] else 'withdrawn-2026-10'
     consult = 'norfolk-and-suffolk' if slug in ['norfolk','suffolk'] else 'east-sussex-and-brighton-and-hove-and-west-sussex' if slug in ['east-sussex-and-brighton-and-hove','west-sussex'] else slug
     proposal_id = 'S15:'+slug
     consultation = api_source(proposal_id, API/'consultations'/f'att-{consult}.json')
@@ -187,20 +228,32 @@ for slug, proposal_count in zip(slugs, expected):
     if documents_only:
         for sid, kind in [('S16:lancashire','decision'),('S4','withdrawn')]:
             timeline.append(dict(date=sources[sid]['date'],kind=kind,label=sources[sid]['title'],**citation(sid,'Title',1)))
-        area['lancashireRule'] = {'checked':CHECKED, 'documentsOnly':True, 'statusCheckSources':['S17','S18']}
+        area['lancashireRule'] = {'checked':FIRST_RETRIEVED, 'documentsOnly':True, 'statusCheckSources':['S17','S18']}
     if match:
-        _, sid, _, window_page, statutory_page, names = match
-        quote = re.search(r'minded to implement (.*?)(?:\.(?:\s|$))', page(sid,1))
+        _, sid, _, _, statutory_page, names = match
+        # The Hampshire letter's sentence runs on into the reasons, so its quotation stops at the councils.
+        ending = r'(?= \(known locally)' if sid=='S21' else r'(?:\.(?:\s|$))'
+        quote = re.search(r'minded to implement (.*?)' + ending, page(sid,1))
         require(quote is not None, f'Missing minded to source line: {slug}')
-        area['mindedTo'] = dict(date='2026-10-29', quote=quote[1], newCouncils=names, statutoryPage=statutory_page, **citation(sid,'Minded to decision',1))
+        area['mindedTo'] = dict(date=sources[sid]['date'], quote=quote[1], newCouncils=names, statutoryPage=statutory_page, **citation(sid,'Minded to decision',1))
         page(sid,statutory_page)
-        window_source = sid if window_page else 'S11'
-        window_quote = 'This representation period will be for a minimum of three weeks.' if window_page else 'There will be a period of three weeks minimum for further representations before final decisions are taken.'
-        if window_page: require(window_quote in page(sid,window_page), f'Window quote mismatch: {slug}')
-        else: require(window_quote in texts[sources['S11']['text']], 'S11 window quote mismatch')
-        area['window'] = dict(opens=None,closes=None,minimum='three weeks',quote=window_quote,**citation(window_source,'Representation period',window_page))
+        if sid=='S21':
+            change = re.search(r'To achieve this, the Secretary of State would implement (.*?)\. ', page(sid,1))
+            require(change is not None, 'Missing Hampshire modification line')
+            area['mindedTo']['modification'] = dict(quote=change[1],**citation(sid,'Minded to decision',1))
+        if match in december:
+            area['mindedTo']['also'] = [citation('S22','New minded to decisions')]
+            require('we are minded to implement' in texts['S22.txt'], 'S22 minded to mismatch')
+        window_source, window_page, opens, closes, window_quote = windows[slug]
+        require(window_quote in page(window_source,window_page), f'Window quote mismatch: {slug}')
+        area['window'] = dict(opens=opens,closes=closes,quote=window_quote,also=[citation('S1','Programme announcements')],
+                              **citation(window_source,'Representation period',window_page))
         area['vesting'] = dict(month='2029-04',basis='timetable',**citation(sid,'Timetable',1))
+        if match in december:
+            require('vesting day on 1 April 2029' in page('S5',2), 'S5 timetable mismatch')
+            area['vesting']['also'] = [citation('S5','Timetable',2)]
         area['quotes'] = [dict(text=quote[1],**citation(sid,'Minded to decision',1)), dict(text=window_quote,**citation(window_source,'Representation period',window_page))]
+        if sid=='S21': area['quotes'].append(dict(text=change[1],**citation(sid,'Minded to decision',1)))
     elif slug=='surrey':
         for n in range(1,5):page('S12',n)
         area['order'] = dict(si='2026/264',title=sources['S12']['title'],made='2026-03-09',inForce='2026-03-10',abolition='2027-04-01',source='S12',articles={})
@@ -241,7 +294,7 @@ all_codes=[c['gss'] for a in areas for c in a['councils']]
 require(len(all_codes)==205 and len(set(all_codes))==205, 'Council count or duplicate GSS')
 require(sum(c['role']=='county' for a in areas for c in a['councils'])==21, 'County count mismatch')
 from collections import Counter
-require(dict(Counter(a['status'] for a in areas))=={'order':1,'minded-to':5,'withdrawn-2026-10':9,'withdrawn-2026-09':4,'undecided':2}, 'Status count mismatch')
+require(dict(Counter(a['status'] for a in areas))=={'order':1,'minded-to':7,'withdrawn-2026-10':9,'withdrawn-2026-09':2,'undecided':2}, 'Status count mismatch')
 for a in areas:
     for q in a['quotes']:
         require(not re.search(r'[\u2013\u2014]|\x20-\x20',q['text']), f'Dash in quote: {a["id"]}')
@@ -251,5 +304,5 @@ OUT.mkdir(parents=True,exist_ok=True)
 TEXT.mkdir(parents=True,exist_ok=True)
 for name,text in texts.items():(TEXT/name).write_text(text+'\n')
 (OUT/'sources.json').write_text(json.dumps(sources,indent=2,ensure_ascii=False)+'\n')
-(OUT/'areas.json').write_text(json.dumps(dict(checked=CHECKED,programmeSource='S1',areas=areas),indent=2,ensure_ascii=False)+'\n')
-print('Verified 132 hashes; 21 areas; 204 invited councils plus West Berkshire; 184 council pages.')
+(OUT/'areas.json').write_text(json.dumps(dict(checked=CHECKED,ordersChecked=ORDERS_CHECKED,programmeSource='S1',areas=areas),indent=2,ensure_ascii=False)+'\n')
+print('Verified 174 hashes; 21 areas; 204 invited councils plus West Berkshire; 184 council pages.')

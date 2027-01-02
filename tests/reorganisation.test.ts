@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {describe, expect, it} from 'vitest';
-import {panelView, templates, reorganisationFor, reorganisationData, reorganisationSources, validateReorganisation} from '../src/lib/reorganisation';
+import {panelView, templates, windowState, reorganisationFor, reorganisationData, reorganisationSources, validateReorganisation} from '../src/lib/reorganisation';
 describe('the sourced panel loader', () => {
   it('joins 184 pages and omits counties and councils outside the programme', () => {
     const councils = reorganisationData.areas.flatMap(a => a.councils);
@@ -41,15 +41,27 @@ it('omits the rail for every documents only council and keeps the other rails', 
   }
 });
 
-it('takes the order absence date from the checked data date', () => {
-  const checked = reorganisationData.checked;
+it('takes the order absence date from the legislation.gov.uk check date', () => {
+  const checked = reorganisationData.ordersChecked;
   try {
-    reorganisationData.checked = '2026-11-10';
+    reorganisationData.ordersChecked = '2026-11-10';
     expect(panelView('E07000078')!.rail.find(step => step.step === 'order')!.text)
       .toBe('None made by 10 November 2026');
     expect(panelView('E07000217')!.rail.find(step => step.step === 'order')!.text).toBe('Made');
     expect(panelView('E07000117')!.rail).toEqual([]);
   } finally {
-    reorganisationData.checked = checked;
+    reorganisationData.ordersChecked = checked;
+  }
+});
+
+it('keeps the same words either side of the closing date and moves only the marker', () => {
+  expect(windowState('2027-01-12','2027-01-12')).toBe('current');
+  expect(windowState('2027-01-12','2027-01-13')).toBe('done');
+  for (const gss of ['E07000066', 'E06000046']) {
+    const open = panelView(gss,'2027-01-12')!, closed = panelView(gss,'2027-01-13')!;
+    const words = (view: typeof open) => [...view.status,...view.rail].map(c => `${c.text} ${c.quote ?? ''}`);
+    expect(words(open)).toEqual(words(closed));
+    expect(open.rail.find(s => s.step === 'window')).toMatchObject({text:'From 10 December 2026 to 12 January 2027',state:'current'});
+    expect(closed.rail.find(s => s.step === 'window')!.state).toBe('done');
   }
 });

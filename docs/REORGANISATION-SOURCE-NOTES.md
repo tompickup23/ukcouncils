@@ -253,3 +253,28 @@ Names after the refresh are the same as before it (section 8), so the join is th
 ## 10. Reproducing
 
 Every fetch used `curl` with a plain user agent; GOV.UK pages were fetched from the Content API. The county council's document store (`council.lancashire.gov.uk/documents/...`) answered scripts with an Azure WAF challenge page, so the Cabinet PDFs were not saved; the agenda and minutes pages (`ieListDocuments.aspx`), which carry the minute text, were saved instead and read in the app's browser. Commands, in order: the GOV.UK search API query in section 1; Content API fetches of the 21 collections, S1, the publications and consultations; `curl -O` of every PDF attachment listed in those JSON files; legislation.gov.uk `made/data.xml`, the PDF and the changes feed; UK Places `places.json`; then the join and comparison scripts, which read only the saved files and the two registries. The comparisons are reproducible from the TSV files and the saved raw files.
+
+## 11. Update of 2 January 2027
+
+Sections 1 to 10 record the position on 9 November 2026 and are kept as written. This section records what changed. New files are under `raw/mhclg/2027-01-02/` and `raw/parliament/`, fetched on 2 January 2027 and added to `SHA256SUMS` (now 174 files).
+
+**S1 now points at another page.** On 23 November 2026 MHCLG moved the programme timeline and "The current position" from the policy and programme updates page to [Local government reorganisation: list of programme announcements](https://www.gov.uk/guidance/local-government-reorganisation-list-of-programme-announcements), last updated 10 December 2026. The old page no longer holds either, so S1 is now the list.
+
+**Two more minded to decisions, 10 December 2026.** S1: "Seven areas have minded to decisions, subject to representations before final decisions" and "Thirteen areas remain under review."
+
+| Area | Letter | Minded to (page 1) | Window | Statutory wording |
+|---|---|---|---|---|
+| Essex, Southend-on-Sea and Thurrock | S20, 10 pages | "currently minded to implement the five unitary proposal originally submitted by Basildon Borough Council" and nine other named councils | page 9, "Responses can be made from today until 23:59 on 12 January 2027." | page 10 |
+| Hampshire, Isle of Wight, Portsmouth and Southampton | S21, 14 pages | "currently minded to implement a 5-unitary model informed by the proposal put forward by Eastleigh Borough Council" and six other named councils. To achieve this, the Secretary of State "would implement the 5-unitary proposal submitted by Basingstoke and Deane Borough Council, New Forest District Council and Test Valley Borough Council", with modifications for seven parishes | page 13, "The representation period will run from 10 December 2026 until 23:59 on 12 January 2027" | page 13 |
+
+Second sources: the written statement HCWS568 of 10 December 2026 (S22) for both decisions ("we are minded to implement, subject to a representations process and Parliamentary approval") and for the window ("This representations period will open today, and close on 12 January"); S1 for the window ("The representation period runs from 10 December 2026 to 12 January 2027."). Both letters give "vesting in April 2029" on page 1; S5 page 2 gives "vesting day on 1 April 2029" for the same areas.
+
+**The November window.** The five areas of section 4 have dates. Each letter of 23 November 2026 (S23) says "Responses can be made from 23 November 2026 until 23:59 on 14 December 2026.": East Sussex page 2, Gloucestershire page 1, Oxfordshire page 2, Warwickshire page 1, Worcestershire page 1. S1 gives the same dates. MHCLG's seven call for evidence pages carry the same opening and closing dates in their own date fields (`calls-for-evidence/`).
+
+**All 21 area pages** were fetched again and compared with the files of 9 November. Fourteen have the same text. Seven changed: the five November areas and the two December areas, each for the events above. Cambridgeshire, Norfolk, Suffolk and West Sussex are still under review, as are the nine areas withdrawn on 29 October 2026.
+
+**Orders: not rechecked at legislation.gov.uk.** On 2 January 2027 the whole site answered with a 503 notice: "We have temporarily taken the site down", with an update promised "on Monday at 3pm". The L1 feeds are therefore still those of 9 November 2026, and the pages give that date for orders separately (`ordersChecked`). As a cross check, UK Parliament's statutory instruments register, searched for "Structural Changes" on 2 January 2027 (`raw/parliament/statutory-instruments-structural-changes-search.json`), lists one structural changes order for an area in the programme, the Surrey order laid in draft on 14 January 2026, and the Surrey pensions order. It also lists one England wide instrument later than the feeds: the Local Government (Structural Changes) (Miscellaneous Amendments and Modification) Regulations 2026, SI 2026/1262, made 30 November 2026. Its text has not been read.
+
+To finish: when legislation.gov.uk is back, fetch the four feeds and the changes feed for SI 2026/264, read SI 2026/1262, replace the files and hashes, move `ORDERS_CHECKED` and run the importer.
+
+**Words that outlast the window.** The window line is two dates with no tense. Only the marker on the rail moves, from the London calendar date of the build (`windowState`).

@@ -2,12 +2,12 @@
   "S1": {
     "id": "S1",
     "publisher": "Ministry of Housing, Communities and Local Government",
-    "title": "Local government reorganisation: Policy and programme updates",
-    "date": "2026-10-29",
-    "url": "https://www.gov.uk/government/collections/local-government-reorganisation-policy-and-programme-updates",
-    "file": "docs/reorganisation-sources/raw/mhclg/govuk-content-api/collections/policy.json",
-    "sha256": "4bee04a206a77fc4e078966be7c1094766eee59841c80c18f1d6e6386aee2fde",
-    "retrieved": "2026-11-09",
+    "title": "Local government reorganisation: list of programme announcements",
+    "date": "2026-12-10",
+    "url": "https://www.gov.uk/guidance/local-government-reorganisation-list-of-programme-announcements",
+    "file": "docs/reorganisation-sources/raw/mhclg/2027-01-02/list-of-programme-announcements.json",
+    "sha256": "c8d93c35e3ac6d58ad5756c1a259c85c42402e3d2197f5e25f8452d6ba397de5",
+    "retrieved": "2027-01-02",
     "text": "S1.txt"
   },
   "S3": {
@@ -90,8 +90,7 @@
     "pages": 11,
     "pageTexts": {
       "1": "Local_government_reorganisation_-_minded_to_decision_letter_to_East_Sussex_and_Brighton_and_Hove_council_leaders.p1.txt",
-      "10": "Local_government_reorganisation_-_minded_to_decision_letter_to_East_Sussex_and_Brighton_and_Hove_council_leaders.p10.txt",
-      "9": "Local_government_reorganisation_-_minded_to_decision_letter_to_East_Sussex_and_Brighton_and_Hove_council_leaders.p9.txt"
+      "10": "Local_government_reorganisation_-_minded_to_decision_letter_to_East_Sussex_and_Brighton_and_Hove_council_leaders.p10.txt"
     }
   },
   "S7": {
@@ -161,6 +160,132 @@
     "pageTexts": {
       "1": "Local_government_reorganisation_-_minded_to_decision_letter_to_Worcestershire_council_leaders.p1.txt",
       "7": "Local_government_reorganisation_-_minded_to_decision_letter_to_Worcestershire_council_leaders.p7.txt"
+    }
+  },
+  "S20": {
+    "id": "S20",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "title": "Local government reorganisation: minded to decision letter to Essex, Southend-on-Sea and Thurrock council leaders",
+    "date": "2026-12-10",
+    "url": "https://assets.publishing.service.gov.uk/media/6b1aa326984d0a9fa8f8b386/Local_government_reorganisation_-_minded_to_decision_letter_Essex__Southend-on-Sea_and_Thurrock.pdf",
+    "file": "docs/reorganisation-sources/raw/mhclg/2027-01-02/Local_government_reorganisation_-_minded_to_decision_letter_Essex__Southend-on-Sea_and_Thurrock.pdf",
+    "sha256": "c2e37b3b7c2daf3ab8d2ba71b68316918c17fcbbd6bdc02735410f45d6a8f486",
+    "retrieved": "2027-01-02",
+    "parent": "Local government reorganisation: minded to decision letters to council leaders 10 December 2026",
+    "parentUrl": "https://www.gov.uk/government/publications/local-government-reorganisation-minded-to-decision-letters-to-council-leaders-10-december-2026",
+    "pages": 10,
+    "pageTexts": {
+      "1": "Local_government_reorganisation_-_minded_to_decision_letter_Essex__Southend-on-Sea_and_Thurrock.p1.txt",
+      "10": "Local_government_reorganisation_-_minded_to_decision_letter_Essex__Southend-on-Sea_and_Thurrock.p10.txt",
+      "9": "Local_government_reorganisation_-_minded_to_decision_letter_Essex__Southend-on-Sea_and_Thurrock.p9.txt"
+    }
+  },
+  "S21": {
+    "id": "S21",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "title": "Local government reorganisation: minded to decision letter to Hampshire, Isle of Wight, Portsmouth and Southampton council leaders",
+    "date": "2026-12-10",
+    "url": "https://assets.publishing.service.gov.uk/media/6b1aa42b984d0a9fa8f8b387/Local_government_reorganisation_-_minded_to_decision_letter_-_Hampshire_Isle_of_Wight_Portsmouth_Southampton.pdf",
+    "file": "docs/reorganisation-sources/raw/mhclg/2027-01-02/Local_government_reorganisation_-_minded_to_decision_letter_-_Hampshire_Isle_of_Wight_Portsmouth_Southampton.pdf",
+    "sha256": "006bd88236e22d8d713f33ac99478fe50415253d642bfcd5cff47df1b91f1f3e",
+    "retrieved": "2027-01-02",
+    "parent": "Local government reorganisation: minded to decision letters to council leaders 10 December 2026",
+    "parentUrl": "https://www.gov.uk/government/publications/local-government-reorganisation-minded-to-decision-letters-to-council-leaders-10-december-2026",
+    "pages": 14,
+    "pageTexts": {
+      "1": "Local_government_reorganisation_-_minded_to_decision_letter_-_Hampshire_Isle_of_Wight_Portsmouth_Southampton.p1.txt",
+      "13": "Local_government_reorganisation_-_minded_to_decision_letter_-_Hampshire_Isle_of_Wight_Portsmouth_Southampton.p13.txt"
+    }
+  },
+  "S22": {
+    "id": "S22",
+    "publisher": "UK Parliament",
+    "title": "Local Government Reorganisation, written statement HCWS568",
+    "date": "2026-12-10",
+    "url": "https://questions-statements.parliament.uk/written-statements/detail/2026-12-10/hcws568",
+    "file": "docs/reorganisation-sources/raw/parliament/hcws568-2026-12-10.json",
+    "sha256": "e9a425596776379afa4a448a5990a0f422b0753af80e9d5b0c964398a4668c41",
+    "retrieved": "2027-01-02",
+    "text": "S22.txt"
+  },
+  "S23:east-sussex-and-brighton-and-hove": {
+    "id": "S23:east-sussex-and-brighton-and-hove",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "title": "Local government reorganisation: representations letter to East Sussex and Brighton and Hove leaders",
+    "date": "2026-11-23",
+    "url": "https://assets.publishing.service.gov.uk/media/6b04622de676615eab145933/Local_government_reorganisation_-_representations_letter_to_East_Sussex_and_Brighton_and_Hove_leaders.pdf",
+    "file": "docs/reorganisation-sources/raw/mhclg/2027-01-02/Local_government_reorganisation_-_representations_letter_to_East_Sussex_and_Brighton_and_Hove_leaders.pdf",
+    "sha256": "7e28a1a967b8f4fc3717b837f05b377514442e12b3973cc836fdc32ca08faa67",
+    "retrieved": "2027-01-02",
+    "parent": "Local government reorganisation: letters on November 2026 representations process",
+    "parentUrl": "https://www.gov.uk/government/publications/local-government-reorganisation-letters-on-november-2026-representations-process",
+    "pages": 2,
+    "pageTexts": {
+      "2": "Local_government_reorganisation_-_representations_letter_to_East_Sussex_and_Brighton_and_Hove_leaders.p2.txt"
+    }
+  },
+  "S23:gloucestershire": {
+    "id": "S23:gloucestershire",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "title": "Local government reorganisation: representations letter to Gloucestershire leaders",
+    "date": "2026-11-23",
+    "url": "https://assets.publishing.service.gov.uk/media/6b046287da1531561296bcad/Local_government_reorganisation_-_representations_letter_to_Gloucestershire_leaders.pdf",
+    "file": "docs/reorganisation-sources/raw/mhclg/2027-01-02/Local_government_reorganisation_-_representations_letter_to_Gloucestershire_leaders.pdf",
+    "sha256": "662c86e083e477ba7318856d6fa91448bacf0ff0466065349f670830dd9cc26f",
+    "retrieved": "2027-01-02",
+    "parent": "Local government reorganisation: letters on November 2026 representations process",
+    "parentUrl": "https://www.gov.uk/government/publications/local-government-reorganisation-letters-on-november-2026-representations-process",
+    "pages": 2,
+    "pageTexts": {
+      "1": "Local_government_reorganisation_-_representations_letter_to_Gloucestershire_leaders.p1.txt"
+    }
+  },
+  "S23:oxfordshire": {
+    "id": "S23:oxfordshire",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "title": "Local government reorganisation: representations letter to Oxfordshire leaders",
+    "date": "2026-11-23",
+    "url": "https://assets.publishing.service.gov.uk/media/6b0463bf129747e2b52cc281/Local_government_reorganisation_-_representations_letter_to_Oxfordshire_leaders.pdf",
+    "file": "docs/reorganisation-sources/raw/mhclg/2027-01-02/Local_government_reorganisation_-_representations_letter_to_Oxfordshire_leaders.pdf",
+    "sha256": "a7435d3a015b8cfa314f71008c941f02607897dcb92080ae286c2cfca1161eda",
+    "retrieved": "2027-01-02",
+    "parent": "Local government reorganisation: letters on November 2026 representations process",
+    "parentUrl": "https://www.gov.uk/government/publications/local-government-reorganisation-letters-on-november-2026-representations-process",
+    "pages": 2,
+    "pageTexts": {
+      "2": "Local_government_reorganisation_-_representations_letter_to_Oxfordshire_leaders.p2.txt"
+    }
+  },
+  "S23:warwickshire": {
+    "id": "S23:warwickshire",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "title": "Local government reorganisation: representations letter to Warwickshire leaders",
+    "date": "2026-11-23",
+    "url": "https://assets.publishing.service.gov.uk/media/6b04640187fd9efe822cc27e/Local_government_reorganisation_-_representations_letter_to_Warwickshire_leaders.pdf",
+    "file": "docs/reorganisation-sources/raw/mhclg/2027-01-02/Local_government_reorganisation_-_representations_letter_to_Warwickshire_leaders.pdf",
+    "sha256": "0667c694b1073c3f0ecb4d964cc0c34789d3c6c1089f5e10f87318ff093701b1",
+    "retrieved": "2027-01-02",
+    "parent": "Local government reorganisation: letters on November 2026 representations process",
+    "parentUrl": "https://www.gov.uk/government/publications/local-government-reorganisation-letters-on-november-2026-representations-process",
+    "pages": 2,
+    "pageTexts": {
+      "1": "Local_government_reorganisation_-_representations_letter_to_Warwickshire_leaders.p1.txt"
+    }
+  },
+  "S23:worcestershire": {
+    "id": "S23:worcestershire",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "title": "Local government reorganisation - representations letter to Worcestershire leaders",
+    "date": "2026-11-23",
+    "url": "https://assets.publishing.service.gov.uk/media/6b04643d129747e2b52cc288/Local_government_reorganisation_-_representations_letter_to_Worcestershire_leaders.pdf",
+    "file": "docs/reorganisation-sources/raw/mhclg/2027-01-02/Local_government_reorganisation_-_representations_letter_to_Worcestershire_leaders.pdf",
+    "sha256": "43b18a054685e3b3198744c4c2bbb4774f7b13e2f707d753beed76ea0c8d4711",
+    "retrieved": "2027-01-02",
+    "parent": "Local government reorganisation: letters on November 2026 representations process",
+    "parentUrl": "https://www.gov.uk/government/publications/local-government-reorganisation-letters-on-november-2026-representations-process",
+    "pages": 2,
+    "pageTexts": {
+      "1": "Local_government_reorganisation_-_representations_letter_to_Worcestershire_leaders.p1.txt"
     }
   },
   "S12": {

@@ -43,7 +43,7 @@ const registry = loadRegistry();
   <div class="prose">
     <section data-reorganisation-documentation="sources">
     <h2>Local government reorganisation</h2>
-    <p>Checked against the saved MHCLG and legislation.gov.uk documents on {longDate(reorganisationData.checked)}.
+    <p>Checked against MHCLG on {longDate(reorganisationData.checked)} and legislation.gov.uk on {longDate(reorganisationData.ordersChecked)}.
       The panel prints no costs, savings, funding or population figures.</p>
     <ul>{Object.values(reorganisationSources).filter(source => source.publisher !== 'Lancashire County Council').map(source => <li class="source-line">
       <a href={source.url}>{source.title}</a>, {source.publisher}, {longDate(source.date)}.
